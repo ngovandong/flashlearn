@@ -4,427 +4,202 @@
   "graph": {},
   "nodes": [
     {
-      "label": "_layout.tsx",
+      "label": "Button.js",
       "file_type": "code",
-      "source_file": "frontend/apps/mobile/app/_layout.tsx",
+      "source_file": "frontend/apps/web/src/components/ui/Button.js",
       "source_location": "L1",
-      "id": "app_layout",
-      "community": 799,
-      "norm_label": "_layout.tsx"
+      "id": "ui_button",
+      "community": 803,
+      "norm_label": "button.js"
     },
     {
-      "label": "RootLayout()",
+      "label": "VARIANT_SX",
       "file_type": "code",
-      "source_file": "frontend/apps/mobile/app/_layout.tsx",
-      "source_location": "L18",
-      "id": "app_layout_rootlayout",
-      "community": 799,
-      "norm_label": "rootlayout()"
+      "source_file": "frontend/apps/web/src/components/ui/Button.js",
+      "source_location": "L11",
+      "id": "ui_button_variant_sx",
+      "community": 803,
+      "norm_label": "variant_sx"
     },
     {
-      "label": "themeController.test.js",
+      "label": "Button()",
       "file_type": "code",
-      "source_file": "frontend/apps/web/src/utils/themeController.test.js",
-      "source_location": "L1",
-      "id": "utils_themecontroller_test",
-      "community": 800,
-      "norm_label": "themecontroller.test.js"
-    },
-    {
-      "label": "sentry.md",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L1",
-      "id": "designs_sentry",
-      "community": 149,
-      "norm_label": "sentry.md"
-    },
-    {
-      "label": "Overview",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L275",
-      "id": "designs_sentry_overview",
-      "community": 149,
-      "norm_label": "overview"
-    },
-    {
-      "label": "Colors",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L292",
-      "id": "designs_sentry_colors",
-      "community": 149,
-      "norm_label": "colors"
-    },
-    {
-      "label": "Brand & Accent",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L296",
-      "id": "designs_sentry_brand_accent",
-      "community": 149,
-      "norm_label": "brand & accent"
-    },
-    {
-      "label": "Surface",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L305",
-      "id": "designs_sentry_surface",
-      "community": 149,
-      "norm_label": "surface"
-    },
-    {
-      "label": "Text",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L314",
-      "id": "designs_sentry_text",
-      "community": 149,
-      "norm_label": "text"
-    },
-    {
-      "label": "Semantic",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L321",
-      "id": "designs_sentry_semantic",
-      "community": 149,
-      "norm_label": "semantic"
-    },
-    {
-      "label": "Typography",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L324",
-      "id": "designs_sentry_typography",
-      "community": 149,
-      "norm_label": "typography"
-    },
-    {
-      "label": "Font Family",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L326",
-      "id": "designs_sentry_font_family",
-      "community": 149,
-      "norm_label": "font family"
-    },
-    {
-      "label": "Hierarchy",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L334",
-      "id": "designs_sentry_hierarchy",
-      "community": 149,
-      "norm_label": "hierarchy"
-    },
-    {
-      "label": "Principles",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L355",
-      "id": "designs_sentry_principles",
-      "community": 149,
-      "norm_label": "principles"
-    },
-    {
-      "label": "Note on Font Substitutes",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L360",
-      "id": "designs_sentry_note_on_font_substitutes",
-      "community": 149,
-      "norm_label": "note on font substitutes"
-    },
-    {
-      "label": "Layout",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L363",
-      "id": "designs_sentry_layout",
-      "community": 149,
-      "norm_label": "layout"
-    },
-    {
-      "label": "Spacing System",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L365",
-      "id": "designs_sentry_spacing_system",
-      "community": 149,
-      "norm_label": "spacing system"
-    },
-    {
-      "label": "Grid & Container",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L372",
-      "id": "designs_sentry_grid_container",
-      "community": 149,
-      "norm_label": "grid & container"
-    },
-    {
-      "label": "Whitespace Philosophy",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L378",
-      "id": "designs_sentry_whitespace_philosophy",
-      "community": 149,
-      "norm_label": "whitespace philosophy"
-    },
-    {
-      "label": "Elevation & Depth",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L381",
-      "id": "designs_sentry_elevation_depth",
-      "community": 149,
-      "norm_label": "elevation & depth"
-    },
-    {
-      "label": "Decorative Depth",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L391",
-      "id": "designs_sentry_decorative_depth",
-      "community": 149,
-      "norm_label": "decorative depth"
-    },
-    {
-      "label": "Shapes",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L394",
-      "id": "designs_sentry_shapes",
-      "community": 149,
-      "norm_label": "shapes"
-    },
-    {
-      "label": "Border Radius Scale",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L396",
-      "id": "designs_sentry_border_radius_scale",
-      "community": 149,
-      "norm_label": "border radius scale"
-    },
-    {
-      "label": "Photography Geometry",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L408",
-      "id": "designs_sentry_photography_geometry",
-      "community": 149,
-      "norm_label": "photography geometry"
-    },
-    {
-      "label": "Components",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L411",
-      "id": "designs_sentry_components",
-      "community": 149,
-      "norm_label": "components"
-    },
-    {
-      "label": "Buttons",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L415",
-      "id": "designs_sentry_buttons",
-      "community": 149,
-      "norm_label": "buttons"
-    },
-    {
-      "label": "Cards & Containers",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L434",
-      "id": "designs_sentry_cards_containers",
-      "community": 149,
-      "norm_label": "cards & containers"
-    },
-    {
-      "label": "Inputs & Forms",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L451",
-      "id": "designs_sentry_inputs_forms",
-      "community": 149,
-      "norm_label": "inputs & forms"
-    },
-    {
-      "label": "Navigation",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L460",
-      "id": "designs_sentry_navigation",
-      "community": 149,
-      "norm_label": "navigation"
-    },
-    {
-      "label": "Pills, Badges, and Highlight Chips",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L469",
-      "id": "designs_sentry_pills_badges_and_highlight_chips",
-      "community": 149,
-      "norm_label": "pills, badges, and highlight chips"
-    },
-    {
-      "label": "Signature Components",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L477",
-      "id": "designs_sentry_signature_components",
-      "community": 149,
-      "norm_label": "signature components"
-    },
-    {
-      "label": "Do's and Don'ts",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L494",
-      "id": "designs_sentry_do_s_and_don_ts",
-      "community": 149,
-      "norm_label": "do's and don'ts"
-    },
-    {
-      "label": "Do",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L496",
-      "id": "designs_sentry_do",
-      "community": 149,
-      "norm_label": "do"
-    },
-    {
-      "label": "Don't",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L504",
-      "id": "designs_sentry_don_t",
-      "community": 149,
-      "norm_label": "don't"
-    },
-    {
-      "label": "Responsive Behavior",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L512",
-      "id": "designs_sentry_responsive_behavior",
-      "community": 149,
-      "norm_label": "responsive behavior"
-    },
-    {
-      "label": "Breakpoints",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L514",
-      "id": "designs_sentry_breakpoints",
-      "community": 149,
-      "norm_label": "breakpoints"
-    },
-    {
-      "label": "Touch Targets",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L526",
-      "id": "designs_sentry_touch_targets",
-      "community": 149,
-      "norm_label": "touch targets"
-    },
-    {
-      "label": "Collapsing Strategy",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L531",
-      "id": "designs_sentry_collapsing_strategy",
-      "community": 149,
-      "norm_label": "collapsing strategy"
-    },
-    {
-      "label": "Image Behavior",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L538",
-      "id": "designs_sentry_image_behavior",
-      "community": 149,
-      "norm_label": "image behavior"
-    },
-    {
-      "label": "Iteration Guide",
-      "file_type": "document",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L543",
-      "id": "designs_sentry_iteration_guide",
-      "community": 149,
-      "norm_label": "iteration guide"
-    },
-    {
-      "label": "index.ts",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/design/index.ts",
-      "source_location": "L1",
-      "id": "design_index",
-      "community": 752,
-      "norm_label": "index.ts"
-    },
-    {
-      "label": "DESIGNS",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/design/index.ts",
-      "source_location": "L37",
-      "id": "design_index_designs",
-      "community": 752,
-      "norm_label": "designs"
-    },
-    {
-      "label": "DESIGN_MAP",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/design/index.ts",
-      "source_location": "L39",
-      "id": "design_index_design_map",
-      "community": 752,
-      "norm_label": "design_map"
-    },
-    {
-      "label": "DESIGN_META",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_file": "frontend/apps/web/src/components/ui/Button.js",
       "source_location": "L47",
-      "id": "design_index_design_meta",
-      "community": 752,
-      "norm_label": "design_meta"
+      "id": "ui_button_button",
+      "community": 803,
+      "norm_label": "button()"
     },
     {
-      "label": "getDesign()",
+      "label": "themeController.js",
       "file_type": "code",
-      "source_file": "frontend/packages/core/src/design/index.ts",
-      "source_location": "L54",
-      "id": "design_index_getdesign",
-      "community": 752,
-      "norm_label": "getdesign()"
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L1",
+      "id": "utils_themecontroller",
+      "community": 300,
+      "norm_label": "themecontroller.js"
     },
     {
-      "label": "resolveDesign()",
+      "label": "resolveMode()",
       "file_type": "code",
-      "source_file": "frontend/packages/core/src/design/index.ts",
-      "source_location": "L58",
-      "id": "design_index_resolvedesign",
-      "community": 752,
-      "norm_label": "resolvedesign()"
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L20",
+      "id": "utils_themecontroller_resolvemode",
+      "community": 300,
+      "norm_label": "resolvemode()"
     },
     {
-      "label": "resolveTheme()",
+      "label": "designScaleVars()",
       "file_type": "code",
-      "source_file": "frontend/packages/core/src/design/index.ts",
-      "source_location": "L68",
-      "id": "design_index_resolvetheme",
-      "community": 752,
-      "norm_label": "resolvetheme()"
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L33",
+      "id": "utils_themecontroller_designscalevars",
+      "community": 300,
+      "norm_label": "designscalevars()"
+    },
+    {
+      "label": "remToPx()",
+      "file_type": "code",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L62",
+      "id": "utils_themecontroller_remtopx",
+      "community": 300,
+      "norm_label": "remtopx()"
+    },
+    {
+      "label": "glassVars()",
+      "file_type": "code",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L74",
+      "id": "utils_themecontroller_glassvars",
+      "community": 300,
+      "norm_label": "glassvars()"
+    },
+    {
+      "label": "noteVars()",
+      "file_type": "code",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L106",
+      "id": "utils_themecontroller_notevars",
+      "community": 300,
+      "norm_label": "notevars()"
+    },
+    {
+      "label": "computeVars()",
+      "file_type": "code",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L118",
+      "id": "utils_themecontroller_computevars",
+      "community": 300,
+      "norm_label": "computevars()"
+    },
+    {
+      "label": "applyTheme()",
+      "file_type": "code",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L181",
+      "id": "utils_themecontroller_applytheme",
+      "community": 300,
+      "norm_label": "applytheme()"
+    },
+    {
+      "label": "buildMuiTheme()",
+      "file_type": "code",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L200",
+      "id": "utils_themecontroller_buildmuitheme",
+      "community": 300,
+      "norm_label": "buildmuitheme()"
+    },
+    {
+      "label": "readStoredTheme()",
+      "file_type": "code",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L285",
+      "id": "utils_themecontroller_readstoredtheme",
+      "community": 300,
+      "norm_label": "readstoredtheme()"
+    },
+    {
+      "label": "writeStoredTheme()",
+      "file_type": "code",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L308",
+      "id": "utils_themecontroller_writestoredtheme",
+      "community": 300,
+      "norm_label": "writestoredtheme()"
+    },
+    {
+      "label": "watchSystem()",
+      "file_type": "code",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L325",
+      "id": "utils_themecontroller_watchsystem",
+      "community": 300,
+      "norm_label": "watchsystem()"
+    },
+    {
+      "label": "midnight.ts",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/midnight.ts",
+      "source_location": "L1",
+      "id": "design_midnight",
+      "community": 279,
+      "norm_label": "midnight.ts"
+    },
+    {
+      "label": "paletteFor()",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/midnight.ts",
+      "source_location": "L17",
+      "id": "design_midnight_palettefor",
+      "community": 279,
+      "norm_label": "palettefor()"
+    },
+    {
+      "label": "DARK_NEUTRAL",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/midnight.ts",
+      "source_location": "L60",
+      "id": "design_midnight_dark_neutral",
+      "community": 279,
+      "norm_label": "dark_neutral"
+    },
+    {
+      "label": "LIGHT_NEUTRAL",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/midnight.ts",
+      "source_location": "L71",
+      "id": "design_midnight_light_neutral",
+      "community": 279,
+      "norm_label": "light_neutral"
+    },
+    {
+      "label": "TYPE",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/midnight.ts",
+      "source_location": "L82",
+      "id": "design_midnight_type",
+      "community": 279,
+      "norm_label": "type"
+    },
+    {
+      "label": "TYPE_PX",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/midnight.ts",
+      "source_location": "L98",
+      "id": "design_midnight_type_px",
+      "community": 279,
+      "norm_label": "type_px"
+    },
+    {
+      "label": "midnightDesign",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/midnight.ts",
+      "source_location": "L103",
+      "id": "design_midnight_midnightdesign",
+      "community": 279,
+      "norm_label": "midnightdesign"
     },
     {
       "label": "sentry.ts",
@@ -432,7 +207,7 @@
       "source_file": "frontend/packages/core/src/design/sentry.ts",
       "source_location": "L1",
       "id": "design_sentry",
-      "community": 752,
+      "community": 801,
       "norm_label": "sentry.ts"
     },
     {
@@ -441,53 +216,782 @@
       "source_file": "frontend/packages/core/src/design/sentry.ts",
       "source_location": "L20",
       "id": "design_sentry_palettefor",
-      "community": 752,
+      "community": 279,
       "norm_label": "palettefor()"
     },
     {
       "label": "DARK_NEUTRAL",
       "file_type": "code",
       "source_file": "frontend/packages/core/src/design/sentry.ts",
-      "source_location": "L67",
+      "source_location": "L71",
       "id": "design_sentry_dark_neutral",
-      "community": 752,
+      "community": 801,
       "norm_label": "dark_neutral"
     },
     {
       "label": "LIGHT_NEUTRAL",
       "file_type": "code",
       "source_file": "frontend/packages/core/src/design/sentry.ts",
-      "source_location": "L79",
+      "source_location": "L83",
       "id": "design_sentry_light_neutral",
-      "community": 752,
+      "community": 801,
       "norm_label": "light_neutral"
     },
     {
       "label": "TYPE",
       "file_type": "code",
       "source_file": "frontend/packages/core/src/design/sentry.ts",
-      "source_location": "L90",
+      "source_location": "L94",
       "id": "design_sentry_type",
-      "community": 752,
+      "community": 801,
       "norm_label": "type"
     },
     {
       "label": "TYPE_PX",
       "file_type": "code",
       "source_file": "frontend/packages/core/src/design/sentry.ts",
-      "source_location": "L106",
+      "source_location": "L110",
       "id": "design_sentry_type_px",
-      "community": 752,
+      "community": 801,
       "norm_label": "type_px"
     },
     {
       "label": "sentryDesign",
       "file_type": "code",
       "source_file": "frontend/packages/core/src/design/sentry.ts",
-      "source_location": "L111",
+      "source_location": "L115",
       "id": "design_sentry_sentrydesign",
-      "community": 752,
+      "community": 801,
       "norm_label": "sentrydesign"
+    },
+    {
+      "label": "theme.ts",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L1",
+      "id": "src_theme",
+      "community": 32,
+      "norm_label": "theme.ts"
+    },
+    {
+      "label": "ThemeMode",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L20",
+      "id": "src_theme_thememode",
+      "community": 32,
+      "norm_label": "thememode"
+    },
+    {
+      "label": "MODES",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L22",
+      "id": "src_theme_modes",
+      "community": 32,
+      "norm_label": "modes"
+    },
+    {
+      "label": "ThemeSurface",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L32",
+      "id": "src_theme_themesurface",
+      "community": 32,
+      "norm_label": "themesurface"
+    },
+    {
+      "label": "SURFACES",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L34",
+      "id": "src_theme_surfaces",
+      "community": 32,
+      "norm_label": "surfaces"
+    },
+    {
+      "label": "SurfaceMeta",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L37",
+      "id": "src_theme_surfacemeta",
+      "community": 32,
+      "norm_label": "surfacemeta"
+    },
+    {
+      "label": "SURFACE_META",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L43",
+      "id": "src_theme_surface_meta",
+      "community": 32,
+      "norm_label": "surface_meta"
+    },
+    {
+      "label": "resolveSurface()",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L57",
+      "id": "src_theme_resolvesurface",
+      "community": 300,
+      "norm_label": "resolvesurface()"
+    },
+    {
+      "label": "Rgb",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L61",
+      "id": "src_theme_rgb",
+      "community": 32,
+      "norm_label": "rgb"
+    },
+    {
+      "label": "Hsl",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L67",
+      "id": "src_theme_hsl",
+      "community": 32,
+      "norm_label": "hsl"
+    },
+    {
+      "label": "Neutral",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L73",
+      "id": "src_theme_neutral",
+      "community": 279,
+      "norm_label": "neutral"
+    },
+    {
+      "label": "RawPalette",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L84",
+      "id": "src_theme_rawpalette",
+      "community": 801,
+      "norm_label": "rawpalette"
+    },
+    {
+      "label": "Palette",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L94",
+      "id": "src_theme_palette",
+      "community": 801,
+      "norm_label": "palette"
+    },
+    {
+      "label": "clamp()",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L113",
+      "id": "src_theme_clamp",
+      "community": 279,
+      "norm_label": "clamp()"
+    },
+    {
+      "label": "clamp01()",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L117",
+      "id": "src_theme_clamp01",
+      "community": 32,
+      "norm_label": "clamp01()"
+    },
+    {
+      "label": "normalizeAngle()",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L121",
+      "id": "src_theme_normalizeangle",
+      "community": 32,
+      "norm_label": "normalizeangle()"
+    },
+    {
+      "label": "hexToRgb()",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L128",
+      "id": "src_theme_hextorgb",
+      "community": 32,
+      "norm_label": "hextorgb()"
+    },
+    {
+      "label": "rgbTriplet()",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L141",
+      "id": "src_theme_rgbtriplet",
+      "community": 32,
+      "norm_label": "rgbtriplet()"
+    },
+    {
+      "label": "mix()",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L146",
+      "id": "src_theme_mix",
+      "community": 279,
+      "norm_label": "mix()"
+    },
+    {
+      "label": "darken()",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L154",
+      "id": "src_theme_darken",
+      "community": 279,
+      "norm_label": "darken()"
+    },
+    {
+      "label": "lighten()",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L155",
+      "id": "src_theme_lighten",
+      "community": 279,
+      "norm_label": "lighten()"
+    },
+    {
+      "label": "rgbToHsl()",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L157",
+      "id": "src_theme_rgbtohsl",
+      "community": 32,
+      "norm_label": "rgbtohsl()"
+    },
+    {
+      "label": "hslToHex()",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L184",
+      "id": "src_theme_hsltohex",
+      "community": 32,
+      "norm_label": "hsltohex()"
+    },
+    {
+      "label": "readableOn()",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L206",
+      "id": "src_theme_readableon",
+      "community": 32,
+      "norm_label": "readableon()"
+    },
+    {
+      "label": "NEUTRALS",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L214",
+      "id": "src_theme_neutrals",
+      "community": 32,
+      "norm_label": "neutrals"
+    },
+    {
+      "label": "RAW_PALETTES",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L239",
+      "id": "src_theme_raw_palettes",
+      "community": 32,
+      "norm_label": "raw_palettes"
+    },
+    {
+      "label": "harmonize()",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L295",
+      "id": "src_theme_harmonize",
+      "community": 32,
+      "norm_label": "harmonize()"
+    },
+    {
+      "label": "buildPalette()",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L307",
+      "id": "src_theme_buildpalette",
+      "community": 32,
+      "norm_label": "buildpalette()"
+    },
+    {
+      "label": "PALETTES",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L341",
+      "id": "src_theme_palettes",
+      "community": 32,
+      "norm_label": "palettes"
+    },
+    {
+      "label": "PALETTE_MAP",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L343",
+      "id": "src_theme_palette_map",
+      "community": 32,
+      "norm_label": "palette_map"
+    },
+    {
+      "label": "PALETTE_CATEGORIES",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L351",
+      "id": "src_theme_palette_categories",
+      "community": 32,
+      "norm_label": "palette_categories"
+    },
+    {
+      "label": "CATEGORY_ORDER",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L359",
+      "id": "src_theme_category_order",
+      "community": 32,
+      "norm_label": "category_order"
+    },
+    {
+      "label": "getPalette()",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L361",
+      "id": "src_theme_getpalette",
+      "community": 32,
+      "norm_label": "getpalette()"
+    },
+    {
+      "label": "resolveMode()",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L369",
+      "id": "src_theme_resolvemode",
+      "community": 32,
+      "norm_label": "resolvemode()"
+    },
+    {
+      "label": "_layout.tsx",
+      "file_type": "code",
+      "source_file": "frontend/apps/mobile/app/_layout.tsx",
+      "source_location": "L1",
+      "community": 799,
+      "norm_label": "_layout.tsx",
+      "id": "app_layout"
+    },
+    {
+      "label": "RootLayout()",
+      "file_type": "code",
+      "source_file": "frontend/apps/mobile/app/_layout.tsx",
+      "source_location": "L18",
+      "community": 799,
+      "norm_label": "rootlayout()",
+      "id": "app_layout_rootlayout"
+    },
+    {
+      "label": "themeController.test.js",
+      "file_type": "code",
+      "source_file": "frontend/apps/web/src/utils/themeController.test.js",
+      "source_location": "L1",
+      "community": 800,
+      "norm_label": "themecontroller.test.js",
+      "id": "utils_themecontroller_test"
+    },
+    {
+      "label": "sentry.md",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L1",
+      "community": 149,
+      "norm_label": "sentry.md",
+      "id": "designs_sentry"
+    },
+    {
+      "label": "Overview",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L275",
+      "community": 149,
+      "norm_label": "overview",
+      "id": "designs_sentry_overview"
+    },
+    {
+      "label": "Colors",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L292",
+      "community": 149,
+      "norm_label": "colors",
+      "id": "designs_sentry_colors"
+    },
+    {
+      "label": "Brand & Accent",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L296",
+      "community": 149,
+      "norm_label": "brand & accent",
+      "id": "designs_sentry_brand_accent"
+    },
+    {
+      "label": "Surface",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L305",
+      "community": 149,
+      "norm_label": "surface",
+      "id": "designs_sentry_surface"
+    },
+    {
+      "label": "Text",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L314",
+      "community": 149,
+      "norm_label": "text",
+      "id": "designs_sentry_text"
+    },
+    {
+      "label": "Semantic",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L321",
+      "community": 149,
+      "norm_label": "semantic",
+      "id": "designs_sentry_semantic"
+    },
+    {
+      "label": "Typography",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L324",
+      "community": 149,
+      "norm_label": "typography",
+      "id": "designs_sentry_typography"
+    },
+    {
+      "label": "Font Family",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L326",
+      "community": 149,
+      "norm_label": "font family",
+      "id": "designs_sentry_font_family"
+    },
+    {
+      "label": "Hierarchy",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L334",
+      "community": 149,
+      "norm_label": "hierarchy",
+      "id": "designs_sentry_hierarchy"
+    },
+    {
+      "label": "Principles",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L355",
+      "community": 149,
+      "norm_label": "principles",
+      "id": "designs_sentry_principles"
+    },
+    {
+      "label": "Note on Font Substitutes",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L360",
+      "community": 149,
+      "norm_label": "note on font substitutes",
+      "id": "designs_sentry_note_on_font_substitutes"
+    },
+    {
+      "label": "Layout",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L363",
+      "community": 149,
+      "norm_label": "layout",
+      "id": "designs_sentry_layout"
+    },
+    {
+      "label": "Spacing System",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L365",
+      "community": 149,
+      "norm_label": "spacing system",
+      "id": "designs_sentry_spacing_system"
+    },
+    {
+      "label": "Grid & Container",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L372",
+      "community": 149,
+      "norm_label": "grid & container",
+      "id": "designs_sentry_grid_container"
+    },
+    {
+      "label": "Whitespace Philosophy",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L378",
+      "community": 149,
+      "norm_label": "whitespace philosophy",
+      "id": "designs_sentry_whitespace_philosophy"
+    },
+    {
+      "label": "Elevation & Depth",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L381",
+      "community": 149,
+      "norm_label": "elevation & depth",
+      "id": "designs_sentry_elevation_depth"
+    },
+    {
+      "label": "Decorative Depth",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L391",
+      "community": 149,
+      "norm_label": "decorative depth",
+      "id": "designs_sentry_decorative_depth"
+    },
+    {
+      "label": "Shapes",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L394",
+      "community": 149,
+      "norm_label": "shapes",
+      "id": "designs_sentry_shapes"
+    },
+    {
+      "label": "Border Radius Scale",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L396",
+      "community": 149,
+      "norm_label": "border radius scale",
+      "id": "designs_sentry_border_radius_scale"
+    },
+    {
+      "label": "Photography Geometry",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L408",
+      "community": 149,
+      "norm_label": "photography geometry",
+      "id": "designs_sentry_photography_geometry"
+    },
+    {
+      "label": "Components",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L411",
+      "community": 149,
+      "norm_label": "components",
+      "id": "designs_sentry_components"
+    },
+    {
+      "label": "Buttons",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L415",
+      "community": 149,
+      "norm_label": "buttons",
+      "id": "designs_sentry_buttons"
+    },
+    {
+      "label": "Cards & Containers",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L434",
+      "community": 149,
+      "norm_label": "cards & containers",
+      "id": "designs_sentry_cards_containers"
+    },
+    {
+      "label": "Inputs & Forms",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L451",
+      "community": 149,
+      "norm_label": "inputs & forms",
+      "id": "designs_sentry_inputs_forms"
+    },
+    {
+      "label": "Navigation",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L460",
+      "community": 149,
+      "norm_label": "navigation",
+      "id": "designs_sentry_navigation"
+    },
+    {
+      "label": "Pills, Badges, and Highlight Chips",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L469",
+      "community": 149,
+      "norm_label": "pills, badges, and highlight chips",
+      "id": "designs_sentry_pills_badges_and_highlight_chips"
+    },
+    {
+      "label": "Signature Components",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L477",
+      "community": 149,
+      "norm_label": "signature components",
+      "id": "designs_sentry_signature_components"
+    },
+    {
+      "label": "Do's and Don'ts",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L494",
+      "community": 149,
+      "norm_label": "do's and don'ts",
+      "id": "designs_sentry_do_s_and_don_ts"
+    },
+    {
+      "label": "Do",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L496",
+      "community": 149,
+      "norm_label": "do",
+      "id": "designs_sentry_do"
+    },
+    {
+      "label": "Don't",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L504",
+      "community": 149,
+      "norm_label": "don't",
+      "id": "designs_sentry_don_t"
+    },
+    {
+      "label": "Responsive Behavior",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L512",
+      "community": 149,
+      "norm_label": "responsive behavior",
+      "id": "designs_sentry_responsive_behavior"
+    },
+    {
+      "label": "Breakpoints",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L514",
+      "community": 149,
+      "norm_label": "breakpoints",
+      "id": "designs_sentry_breakpoints"
+    },
+    {
+      "label": "Touch Targets",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L526",
+      "community": 149,
+      "norm_label": "touch targets",
+      "id": "designs_sentry_touch_targets"
+    },
+    {
+      "label": "Collapsing Strategy",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L531",
+      "community": 149,
+      "norm_label": "collapsing strategy",
+      "id": "designs_sentry_collapsing_strategy"
+    },
+    {
+      "label": "Image Behavior",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L538",
+      "community": 149,
+      "norm_label": "image behavior",
+      "id": "designs_sentry_image_behavior"
+    },
+    {
+      "label": "Iteration Guide",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L543",
+      "community": 149,
+      "norm_label": "iteration guide",
+      "id": "designs_sentry_iteration_guide"
+    },
+    {
+      "label": "index.ts",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L1",
+      "community": 752,
+      "norm_label": "index.ts",
+      "id": "design_index"
+    },
+    {
+      "label": "DESIGNS",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L37",
+      "community": 752,
+      "norm_label": "designs",
+      "id": "design_index_designs"
+    },
+    {
+      "label": "DESIGN_MAP",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L39",
+      "community": 752,
+      "norm_label": "design_map",
+      "id": "design_index_design_map"
+    },
+    {
+      "label": "DESIGN_META",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L47",
+      "community": 752,
+      "norm_label": "design_meta",
+      "id": "design_index_design_meta"
+    },
+    {
+      "label": "getDesign()",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L54",
+      "community": 752,
+      "norm_label": "getdesign()",
+      "id": "design_index_getdesign"
+    },
+    {
+      "label": "resolveDesign()",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L58",
+      "community": 752,
+      "norm_label": "resolvedesign()",
+      "id": "design_index_resolvedesign"
+    },
+    {
+      "label": "resolveTheme()",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L68",
+      "community": 752,
+      "norm_label": "resolvetheme()",
+      "id": "design_index_resolvetheme"
     },
     {
       "label": "navBar.js",
@@ -773,7 +1277,7 @@
       "file_type": "code",
       "source_file": "core/authentication.py",
       "source_location": "L1",
-      "community": 754,
+      "community": 773,
       "norm_label": "authentication.py",
       "id": "core_authentication_py"
     },
@@ -782,7 +1286,7 @@
       "file_type": "code",
       "source_file": "core/authentication.py",
       "source_location": "L10",
-      "community": 754,
+      "community": 773,
       "norm_label": "customtokenauthentication",
       "id": "authentication_customtokenauthentication"
     },
@@ -791,7 +1295,7 @@
       "file_type": "code",
       "source_file": "",
       "source_location": "",
-      "community": 754,
+      "community": 773,
       "norm_label": "jwtauthentication",
       "id": "jwtauthentication"
     },
@@ -800,7 +1304,7 @@
       "file_type": "code",
       "source_file": "core/authentication.py",
       "source_location": "L11",
-      "community": 754,
+      "community": 773,
       "norm_label": ".get_user()",
       "id": "authentication_customtokenauthentication_get_user"
     },
@@ -2056,159 +2560,6 @@
       "id": "frontend_packages_core_src_index_ts"
     },
     {
-      "label": "theme.ts",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L1",
-      "community": 32,
-      "norm_label": "theme.ts",
-      "id": "frontend_packages_core_src_theme_ts"
-    },
-    {
-      "label": "resolveSurface()",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L57",
-      "community": 32,
-      "norm_label": "resolvesurface()",
-      "id": "theme_resolvesurface"
-    },
-    {
-      "label": "clamp()",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L109",
-      "community": 32,
-      "norm_label": "clamp()",
-      "id": "theme_clamp"
-    },
-    {
-      "label": "clamp01()",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L113",
-      "community": 32,
-      "norm_label": "clamp01()",
-      "id": "theme_clamp01"
-    },
-    {
-      "label": "normalizeAngle()",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L117",
-      "community": 32,
-      "norm_label": "normalizeangle()",
-      "id": "theme_normalizeangle"
-    },
-    {
-      "label": "hexToRgb()",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L124",
-      "community": 32,
-      "norm_label": "hextorgb()",
-      "id": "theme_hextorgb"
-    },
-    {
-      "label": "rgbTriplet()",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L137",
-      "community": 32,
-      "norm_label": "rgbtriplet()",
-      "id": "theme_rgbtriplet"
-    },
-    {
-      "label": "mix()",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L142",
-      "community": 32,
-      "norm_label": "mix()",
-      "id": "theme_mix"
-    },
-    {
-      "label": "darken()",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L150",
-      "community": 32,
-      "norm_label": "darken()",
-      "id": "theme_darken"
-    },
-    {
-      "label": "lighten()",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L151",
-      "community": 32,
-      "norm_label": "lighten()",
-      "id": "theme_lighten"
-    },
-    {
-      "label": "rgbToHsl()",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L153",
-      "community": 32,
-      "norm_label": "rgbtohsl()",
-      "id": "theme_rgbtohsl"
-    },
-    {
-      "label": "hslToHex()",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L180",
-      "community": 32,
-      "norm_label": "hsltohex()",
-      "id": "theme_hsltohex"
-    },
-    {
-      "label": "readableOn()",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L202",
-      "community": 32,
-      "norm_label": "readableon()",
-      "id": "theme_readableon"
-    },
-    {
-      "label": "harmonize()",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L291",
-      "community": 32,
-      "norm_label": "harmonize()",
-      "id": "theme_harmonize"
-    },
-    {
-      "label": "buildPalette()",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L303",
-      "community": 32,
-      "norm_label": "buildpalette()",
-      "id": "theme_buildpalette"
-    },
-    {
-      "label": "getPalette()",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L355",
-      "community": 32,
-      "norm_label": "getpalette()",
-      "id": "theme_getpalette"
-    },
-    {
-      "label": "resolveMode()",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L363",
-      "community": 32,
-      "norm_label": "resolvemode()",
-      "id": "theme_resolvemode"
-    },
-    {
       "label": "dictation.ts",
       "file_type": "code",
       "source_file": "frontend/packages/core/src/dictation.ts",
@@ -2297,24 +2648,6 @@
       "community": 476,
       "norm_label": "classic.ts",
       "id": "frontend_packages_core_src_design_classic_ts"
-    },
-    {
-      "label": "midnight.ts",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/design/midnight.ts",
-      "source_location": "L1",
-      "community": 279,
-      "norm_label": "midnight.ts",
-      "id": "frontend_packages_core_src_design_midnight_ts"
-    },
-    {
-      "label": "paletteFor()",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/design/midnight.ts",
-      "source_location": "L17",
-      "community": 279,
-      "norm_label": "palettefor()",
-      "id": "midnight_palettefor"
     },
     {
       "label": "types.ts",
@@ -4207,114 +4540,6 @@
       "id": "tourstorage_resettours"
     },
     {
-      "label": "themeController.js",
-      "file_type": "code",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L1",
-      "community": 52,
-      "norm_label": "themecontroller.js",
-      "id": "frontend_apps_web_src_utils_themecontroller_js"
-    },
-    {
-      "label": "resolveMode()",
-      "file_type": "code",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L20",
-      "community": 52,
-      "norm_label": "resolvemode()",
-      "id": "themecontroller_resolvemode"
-    },
-    {
-      "label": "designScaleVars()",
-      "file_type": "code",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L33",
-      "community": 52,
-      "norm_label": "designscalevars()",
-      "id": "themecontroller_designscalevars"
-    },
-    {
-      "label": "remToPx()",
-      "file_type": "code",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L62",
-      "community": 52,
-      "norm_label": "remtopx()",
-      "id": "themecontroller_remtopx"
-    },
-    {
-      "label": "glassVars()",
-      "file_type": "code",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L74",
-      "community": 52,
-      "norm_label": "glassvars()",
-      "id": "themecontroller_glassvars"
-    },
-    {
-      "label": "noteVars()",
-      "file_type": "code",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L106",
-      "community": 52,
-      "norm_label": "notevars()",
-      "id": "themecontroller_notevars"
-    },
-    {
-      "label": "computeVars()",
-      "file_type": "code",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L118",
-      "community": 52,
-      "norm_label": "computevars()",
-      "id": "themecontroller_computevars"
-    },
-    {
-      "label": "applyTheme()",
-      "file_type": "code",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L179",
-      "community": 52,
-      "norm_label": "applytheme()",
-      "id": "themecontroller_applytheme"
-    },
-    {
-      "label": "buildMuiTheme()",
-      "file_type": "code",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L198",
-      "community": 52,
-      "norm_label": "buildmuitheme()",
-      "id": "themecontroller_buildmuitheme"
-    },
-    {
-      "label": "readStoredTheme()",
-      "file_type": "code",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L283",
-      "community": 52,
-      "norm_label": "readstoredtheme()",
-      "id": "themecontroller_readstoredtheme"
-    },
-    {
-      "label": "writeStoredTheme()",
-      "file_type": "code",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L306",
-      "community": 52,
-      "norm_label": "writestoredtheme()",
-      "id": "themecontroller_writestoredtheme"
-    },
-    {
-      "label": "watchSystem()",
-      "file_type": "code",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L323",
-      "community": 52,
-      "norm_label": "watchsystem()",
-      "id": "themecontroller_watchsystem"
-    },
-    {
       "label": "lazyWithRetry.js",
       "file_type": "code",
       "source_file": "frontend/apps/web/src/utils/lazyWithRetry.js",
@@ -5411,24 +5636,6 @@
       "community": 299,
       "norm_label": "iconbutton()",
       "id": "iconbutton_iconbutton"
-    },
-    {
-      "label": "Button.js",
-      "file_type": "code",
-      "source_file": "frontend/apps/web/src/components/ui/Button.js",
-      "source_location": "L1",
-      "community": 300,
-      "norm_label": "button.js",
-      "id": "frontend_apps_web_src_components_ui_button_js"
-    },
-    {
-      "label": "Button()",
-      "file_type": "code",
-      "source_file": "frontend/apps/web/src/components/ui/Button.js",
-      "source_location": "L34",
-      "community": 300,
-      "norm_label": "button()",
-      "id": "button_button"
     },
     {
       "label": "Card.js",
@@ -12482,7 +12689,7 @@
       "file_type": "rationale",
       "source_file": "backend/writing/infrastructure/repository.py",
       "source_location": "L1",
-      "community": 750,
+      "community": 747,
       "norm_label": "persistence for the writing coach feature.  all django orm access for writing se",
       "id": "repository_rationale_1"
     },
@@ -15794,7 +16001,7 @@
       "file_type": "code",
       "source_file": "backend/role/infrastructure/repository.py",
       "source_location": "L1",
-      "community": 744,
+      "community": 794,
       "norm_label": "repository.py",
       "id": "backend_role_infrastructure_repository_py"
     },
@@ -15803,7 +16010,7 @@
       "file_type": "code",
       "source_file": "backend/role/infrastructure/repository.py",
       "source_location": "L4",
-      "community": 744,
+      "community": 794,
       "norm_label": "rolerepository",
       "id": "repository_rolerepository"
     },
@@ -15812,7 +16019,7 @@
       "file_type": "code",
       "source_file": "backend/deck/infrastructure/repository.py",
       "source_location": "L10",
-      "community": 744,
+      "community": 794,
       "norm_label": "get_by_id()",
       "id": "repository_get_by_id"
     },
@@ -15821,7 +16028,7 @@
       "file_type": "code",
       "source_file": "backend/role/infrastructure/repository.py",
       "source_location": "L10",
-      "community": 744,
+      "community": 794,
       "norm_label": "get_deck()",
       "id": "repository_get_deck"
     },
@@ -15830,7 +16037,7 @@
       "file_type": "code",
       "source_file": "backend/deck/infrastructure/repository.py",
       "source_location": "L91",
-      "community": 744,
+      "community": 794,
       "norm_label": "user_in_deck()",
       "id": "repository_user_in_deck"
     },
@@ -15839,7 +16046,7 @@
       "file_type": "code",
       "source_file": "backend/role/infrastructure/repository.py",
       "source_location": "L18",
-      "community": 744,
+      "community": 794,
       "norm_label": "add_user_to_deck()",
       "id": "repository_add_user_to_deck"
     },
@@ -18134,7 +18341,7 @@
       "file_type": "code",
       "source_file": "backend/learning/infrastructure/repository.py",
       "source_location": "L7",
-      "community": 748,
+      "community": 744,
       "norm_label": "learningrepository",
       "id": "repository_learningrepository"
     },
@@ -18377,7 +18584,7 @@
       "file_type": "code",
       "source_file": "backend/term/application/services.py",
       "source_location": "L82",
-      "community": 497,
+      "community": 733,
       "norm_label": ".browse_terms()",
       "id": "services_termservice_browse_terms"
     },
@@ -19142,7 +19349,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_term_service.py",
       "source_location": "L10",
-      "community": 62,
+      "community": 52,
       "norm_label": "faketermrepository",
       "id": "test_term_service_faketermrepository"
     },
@@ -19151,7 +19358,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_term_service.py",
       "source_location": "L11",
-      "community": 62,
+      "community": 52,
       "norm_label": ".__init__()",
       "id": "test_term_service_faketermrepository_init"
     },
@@ -19160,7 +19367,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_term_service.py",
       "source_location": "L15",
-      "community": 62,
+      "community": 52,
       "norm_label": ".filter_by_deck()",
       "id": "test_term_service_faketermrepository_filter_by_deck"
     },
@@ -19169,7 +19376,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_term_service.py",
       "source_location": "L18",
-      "community": 62,
+      "community": 52,
       "norm_label": ".get_terms_for_deck()",
       "id": "test_term_service_faketermrepository_get_terms_for_deck"
     },
@@ -19178,7 +19385,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_term_service.py",
       "source_location": "L21",
-      "community": 62,
+      "community": 52,
       "norm_label": ".get_random_terms()",
       "id": "test_term_service_faketermrepository_get_random_terms"
     },
@@ -19187,7 +19394,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_term_service.py",
       "source_location": "L26",
-      "community": 62,
+      "community": 52,
       "norm_label": ".get_revise_terms()",
       "id": "test_term_service_faketermrepository_get_revise_terms"
     },
@@ -19196,7 +19403,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_term_service.py",
       "source_location": "L31",
-      "community": 62,
+      "community": 52,
       "norm_label": ".get_deck_name()",
       "id": "test_term_service_faketermrepository_get_deck_name"
     },
@@ -19205,7 +19412,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_term_service.py",
       "source_location": "L34",
-      "community": 62,
+      "community": 52,
       "norm_label": ".find_by_name_in_deck()",
       "id": "test_term_service_faketermrepository_find_by_name_in_deck"
     },
@@ -19214,7 +19421,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_term_service.py",
       "source_location": "L37",
-      "community": 62,
+      "community": 52,
       "norm_label": ".create()",
       "id": "test_term_service_faketermrepository_create"
     },
@@ -19223,7 +19430,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_term_service.py",
       "source_location": "L42",
-      "community": 62,
+      "community": 52,
       "norm_label": ".bulk_create()",
       "id": "test_term_service_faketermrepository_bulk_create"
     },
@@ -19232,7 +19439,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_term_service.py",
       "source_location": "L45",
-      "community": 62,
+      "community": 52,
       "norm_label": ".update_term()",
       "id": "test_term_service_faketermrepository_update_term"
     },
@@ -19241,7 +19448,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_term_service.py",
       "source_location": "L48",
-      "community": 62,
+      "community": 52,
       "norm_label": ".browse_in_deck()",
       "id": "test_term_service_faketermrepository_browse_in_deck"
     },
@@ -19250,7 +19457,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_term_service.py",
       "source_location": "L52",
-      "community": 62,
+      "community": 52,
       "norm_label": ".bulk_delete()",
       "id": "test_term_service_faketermrepository_bulk_delete"
     },
@@ -19322,7 +19529,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_term_service.py",
       "source_location": "L79",
-      "community": 62,
+      "community": 52,
       "norm_label": ".setup()",
       "id": "test_term_service_termserviceunittest_setup"
     },
@@ -20699,7 +20906,7 @@
       "file_type": "code",
       "source_file": "backend/management/commands/set_course_background.py",
       "source_location": "L1",
-      "community": 733,
+      "community": 734,
       "norm_label": "set_course_background.py",
       "id": "backend_management_commands_set_course_background_py"
     },
@@ -20708,7 +20915,7 @@
       "file_type": "code",
       "source_file": "backend/management/commands/set_course_background.py",
       "source_location": "L15",
-      "community": 733,
+      "community": 734,
       "norm_label": "command",
       "id": "set_course_background_command"
     },
@@ -20717,7 +20924,7 @@
       "file_type": "code",
       "source_file": "backend/management/commands/set_course_background.py",
       "source_location": "L18",
-      "community": 733,
+      "community": 734,
       "norm_label": ".add_arguments()",
       "id": "set_course_background_command_add_arguments"
     },
@@ -20726,7 +20933,7 @@
       "file_type": "code",
       "source_file": "backend/management/commands/set_course_background.py",
       "source_location": "L22",
-      "community": 733,
+      "community": 734,
       "norm_label": ".handle()",
       "id": "set_course_background_command_handle"
     },
@@ -20735,7 +20942,7 @@
       "file_type": "rationale",
       "source_file": "backend/management/commands/set_course_background.py",
       "source_location": "L1",
-      "community": 733,
+      "community": 734,
       "norm_label": "upload a cover/background image for a course to cloudinary.  takes a local image",
       "id": "set_course_background_rationale_1"
     },
@@ -22148,7 +22355,7 @@
       "file_type": "code",
       "source_file": "backend/user/infrastructure/repository.py",
       "source_location": "L11",
-      "community": 754,
+      "community": 773,
       "norm_label": "userrepository",
       "id": "repository_userrepository"
     },
@@ -22238,7 +22445,7 @@
       "file_type": "rationale",
       "source_file": "backend/user/infrastructure/repository.py",
       "source_location": "L71",
-      "community": 740,
+      "community": 773,
       "norm_label": "clone preset starter decks for a new user.          ``deck_specs`` is an iterabl",
       "id": "repository_rationale_71"
     },
@@ -22256,7 +22463,7 @@
       "file_type": "code",
       "source_file": "backend/shared/composition.py",
       "source_location": "L1",
-      "community": 39,
+      "community": 795,
       "norm_label": "composition.py",
       "id": "backend_shared_composition_py"
     },
@@ -22265,7 +22472,7 @@
       "file_type": "rationale",
       "source_file": "backend/shared/composition.py",
       "source_location": "L1",
-      "community": 39,
+      "community": 795,
       "norm_label": "composition root \u2014 wire concrete infrastructure into application services.",
       "id": "composition_rationale_1"
     },
@@ -22607,7 +22814,7 @@
       "file_type": "code",
       "source_file": "backend/shared/application/exceptions.py",
       "source_location": "L1",
-      "community": 792,
+      "community": 16,
       "norm_label": "domainerror",
       "id": "exceptions_domainerror"
     },
@@ -22616,7 +22823,7 @@
       "file_type": "code",
       "source_file": "",
       "source_location": "",
-      "community": 792,
+      "community": 16,
       "norm_label": "exception",
       "id": "exception"
     },
@@ -22625,7 +22832,7 @@
       "file_type": "code",
       "source_file": "backend/shared/application/exceptions.py",
       "source_location": "L7",
-      "community": 792,
+      "community": 16,
       "norm_label": ".__init__()",
       "id": "exceptions_domainerror_init"
     },
@@ -22643,7 +22850,7 @@
       "file_type": "code",
       "source_file": "backend/shared/application/exceptions.py",
       "source_location": "L18",
-      "community": 62,
+      "community": 733,
       "norm_label": "permissiondeniederror",
       "id": "exceptions_permissiondeniederror"
     },
@@ -22661,7 +22868,7 @@
       "file_type": "code",
       "source_file": "backend/shared/application/exceptions.py",
       "source_location": "L28",
-      "community": 733,
+      "community": 734,
       "norm_label": "validationerror",
       "id": "exceptions_validationerror"
     },
@@ -22670,7 +22877,7 @@
       "file_type": "rationale",
       "source_file": "backend/shared/application/exceptions.py",
       "source_location": "L2",
-      "community": 792,
+      "community": 16,
       "norm_label": "base class for domain/application errors.",
       "id": "exceptions_rationale_2"
     },
@@ -24830,7 +25037,7 @@
       "file_type": "code",
       "source_file": "",
       "source_location": "",
-      "community": 1,
+      "community": 746,
       "norm_label": "datetimeuuidmodel",
       "id": "datetimeuuidmodel"
     },
@@ -24938,7 +25145,7 @@
       "file_type": "code",
       "source_file": "backend/models/course.py",
       "source_location": "L1",
-      "community": 1,
+      "community": 746,
       "norm_label": "course.py",
       "id": "backend_models_course_py"
     },
@@ -24947,7 +25154,7 @@
       "file_type": "code",
       "source_file": "backend/models/course.py",
       "source_location": "L8",
-      "community": 1,
+      "community": 746,
       "norm_label": "course",
       "id": "course_course"
     },
@@ -24956,7 +25163,7 @@
       "file_type": "code",
       "source_file": "backend/serializers/course.py",
       "source_location": "L35",
-      "community": 1,
+      "community": 746,
       "norm_label": "meta",
       "id": "course_meta"
     },
@@ -24965,7 +25172,7 @@
       "file_type": "code",
       "source_file": "backend/models/course.py",
       "source_location": "L25",
-      "community": 1,
+      "community": 746,
       "norm_label": "coursesection",
       "id": "course_coursesection"
     },
@@ -24974,7 +25181,7 @@
       "file_type": "code",
       "source_file": "backend/models/course.py",
       "source_location": "L41",
-      "community": 1,
+      "community": 746,
       "norm_label": "courselesson",
       "id": "course_courselesson"
     },
@@ -24983,7 +25190,7 @@
       "file_type": "code",
       "source_file": "backend/models/course.py",
       "source_location": "L80",
-      "community": 1,
+      "community": 746,
       "norm_label": "usercourselessonprogress",
       "id": "course_usercourselessonprogress"
     },
@@ -24992,7 +25199,7 @@
       "file_type": "rationale",
       "source_file": "backend/models/course.py",
       "source_location": "L9",
-      "community": 1,
+      "community": 746,
       "norm_label": "a structured, multi-section language course imported from an external curriculum",
       "id": "course_rationale_9"
     },
@@ -25001,7 +25208,7 @@
       "file_type": "rationale",
       "source_file": "backend/models/course.py",
       "source_location": "L26",
-      "community": 1,
+      "community": 746,
       "norm_label": "a unit of a course (a freecodecamp \"block\"), e.g. \"learn greetings at the office",
       "id": "course_rationale_26"
     },
@@ -25010,7 +25217,7 @@
       "file_type": "rationale",
       "source_file": "backend/models/course.py",
       "source_location": "L42",
-      "community": 1,
+      "community": 746,
       "norm_label": "a practiceable dialogue scene within a section.      maps to a source \"dialogue\"",
       "id": "course_rationale_42"
     },
@@ -25019,7 +25226,7 @@
       "file_type": "rationale",
       "source_file": "backend/models/course.py",
       "source_location": "L81",
-      "community": 1,
+      "community": 746,
       "norm_label": "a user's progress on a single lesson.      keyed on the lesson's stable ``lesson",
       "id": "course_rationale_81"
     },
@@ -25298,7 +25505,7 @@
       "file_type": "code",
       "source_file": "backend/models/grammar.py",
       "source_location": "L39",
-      "community": 16,
+      "community": 1,
       "norm_label": "grammarsection",
       "id": "grammar_grammarsection"
     },
@@ -25361,7 +25568,7 @@
       "file_type": "rationale",
       "source_file": "backend/views/grammar.py",
       "source_location": "L40",
-      "community": 16,
+      "community": 1,
       "norm_label": "unit detail (by unit key): explanation + answer-stripped exercises.",
       "id": "grammar_rationale_40"
     },
@@ -25451,7 +25658,7 @@
       "file_type": "code",
       "source_file": "backend/models/ai_cache.py",
       "source_location": "L9",
-      "community": 1,
+      "community": 746,
       "norm_label": "airesponsecache",
       "id": "ai_cache_airesponsecache"
     },
@@ -25487,7 +25694,7 @@
       "file_type": "rationale",
       "source_file": "backend/models/ai_cache.py",
       "source_location": "L10",
-      "community": 1,
+      "community": 746,
       "norm_label": "persistent cache of ai provider responses keyed by ``(context, request_hash)``.",
       "id": "ai_cache_rationale_10"
     },
@@ -25514,7 +25721,7 @@
       "file_type": "code",
       "source_file": "backend/models/note.py",
       "source_location": "L1",
-      "community": 517,
+      "community": 1,
       "norm_label": "note.py",
       "id": "backend_models_note_py"
     },
@@ -25523,7 +25730,7 @@
       "file_type": "code",
       "source_file": "backend/models/note.py",
       "source_location": "L17",
-      "community": 517,
+      "community": 1,
       "norm_label": "note",
       "id": "note_note"
     },
@@ -25532,7 +25739,7 @@
       "file_type": "code",
       "source_file": "backend/serializers/note.py",
       "source_location": "L7",
-      "community": 517,
+      "community": 1,
       "norm_label": "meta",
       "id": "note_meta"
     },
@@ -25541,7 +25748,7 @@
       "file_type": "rationale",
       "source_file": "backend/models/note.py",
       "source_location": "L1",
-      "community": 517,
+      "community": 1,
       "norm_label": "cross-feature study notes.  one rich-text note per (user, target), where a targe",
       "id": "note_rationale_1"
     },
@@ -25550,7 +25757,7 @@
       "file_type": "code",
       "source_file": "backend/models/speaking.py",
       "source_location": "L1",
-      "community": 1,
+      "community": 767,
       "norm_label": "speaking.py",
       "id": "backend_models_speaking_py"
     },
@@ -25559,7 +25766,7 @@
       "file_type": "code",
       "source_file": "backend/models/speaking.py",
       "source_location": "L10",
-      "community": 1,
+      "community": 767,
       "norm_label": "speakingconversation",
       "id": "speaking_speakingconversation"
     },
@@ -25577,7 +25784,7 @@
       "file_type": "code",
       "source_file": "backend/models/speaking.py",
       "source_location": "L31",
-      "community": 1,
+      "community": 767,
       "norm_label": "speakingaudioclip",
       "id": "speaking_speakingaudioclip"
     },
@@ -25586,7 +25793,7 @@
       "file_type": "code",
       "source_file": "backend/models/speaking.py",
       "source_location": "L62",
-      "community": 1,
+      "community": 767,
       "norm_label": "hash_text()",
       "id": "speaking_hash_text"
     },
@@ -25595,7 +25802,7 @@
       "file_type": "code",
       "source_file": "backend/models/speaking.py",
       "source_location": "L66",
-      "community": 1,
+      "community": 767,
       "norm_label": "speakinganalysis",
       "id": "speaking_speakinganalysis"
     },
@@ -25604,7 +25811,7 @@
       "file_type": "rationale",
       "source_file": "backend/models/speaking.py",
       "source_location": "L11",
-      "community": 1,
+      "community": 767,
       "norm_label": "a generated speaking coach dialogue saved to a user's practice history.",
       "id": "speaking_rationale_11"
     },
@@ -25613,7 +25820,7 @@
       "file_type": "rationale",
       "source_file": "backend/models/speaking.py",
       "source_location": "L32",
-      "community": 1,
+      "community": 767,
       "norm_label": "persistent cache of gemini tts audio for a ``(voice, text)`` pair.      shared a",
       "id": "speaking_rationale_32"
     },
@@ -25622,7 +25829,7 @@
       "file_type": "rationale",
       "source_file": "backend/models/speaking.py",
       "source_location": "L67",
-      "community": 1,
+      "community": 767,
       "norm_label": "a pronunciation analysis result saved to a user's practice history.",
       "id": "speaking_rationale_67"
     },
@@ -25901,7 +26108,7 @@
       "file_type": "code",
       "source_file": "backend/serializers/revise.py",
       "source_location": "L12",
-      "community": 792,
+      "community": 16,
       "norm_label": "revisecardserializer",
       "id": "revise_revisecardserializer"
     },
@@ -26360,7 +26567,7 @@
       "file_type": "code",
       "source_file": "backend/serializers/grammar.py",
       "source_location": "L1",
-      "community": 16,
+      "community": 796,
       "norm_label": "grammar.py",
       "id": "backend_serializers_grammar_py"
     },
@@ -26369,7 +26576,7 @@
       "file_type": "code",
       "source_file": "backend/serializers/grammar.py",
       "source_location": "L15",
-      "community": 16,
+      "community": 796,
       "norm_label": "_unit_progress_payload()",
       "id": "grammar_unit_progress_payload"
     },
@@ -26378,7 +26585,7 @@
       "file_type": "code",
       "source_file": "backend/serializers/grammar.py",
       "source_location": "L27",
-      "community": 16,
+      "community": 796,
       "norm_label": "_exercise_progress_payload()",
       "id": "grammar_exercise_progress_payload"
     },
@@ -26387,7 +26594,7 @@
       "file_type": "code",
       "source_file": "backend/serializers/grammar.py",
       "source_location": "L39",
-      "community": 16,
+      "community": 796,
       "norm_label": "_public_item()",
       "id": "grammar_public_item"
     },
@@ -26396,7 +26603,7 @@
       "file_type": "code",
       "source_file": "backend/serializers/grammar.py",
       "source_location": "L64",
-      "community": 16,
+      "community": 796,
       "norm_label": "grammarexercisepublicserializer",
       "id": "grammar_grammarexercisepublicserializer"
     },
@@ -26405,7 +26612,7 @@
       "file_type": "code",
       "source_file": "backend/serializers/grammar.py",
       "source_location": "L67",
-      "community": 16,
+      "community": 796,
       "norm_label": ".to_representation()",
       "id": "grammar_grammarexercisepublicserializer_to_representation"
     },
@@ -26423,7 +26630,7 @@
       "file_type": "code",
       "source_file": "backend/serializers/grammar.py",
       "source_location": "L90",
-      "community": 16,
+      "community": 796,
       "norm_label": ".to_representation()",
       "id": "grammar_grammarunitdetailserializer_to_representation"
     },
@@ -26450,7 +26657,7 @@
       "file_type": "rationale",
       "source_file": "backend/serializers/grammar.py",
       "source_location": "L65",
-      "community": 16,
+      "community": 796,
       "norm_label": "an exercise ready for practice \u2014 items carry no answers.",
       "id": "grammar_rationale_65"
     },
@@ -26657,7 +26864,7 @@
       "file_type": "code",
       "source_file": "backend/competition/application/services.py",
       "source_location": "L16",
-      "community": 796,
+      "community": 795,
       "norm_label": "competitionservice",
       "id": "services_competitionservice"
     },
@@ -26666,7 +26873,7 @@
       "file_type": "code",
       "source_file": "backend/competition/application/services.py",
       "source_location": "L21",
-      "community": 796,
+      "community": 795,
       "norm_label": ".__init__()",
       "id": "services_competitionservice_init"
     },
@@ -26675,7 +26882,7 @@
       "file_type": "code",
       "source_file": "backend/competition/application/services.py",
       "source_location": "L29",
-      "community": 796,
+      "community": 795,
       "norm_label": "._validate_game_key()",
       "id": "services_competitionservice_validate_game_key"
     },
@@ -26684,7 +26891,7 @@
       "file_type": "code",
       "source_file": "backend/competition/application/services.py",
       "source_location": "L33",
-      "community": 796,
+      "community": 795,
       "norm_label": "._validate_score()",
       "id": "services_competitionservice_validate_score"
     },
@@ -26693,7 +26900,7 @@
       "file_type": "code",
       "source_file": "backend/competition/application/services.py",
       "source_location": "L42",
-      "community": 796,
+      "community": 795,
       "norm_label": ".get_pool()",
       "id": "services_competitionservice_get_pool"
     },
@@ -26702,7 +26909,7 @@
       "file_type": "code",
       "source_file": "backend/competition/application/services.py",
       "source_location": "L47",
-      "community": 796,
+      "community": 795,
       "norm_label": ".submit_score()",
       "id": "services_competitionservice_submit_score"
     },
@@ -26711,7 +26918,7 @@
       "file_type": "code",
       "source_file": "backend/competition/application/services.py",
       "source_location": "L55",
-      "community": 796,
+      "community": 795,
       "norm_label": ".get_leaderboard()",
       "id": "services_competitionservice_get_leaderboard"
     },
@@ -26747,7 +26954,7 @@
       "file_type": "code",
       "source_file": "backend/competition/infrastructure/repository.py",
       "source_location": "L7",
-      "community": 747,
+      "community": 795,
       "norm_label": "competitionrepository",
       "id": "repository_competitionrepository"
     },
@@ -28619,7 +28826,7 @@
       "file_type": "code",
       "source_file": "backend/views/revise.py",
       "source_location": "L11",
-      "community": 792,
+      "community": 16,
       "norm_label": "reviseviewset",
       "id": "revise_reviseviewset"
     },
@@ -28646,7 +28853,7 @@
       "file_type": "rationale",
       "source_file": "backend/views/revise.py",
       "source_location": "L12",
-      "community": 792,
+      "community": 16,
       "norm_label": "mixed \"revise\" session: past mistakes across every feature, hardest first.",
       "id": "revise_rationale_12"
     },
@@ -28655,7 +28862,7 @@
       "file_type": "rationale",
       "source_file": "backend/views/revise.py",
       "source_location": "L23",
-      "community": 792,
+      "community": 16,
       "norm_label": "build a fresh session (answer-free cards ready to play).          body (optional",
       "id": "revise_rationale_23"
     },
@@ -28664,7 +28871,7 @@
       "file_type": "rationale",
       "source_file": "backend/views/revise.py",
       "source_location": "L41",
-      "community": 792,
+      "community": 16,
       "norm_label": "grade one answer and update the card.          body: ``{card_id, given?, audio?,",
       "id": "revise_rationale_41"
     },
@@ -29195,7 +29402,7 @@
       "file_type": "code",
       "source_file": "backend/views/grammar.py",
       "source_location": "L1",
-      "community": 16,
+      "community": 802,
       "norm_label": "grammar.py",
       "id": "backend_views_grammar_py"
     },
@@ -29222,7 +29429,7 @@
       "file_type": "code",
       "source_file": "backend/views/grammar.py",
       "source_location": "L34",
-      "community": 16,
+      "community": 802,
       "norm_label": "books()",
       "id": "grammar_books"
     },
@@ -29240,7 +29447,7 @@
       "file_type": "code",
       "source_file": "backend/views/grammar.py",
       "source_location": "L48",
-      "community": 16,
+      "community": 802,
       "norm_label": "submit_exercise()",
       "id": "grammar_submit_exercise"
     },
@@ -29249,7 +29456,7 @@
       "file_type": "code",
       "source_file": "backend/views/grammar.py",
       "source_location": "L83",
-      "community": 16,
+      "community": 802,
       "norm_label": "clear_progress()",
       "id": "grammar_clear_progress"
     },
@@ -29258,7 +29465,7 @@
       "file_type": "code",
       "source_file": "backend/views/grammar.py",
       "source_location": "L99",
-      "community": 16,
+      "community": 802,
       "norm_label": "explain()",
       "id": "grammar_explain"
     },
@@ -29267,7 +29474,7 @@
       "file_type": "code",
       "source_file": "backend/views/grammar.py",
       "source_location": "L120",
-      "community": 16,
+      "community": 802,
       "norm_label": "highlight()",
       "id": "grammar_highlight"
     },
@@ -29861,7 +30068,7 @@
       "file_type": "rationale",
       "source_file": "backend/revise/application/services.py",
       "source_location": "L39",
-      "community": 0,
+      "community": 758,
       "norm_label": "reseed cards from recent mistakes, then return an ordered batch.          return",
       "id": "services_rationale_39"
     },
@@ -31004,7 +31211,7 @@
       "file_type": "code",
       "source_file": "backend/deck/application/services.py",
       "source_location": "L45",
-      "community": 5,
+      "community": 733,
       "norm_label": ".assert_can_view()",
       "id": "services_deckservice_assert_can_view"
     },
@@ -31193,7 +31400,7 @@
       "file_type": "code",
       "source_file": "backend/deck/infrastructure/repository.py",
       "source_location": "L8",
-      "community": 740,
+      "community": 773,
       "norm_label": "deckrepository",
       "id": "repository_deckrepository"
     },
@@ -35117,431 +35324,378 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "frontend/apps/mobile/app/_layout.tsx",
-      "source_location": "L18",
-      "weight": 1.0,
-      "source": "app_layout",
-      "target": "app_layout_rootlayout",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L292",
-      "weight": 1.0,
-      "source": "designs_sentry",
-      "target": "designs_sentry_colors",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L411",
-      "weight": 1.0,
-      "source": "designs_sentry",
-      "target": "designs_sentry_components",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L494",
-      "weight": 1.0,
-      "source": "designs_sentry",
-      "target": "designs_sentry_do_s_and_don_ts",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L381",
-      "weight": 1.0,
-      "source": "designs_sentry",
-      "target": "designs_sentry_elevation_depth",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L543",
-      "weight": 1.0,
-      "source": "designs_sentry",
-      "target": "designs_sentry_iteration_guide",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L363",
-      "weight": 1.0,
-      "source": "designs_sentry",
-      "target": "designs_sentry_layout",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L275",
-      "weight": 1.0,
-      "source": "designs_sentry",
-      "target": "designs_sentry_overview",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L512",
-      "weight": 1.0,
-      "source": "designs_sentry",
-      "target": "designs_sentry_responsive_behavior",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L394",
-      "weight": 1.0,
-      "source": "designs_sentry",
-      "target": "designs_sentry_shapes",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L324",
-      "weight": 1.0,
-      "source": "designs_sentry",
-      "target": "designs_sentry_typography",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L296",
-      "weight": 1.0,
-      "source": "designs_sentry_colors",
-      "target": "designs_sentry_brand_accent",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L321",
-      "weight": 1.0,
-      "source": "designs_sentry_colors",
-      "target": "designs_sentry_semantic",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L305",
-      "weight": 1.0,
-      "source": "designs_sentry_colors",
-      "target": "designs_sentry_surface",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L314",
-      "weight": 1.0,
-      "source": "designs_sentry_colors",
-      "target": "designs_sentry_text",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L326",
-      "weight": 1.0,
-      "source": "designs_sentry_typography",
-      "target": "designs_sentry_font_family",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L334",
-      "weight": 1.0,
-      "source": "designs_sentry_typography",
-      "target": "designs_sentry_hierarchy",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L360",
-      "weight": 1.0,
-      "source": "designs_sentry_typography",
-      "target": "designs_sentry_note_on_font_substitutes",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L355",
-      "weight": 1.0,
-      "source": "designs_sentry_typography",
-      "target": "designs_sentry_principles",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L372",
-      "weight": 1.0,
-      "source": "designs_sentry_layout",
-      "target": "designs_sentry_grid_container",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L365",
-      "weight": 1.0,
-      "source": "designs_sentry_layout",
-      "target": "designs_sentry_spacing_system",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L378",
-      "weight": 1.0,
-      "source": "designs_sentry_layout",
-      "target": "designs_sentry_whitespace_philosophy",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L391",
-      "weight": 1.0,
-      "source": "designs_sentry_elevation_depth",
-      "target": "designs_sentry_decorative_depth",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L396",
-      "weight": 1.0,
-      "source": "designs_sentry_shapes",
-      "target": "designs_sentry_border_radius_scale",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L408",
-      "weight": 1.0,
-      "source": "designs_sentry_shapes",
-      "target": "designs_sentry_photography_geometry",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L415",
-      "weight": 1.0,
-      "source": "designs_sentry_components",
-      "target": "designs_sentry_buttons",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L434",
-      "weight": 1.0,
-      "source": "designs_sentry_components",
-      "target": "designs_sentry_cards_containers",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L451",
-      "weight": 1.0,
-      "source": "designs_sentry_components",
-      "target": "designs_sentry_inputs_forms",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L460",
-      "weight": 1.0,
-      "source": "designs_sentry_components",
-      "target": "designs_sentry_navigation",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L469",
-      "weight": 1.0,
-      "source": "designs_sentry_components",
-      "target": "designs_sentry_pills_badges_and_highlight_chips",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L477",
-      "weight": 1.0,
-      "source": "designs_sentry_components",
-      "target": "designs_sentry_signature_components",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L496",
-      "weight": 1.0,
-      "source": "designs_sentry_do_s_and_don_ts",
-      "target": "designs_sentry_do",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L504",
-      "weight": 1.0,
-      "source": "designs_sentry_do_s_and_don_ts",
-      "target": "designs_sentry_don_t",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L514",
-      "weight": 1.0,
-      "source": "designs_sentry_responsive_behavior",
-      "target": "designs_sentry_breakpoints",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L531",
-      "weight": 1.0,
-      "source": "designs_sentry_responsive_behavior",
-      "target": "designs_sentry_collapsing_strategy",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L538",
-      "weight": 1.0,
-      "source": "designs_sentry_responsive_behavior",
-      "target": "designs_sentry_image_behavior",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/docs/designs/sentry.md",
-      "source_location": "L526",
-      "weight": 1.0,
-      "source": "designs_sentry_responsive_behavior",
-      "target": "designs_sentry_touch_targets",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/design/index.ts",
-      "source_location": "L39",
-      "weight": 1.0,
-      "source": "design_index",
-      "target": "design_index_design_map",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_file": "frontend/apps/web/src/components/ui/Button.js",
       "source_location": "L47",
       "weight": 1.0,
-      "source": "design_index",
-      "target": "design_index_design_meta",
+      "source": "ui_button",
+      "target": "ui_button_button",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/design/index.ts",
-      "source_location": "L37",
+      "source_file": "frontend/apps/web/src/components/ui/Button.js",
+      "source_location": "L11",
       "weight": 1.0,
-      "source": "design_index",
-      "target": "design_index_designs",
+      "source": "ui_button",
+      "target": "ui_button_variant_sx",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/design/index.ts",
-      "source_location": "L54",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L181",
       "weight": 1.0,
-      "source": "design_index",
-      "target": "design_index_getdesign",
+      "source": "utils_themecontroller",
+      "target": "utils_themecontroller_applytheme",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/design/index.ts",
-      "source_location": "L58",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L200",
       "weight": 1.0,
-      "source": "design_index",
-      "target": "design_index_resolvedesign",
+      "source": "utils_themecontroller",
+      "target": "utils_themecontroller_buildmuitheme",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/design/index.ts",
-      "source_location": "L68",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L118",
       "weight": 1.0,
-      "source": "design_index",
-      "target": "design_index_resolvetheme",
+      "source": "utils_themecontroller",
+      "target": "utils_themecontroller_computevars",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L33",
+      "weight": 1.0,
+      "source": "utils_themecontroller",
+      "target": "utils_themecontroller_designscalevars",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L74",
+      "weight": 1.0,
+      "source": "utils_themecontroller",
+      "target": "utils_themecontroller_glassvars",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L106",
+      "weight": 1.0,
+      "source": "utils_themecontroller",
+      "target": "utils_themecontroller_notevars",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L285",
+      "weight": 1.0,
+      "source": "utils_themecontroller",
+      "target": "utils_themecontroller_readstoredtheme",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L62",
+      "weight": 1.0,
+      "source": "utils_themecontroller",
+      "target": "utils_themecontroller_remtopx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "utils_themecontroller",
+      "target": "utils_themecontroller_resolvemode",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L325",
+      "weight": 1.0,
+      "source": "utils_themecontroller",
+      "target": "utils_themecontroller_watchsystem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L308",
+      "weight": 1.0,
+      "source": "utils_themecontroller",
+      "target": "utils_themecontroller_writestoredtheme",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L201",
+      "weight": 1.0,
+      "source": "utils_themecontroller_buildmuitheme",
+      "target": "utils_themecontroller_resolvemode",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L119",
+      "weight": 1.0,
+      "source": "utils_themecontroller_computevars",
+      "target": "utils_themecontroller_resolvemode",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L171",
+      "weight": 1.0,
+      "source": "utils_themecontroller_computevars",
+      "target": "utils_themecontroller_designscalevars",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L216",
+      "weight": 1.0,
+      "source": "utils_themecontroller_buildmuitheme",
+      "target": "utils_themecontroller_remtopx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L175",
+      "weight": 1.0,
+      "source": "utils_themecontroller_computevars",
+      "target": "utils_themecontroller_glassvars",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L172",
+      "weight": 1.0,
+      "source": "utils_themecontroller_computevars",
+      "target": "utils_themecontroller_notevars",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L183",
+      "weight": 1.0,
+      "source": "utils_themecontroller_applytheme",
+      "target": "utils_themecontroller_computevars",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L132",
+      "weight": 1.0,
+      "source": "utils_themecontroller_computevars",
+      "target": "src_theme_rgbtriplet"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L293",
+      "weight": 1.0,
+      "source": "utils_themecontroller_readstoredtheme",
+      "target": "src_theme_resolvesurface"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "frontend/apps/web/src/utils/themeController.js",
+      "source_location": "L315",
+      "weight": 1.0,
+      "source": "utils_themecontroller_writestoredtheme",
+      "target": "src_theme_resolvesurface"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/midnight.ts",
+      "source_location": "L60",
+      "weight": 1.0,
+      "source": "design_midnight",
+      "target": "design_midnight_dark_neutral",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/midnight.ts",
+      "source_location": "L71",
+      "weight": 1.0,
+      "source": "design_midnight",
+      "target": "design_midnight_light_neutral",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/midnight.ts",
+      "source_location": "L103",
+      "weight": 1.0,
+      "source": "design_midnight",
+      "target": "design_midnight_midnightdesign",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/midnight.ts",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "design_midnight",
+      "target": "design_midnight_palettefor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/midnight.ts",
+      "source_location": "L82",
+      "weight": 1.0,
+      "source": "design_midnight",
+      "target": "design_midnight_type",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/midnight.ts",
+      "source_location": "L98",
+      "weight": 1.0,
+      "source": "design_midnight",
+      "target": "design_midnight_type_px",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/midnight.ts",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "design_midnight",
+      "target": "src_theme",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/midnight.ts",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "design_midnight",
+      "target": "src_theme_darken",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/midnight.ts",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "design_midnight",
+      "target": "src_theme_lighten",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/midnight.ts",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "design_midnight",
+      "target": "src_theme_neutral",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/midnight.ts",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "design_midnight",
+      "target": "src_theme_palette",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/midnight.ts",
+      "source_location": "L25",
+      "weight": 1.0,
+      "source": "design_midnight_palettefor",
+      "target": "src_theme_darken",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/midnight.ts",
+      "source_location": "L46",
+      "weight": 1.0,
+      "source": "design_midnight_palettefor",
+      "target": "src_theme_lighten",
       "confidence_score": 1.0
     },
     {
@@ -35551,8 +35705,145 @@
       "source_file": "frontend/packages/core/src/design/index.ts",
       "source_location": "L35",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "design_index",
-      "target": "design_sentry",
+      "target": "design_sentry"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L67",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "design_sentry",
+      "target": "design_sentry_dark_neutral"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L79",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "design_sentry",
+      "target": "design_sentry_light_neutral"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L20",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "design_sentry",
+      "target": "design_sentry_palettefor"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L111",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "design_sentry",
+      "target": "design_sentry_sentrydesign"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L90",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "design_sentry",
+      "target": "design_sentry_type"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L106",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "design_sentry",
+      "target": "design_sentry_type_px"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "design_sentry",
+      "target": "src_theme",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "design_sentry",
+      "target": "src_theme_darken",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "design_sentry",
+      "target": "src_theme_lighten",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "design_sentry",
+      "target": "src_theme_neutral",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "design_sentry",
+      "target": "src_theme_palette",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L31",
+      "weight": 1.0,
+      "source": "design_sentry_palettefor",
+      "target": "src_theme_darken",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L53",
+      "weight": 1.0,
+      "source": "design_sentry_palettefor",
+      "target": "src_theme_lighten",
       "confidence_score": 1.0
     },
     {
@@ -35562,9 +35853,956 @@
       "source_file": "frontend/packages/core/src/design/index.ts",
       "source_location": "L35",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "design_index",
-      "target": "design_sentry_sentrydesign",
+      "target": "design_sentry_sentrydesign"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L307",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_buildpalette",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L359",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_category_order",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L113",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_clamp",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L117",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_clamp01",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L154",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_darken",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L361",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_getpalette",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L295",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_harmonize",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L128",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_hextorgb",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L67",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_hsl",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L184",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_hsltohex",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L155",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_lighten",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L146",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_mix",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L22",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_modes",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L73",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_neutral",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L214",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_neutrals",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L121",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_normalizeangle",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L94",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_palette",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L351",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_palette_categories",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L343",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_palette_map",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L341",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_palettes",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L239",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_raw_palettes",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L84",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_rawpalette",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L206",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_readableon",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L369",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_resolvemode",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L57",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_resolvesurface",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L61",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_rgb",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L157",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_rgbtohsl",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L141",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_rgbtriplet",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L43",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_surface_meta",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L37",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_surfacemeta",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L34",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_surfaces",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_thememode",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L32",
+      "weight": 1.0,
+      "source": "src_theme",
+      "target": "src_theme_themesurface",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "context": "type",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L94",
+      "weight": 1.0,
+      "source": "src_theme_palette",
+      "target": "src_theme_rawpalette",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L148",
+      "weight": 1.0,
+      "source": "src_theme_mix",
+      "target": "src_theme_clamp",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L302",
+      "weight": 1.0,
+      "source": "src_theme_harmonize",
+      "target": "src_theme_clamp01",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L186",
+      "weight": 1.0,
+      "source": "src_theme_hsltohex",
+      "target": "src_theme_clamp01",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L337",
+      "weight": 1.0,
+      "source": "src_theme_buildpalette",
+      "target": "src_theme_normalizeangle",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L310",
+      "weight": 1.0,
+      "source": "src_theme_buildpalette",
+      "target": "src_theme_hextorgb",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L147",
+      "weight": 1.0,
+      "source": "src_theme_mix",
+      "target": "src_theme_hextorgb",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L207",
+      "weight": 1.0,
+      "source": "src_theme_readableon",
+      "target": "src_theme_hextorgb",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L142",
+      "weight": 1.0,
+      "source": "src_theme_rgbtriplet",
+      "target": "src_theme_hextorgb",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L154",
+      "weight": 1.0,
+      "source": "src_theme_darken",
+      "target": "src_theme_mix",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L155",
+      "weight": 1.0,
+      "source": "src_theme_lighten",
+      "target": "src_theme_mix",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L327",
+      "weight": 1.0,
+      "source": "src_theme_buildpalette",
+      "target": "src_theme_darken",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L309",
+      "weight": 1.0,
+      "source": "src_theme_buildpalette",
+      "target": "src_theme_lighten",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L310",
+      "weight": 1.0,
+      "source": "src_theme_buildpalette",
+      "target": "src_theme_rgbtohsl",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L304",
+      "weight": 1.0,
+      "source": "src_theme_harmonize",
+      "target": "src_theme_hsltohex",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L330",
+      "weight": 1.0,
+      "source": "src_theme_buildpalette",
+      "target": "src_theme_readableon",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/theme.ts",
+      "source_location": "L321",
+      "weight": 1.0,
+      "source": "src_theme_buildpalette",
+      "target": "src_theme_harmonize",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/apps/mobile/app/_layout.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_layout",
+      "target": "app_layout_rootlayout"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L292",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry",
+      "target": "designs_sentry_colors"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L411",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry",
+      "target": "designs_sentry_components"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L494",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry",
+      "target": "designs_sentry_do_s_and_don_ts"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L381",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry",
+      "target": "designs_sentry_elevation_depth"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L543",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry",
+      "target": "designs_sentry_iteration_guide"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L363",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry",
+      "target": "designs_sentry_layout"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L275",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry",
+      "target": "designs_sentry_overview"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L512",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry",
+      "target": "designs_sentry_responsive_behavior"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L394",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry",
+      "target": "designs_sentry_shapes"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L324",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry",
+      "target": "designs_sentry_typography"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L296",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_colors",
+      "target": "designs_sentry_brand_accent"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L321",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_colors",
+      "target": "designs_sentry_semantic"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L305",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_colors",
+      "target": "designs_sentry_surface"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L314",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_colors",
+      "target": "designs_sentry_text"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L326",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_typography",
+      "target": "designs_sentry_font_family"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L334",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_typography",
+      "target": "designs_sentry_hierarchy"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L360",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_typography",
+      "target": "designs_sentry_note_on_font_substitutes"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L355",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_typography",
+      "target": "designs_sentry_principles"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L372",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_layout",
+      "target": "designs_sentry_grid_container"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L365",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_layout",
+      "target": "designs_sentry_spacing_system"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L378",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_layout",
+      "target": "designs_sentry_whitespace_philosophy"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L391",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_elevation_depth",
+      "target": "designs_sentry_decorative_depth"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L396",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_shapes",
+      "target": "designs_sentry_border_radius_scale"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L408",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_shapes",
+      "target": "designs_sentry_photography_geometry"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L415",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_components",
+      "target": "designs_sentry_buttons"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L434",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_components",
+      "target": "designs_sentry_cards_containers"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L451",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_components",
+      "target": "designs_sentry_inputs_forms"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L460",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_components",
+      "target": "designs_sentry_navigation"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L469",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_components",
+      "target": "designs_sentry_pills_badges_and_highlight_chips"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L477",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_components",
+      "target": "designs_sentry_signature_components"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L496",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_do_s_and_don_ts",
+      "target": "designs_sentry_do"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L504",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_do_s_and_don_ts",
+      "target": "designs_sentry_don_t"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L514",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_responsive_behavior",
+      "target": "designs_sentry_breakpoints"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L531",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_responsive_behavior",
+      "target": "designs_sentry_collapsing_strategy"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L538",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_responsive_behavior",
+      "target": "designs_sentry_image_behavior"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L526",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "designs_sentry_responsive_behavior",
+      "target": "designs_sentry_touch_targets"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L39",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "design_index",
+      "target": "design_index_design_map"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L47",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "design_index",
+      "target": "design_index_design_meta"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L37",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "design_index",
+      "target": "design_index_designs"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L54",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "design_index",
+      "target": "design_index_getdesign"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L58",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "design_index",
+      "target": "design_index_resolvedesign"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L68",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "design_index",
+      "target": "design_index_resolvetheme"
     },
     {
       "relation": "calls",
@@ -35573,9 +36811,9 @@
       "source_file": "frontend/packages/core/src/design/index.ts",
       "source_location": "L59",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "design_index_resolvedesign",
-      "target": "design_index_getdesign",
-      "confidence_score": 1.0
+      "target": "design_index_getdesign"
     },
     {
       "relation": "calls",
@@ -35584,69 +36822,9 @@
       "source_file": "frontend/packages/core/src/design/index.ts",
       "source_location": "L69",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "design_index_resolvetheme",
-      "target": "design_index_getdesign",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/design/sentry.ts",
-      "source_location": "L67",
-      "weight": 1.0,
-      "source": "design_sentry",
-      "target": "design_sentry_dark_neutral",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/design/sentry.ts",
-      "source_location": "L79",
-      "weight": 1.0,
-      "source": "design_sentry",
-      "target": "design_sentry_light_neutral",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/design/sentry.ts",
-      "source_location": "L20",
-      "weight": 1.0,
-      "source": "design_sentry",
-      "target": "design_sentry_palettefor",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/design/sentry.ts",
-      "source_location": "L111",
-      "weight": 1.0,
-      "source": "design_sentry",
-      "target": "design_sentry_sentrydesign",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/design/sentry.ts",
-      "source_location": "L90",
-      "weight": 1.0,
-      "source": "design_sentry",
-      "target": "design_sentry_type",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/design/sentry.ts",
-      "source_location": "L106",
-      "weight": 1.0,
-      "source": "design_sentry",
-      "target": "design_sentry_type_px",
-      "confidence_score": 1.0
+      "target": "design_index_getdesign"
     },
     {
       "relation": "contains",
@@ -37302,326 +38480,6 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L303",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_packages_core_src_theme_ts",
-      "target": "theme_buildpalette"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L109",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_packages_core_src_theme_ts",
-      "target": "theme_clamp"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L113",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_packages_core_src_theme_ts",
-      "target": "theme_clamp01"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L150",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_packages_core_src_theme_ts",
-      "target": "theme_darken"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L355",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_packages_core_src_theme_ts",
-      "target": "theme_getpalette"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L291",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_packages_core_src_theme_ts",
-      "target": "theme_harmonize"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L124",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_packages_core_src_theme_ts",
-      "target": "theme_hextorgb"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L180",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_packages_core_src_theme_ts",
-      "target": "theme_hsltohex"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L151",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_packages_core_src_theme_ts",
-      "target": "theme_lighten"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L142",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_packages_core_src_theme_ts",
-      "target": "theme_mix"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L117",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_packages_core_src_theme_ts",
-      "target": "theme_normalizeangle"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L202",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_packages_core_src_theme_ts",
-      "target": "theme_readableon"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L363",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_packages_core_src_theme_ts",
-      "target": "theme_resolvemode"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L57",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_packages_core_src_theme_ts",
-      "target": "theme_resolvesurface"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L153",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_packages_core_src_theme_ts",
-      "target": "theme_rgbtohsl"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L137",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_packages_core_src_theme_ts",
-      "target": "theme_rgbtriplet"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L144",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "theme_clamp",
-      "target": "theme_mix"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L298",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "theme_clamp01",
-      "target": "theme_harmonize"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L182",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "theme_clamp01",
-      "target": "theme_hsltohex"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L331",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "theme_normalizeangle",
-      "target": "theme_buildpalette"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L306",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "theme_hextorgb",
-      "target": "theme_buildpalette"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L143",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "theme_hextorgb",
-      "target": "theme_mix"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L203",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "theme_hextorgb",
-      "target": "theme_readableon"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L138",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "theme_hextorgb",
-      "target": "theme_rgbtriplet"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L150",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "theme_mix",
-      "target": "theme_darken"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L151",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "theme_mix",
-      "target": "theme_lighten"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L323",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "theme_darken",
-      "target": "theme_buildpalette"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L305",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "theme_lighten",
-      "target": "theme_buildpalette"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L306",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "theme_rgbtohsl",
-      "target": "theme_buildpalette"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L300",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "theme_hsltohex",
-      "target": "theme_harmonize"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L326",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "theme_readableon",
-      "target": "theme_buildpalette"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/theme.ts",
-      "source_location": "L317",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "theme_harmonize",
-      "target": "theme_buildpalette"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
       "source_file": "frontend/packages/core/src/dictation.ts",
       "source_location": "L12",
       "weight": 1.0,
@@ -37698,16 +38556,6 @@
       "confidence_score": 1.0,
       "source": "frontend_packages_core_src_numbertowords_ts",
       "target": "numbertowords_numbertoenglishwords"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/design/midnight.ts",
-      "source_location": "L17",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_packages_core_src_design_midnight_ts",
-      "target": "midnight_palettefor"
     },
     {
       "relation": "contains",
@@ -39402,186 +40250,6 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L179",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_apps_web_src_utils_themecontroller_js",
-      "target": "themecontroller_applytheme"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L198",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_apps_web_src_utils_themecontroller_js",
-      "target": "themecontroller_buildmuitheme"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L118",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_apps_web_src_utils_themecontroller_js",
-      "target": "themecontroller_computevars"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L33",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_apps_web_src_utils_themecontroller_js",
-      "target": "themecontroller_designscalevars"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L74",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_apps_web_src_utils_themecontroller_js",
-      "target": "themecontroller_glassvars"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L106",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_apps_web_src_utils_themecontroller_js",
-      "target": "themecontroller_notevars"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L283",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_apps_web_src_utils_themecontroller_js",
-      "target": "themecontroller_readstoredtheme"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L62",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_apps_web_src_utils_themecontroller_js",
-      "target": "themecontroller_remtopx"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L20",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_apps_web_src_utils_themecontroller_js",
-      "target": "themecontroller_resolvemode"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L323",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_apps_web_src_utils_themecontroller_js",
-      "target": "themecontroller_watchsystem"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L306",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_apps_web_src_utils_themecontroller_js",
-      "target": "themecontroller_writestoredtheme"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L199",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "themecontroller_resolvemode",
-      "target": "themecontroller_buildmuitheme"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L119",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "themecontroller_resolvemode",
-      "target": "themecontroller_computevars"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L169",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "themecontroller_designscalevars",
-      "target": "themecontroller_computevars"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L214",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "themecontroller_remtopx",
-      "target": "themecontroller_buildmuitheme"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L173",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "themecontroller_glassvars",
-      "target": "themecontroller_computevars"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L170",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "themecontroller_notevars",
-      "target": "themecontroller_computevars"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/apps/web/src/utils/themeController.js",
-      "source_location": "L181",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "themecontroller_computevars",
-      "target": "themecontroller_applytheme"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
       "source_file": "frontend/apps/web/src/utils/lazyWithRetry.js",
       "source_location": "L18",
       "weight": 1.0,
@@ -40478,16 +41146,6 @@
       "confidence_score": 1.0,
       "source": "frontend_apps_web_src_components_ui_iconbutton_js",
       "target": "iconbutton_iconbutton"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/apps/web/src/components/ui/Button.js",
-      "source_location": "L34",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_apps_web_src_components_ui_button_js",
-      "target": "button_button"
     },
     {
       "relation": "contains",
@@ -81331,5 +81989,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "8a54c5d543404c59bbf4994de395bd194cad8553"
+  "built_at_commit": "1f6898743e2498bf27304330faf5f678b848255e"
 }
