@@ -3,7 +3,6 @@ import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineRounded";
 import AutoFixHighIcon from "@mui/icons-material/AutoFixHigh";
 import ImageOutlinedIcon from "@mui/icons-material/ImageOutlined";
-import { COLORS } from "@constants/colors";
 
 /**
  * One line in the deck's term list — dense enough that a few dozen terms fit on
@@ -63,7 +62,7 @@ function TermRow({ term, position, selected, onToggleSelect, onEdit, onDelete })
           <IconButton
             size="small"
             onClick={stop(() => onDelete(term))}
-            sx={{ "&:hover": { color: COLORS.ERROR_RED } }}
+            sx={{ "&:hover": { color: "var(--fl-error)" } }}
           >
             <DeleteOutlineIcon fontSize="small" />
           </IconButton>

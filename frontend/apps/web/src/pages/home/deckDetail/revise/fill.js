@@ -3,7 +3,6 @@ import QuestionHeader from "./questionHeader";
 import AnswerFeedback from "./answerFeedback";
 import CloseIcon from "@mui/icons-material/Close";
 import CheckIcon from "@mui/icons-material/Check";
-import { COLORS } from "@constants/colors";
 import { checkAnswer } from "@utils/answerCheck";
 const initialState = {
   isCorrect: false,
@@ -105,7 +104,7 @@ const Fill = ({
                   position: "absolute",
                   right: "20px",
                   top: "10px",
-                  color: COLORS.LIGHT_BLUE,
+                  color: "var(--fl-success)",
                 }}
               />
             )}
@@ -115,7 +114,7 @@ const Fill = ({
                   position: "absolute",
                   right: "20px",
                   top: "10px",
-                  color: COLORS.ERROR_RED,
+                  color: "var(--fl-error)",
                 }}
               />
             )}

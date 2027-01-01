@@ -385,7 +385,7 @@ $sc-low: $error-red;
         font-weight: 700;
         font-size: 0.72rem;
         padding: 0.5rem 0.3rem;
-        border-radius: $radius-sm - 0.15rem;
+        border-radius: calc(var(--fl-radius-sm) - 0.15rem);
         cursor: pointer;
         transition: all 0.18s $ease;
 
@@ -1140,7 +1140,7 @@ $sc-low: $error-red;
     font-size: 0.72rem;
     font-weight: 800;
     padding: 0.05rem 0.4rem;
-    border-radius: $radius-sm - 0.25rem;
+    border-radius: calc(var(--fl-radius-sm) - 0.25rem);
 
     &--good {
         color: $sc-good;
@@ -1351,7 +1351,7 @@ $sc-low: $error-red;
     background: rgba(var(--fl-primary-rgb), 0.1);
     color: $main-purple;
     padding: 0.1rem 0.4rem;
-    border-radius: $radius-sm - 0.25rem;
+    border-radius: calc(var(--fl-radius-sm) - 0.25rem);
 
     &--lg {
         font-size: 1.2rem;

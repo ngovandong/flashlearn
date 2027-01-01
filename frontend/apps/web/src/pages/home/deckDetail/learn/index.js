@@ -31,7 +31,6 @@ import { LocalLoadingWrapper } from "@components/loading";
 import { speak } from "@api-services/voiceService";
 import { deckService } from "@api-services/deckService";
 import { LEARNING_TERM_PAGE_SIZE } from "@constants/pageSize";
-import { COLORS } from "@constants/colors";
 import { highlightMainWord } from "@utils/exampleText";
 import TermEditorDrawer from "../editDeck/termEditorDrawer";
 
@@ -905,7 +904,7 @@ function LearnPage()
               borderRadius: "999px",
               paddingInline: "1.5rem",
               textTransform: "none",
-              backgroundColor: COLORS.ERROR_RED,
+              backgroundColor: "var(--fl-error)",
             }}
             onClick={handleDeleteTerm}
             disabled={deleting}

@@ -9,7 +9,6 @@ import Container from "@mui/material/Container";
 import Avatar from "@mui/material/Avatar";
 import Tooltip from "@mui/material/Tooltip";
 import MenuItem from "@mui/material/MenuItem";
-import { COLORS } from "@constants/colors";
 
 import { logoutUser, selectUser } from "@app/store/authSlice";
 import { useDispatch, useSelector } from "react-redux";
@@ -179,13 +178,13 @@ function ResponsiveAppBar()
             >
               <MenuItem
                 sx={{
-                  color: COLORS.GRAY_TEXT,
+                  color: "var(--fl-text-muted)",
                   padding: ".25rem 3rem .25rem 1rem",
                   fontSize: "0.875",
                 }}
                 onClick={handleClickDeck}
               >
-                <ListItemIcon sx={{ color: COLORS.GRAY_TEXT }}>
+                <ListItemIcon sx={{ color: "var(--fl-text-muted)" }}>
                   <AutoAwesomeMotionOutlinedIcon />
                 </ListItemIcon>
                 <ListItemText>Deck</ListItemText>

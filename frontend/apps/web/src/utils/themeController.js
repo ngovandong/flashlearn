@@ -5,12 +5,13 @@ import {
   resolveNoteHighlight,
 } from "@flashlearn/core";
 import {
+  DEFAULT_DESIGN,
   DEFAULT_MODE,
   DEFAULT_PALETTE,
   DEFAULT_SURFACE,
-  NEUTRALS,
   THEME_STORAGE_KEY,
-  getPalette,
+  resolveDesign,
+  resolveTheme,
   rgbTriplet,
   resolveSurface,
 } from "@constants/themes";
@@ -28,9 +29,40 @@ export function resolveMode(mode) {
   return mode === "dark" ? "dark" : "light";
 }
 
-/** Flat card shadow — mirrors `$shadow-sm` so solid mode is byte-identical. */
-const FLAT_CARD_SHADOW =
-  "0 1px 2px rgba(40, 46, 62, 0.04), 0 1px 3px rgba(40, 46, 62, 0.06)";
+/** Design scale (radius/spacing/shadow/type/font) as CSS custom properties. */
+function designScaleVars(web) {
+  const vars = {
+    "--fl-font-sans": web.fontFamily,
+    "--fl-font-mono": web.fontFamilyMono,
+    "--fl-radius-sm": web.radii.sm,
+    "--fl-radius-md": web.radii.md,
+    "--fl-radius-lg": web.radii.lg,
+    "--fl-radius-xl": web.radii.xl,
+    "--fl-radius-pill": web.radii.pill,
+    "--fl-shadow": web.shadows.base,
+    "--fl-shadow-sm": web.shadows.sm,
+    "--fl-shadow-md": web.shadows.md,
+    "--fl-shadow-lg": web.shadows.lg,
+    "--fl-shadow-primary": web.shadows.primary,
+    "--fl-card-radius": web.cardRadius,
+    "--fl-btn-radius": web.buttonRadius,
+    "--fl-btn-weight": String(web.buttonFontWeight),
+    "--fl-border-width": web.borderWidth,
+  };
+  web.spacing.forEach((value, i) => {
+    vars[`--fl-space-${i + 1}`] = value;
+  });
+  Object.entries(web.type).forEach(([px, value]) => {
+    vars[`--fl-type-${px}`] = value;
+  });
+  return vars;
+}
+
+function remToPx(value) {
+  const n = parseFloat(value);
+  if (Number.isNaN(n)) return 4;
+  return String(value).includes("rem") ? n * 16 : n;
+}
 
 /**
  * Translucent "Liquid Glass" overrides for the neutral surface tokens + the
@@ -82,11 +114,17 @@ function noteVars(resolved) {
 }
 
 /** Compute the full set of CSS custom property values for a theme selection. */
-export function computeVars(mode, paletteId, surface) {
+export function computeVars(mode, paletteId, surface, designId) {
   const resolved = resolveMode(mode);
-  const neutral = NEUTRALS[resolved];
-  const palette = getPalette(paletteId);
-  const glass = resolveSurface(surface) === "glass";
+  const theme = resolveTheme({
+    designId,
+    mode,
+    paletteId,
+    surface,
+    prefersDark: resolved === "dark",
+  });
+  const { palette, neutral } = theme;
+  const glass = theme.surface === "glass";
 
   const base = {
       "--fl-primary": palette.primary,
@@ -108,6 +146,10 @@ export function computeVars(mode, paletteId, surface) {
       // Logo hue rotation so the brand mark matches the active palette.
       "--fl-logo-rotate": `${palette.logoRotate}deg`,
 
+      // Static semantic colours (correct/wrong feedback never re-themes).
+      "--fl-error": "#ff7873",
+      "--fl-success": "#59e8b5",
+
       "--fl-bg": neutral.bg,
       "--fl-surface": neutral.surface,
       "--fl-surface-2": neutral.surface2,
@@ -119,36 +161,90 @@ export function computeVars(mode, paletteId, surface) {
 
       // Solid defaults for the glass-aware card vars; overridden below in glass.
       "--fl-glass-backdrop": "none",
-      "--fl-card-shadow": FLAT_CARD_SHADOW,
+      "--fl-card-shadow": theme.web.shadows.sm,
 
+      ...designScaleVars(theme.web),
       ...noteVars(resolved),
   };
 
   const vars = glass ? { ...base, ...glassVars(resolved) } : base;
 
-  return { resolved, palette, neutral, glass, vars };
+  return { resolved, palette, neutral, glass, vars, design: theme.design, surface: theme.surface };
 }
 
 /** Write the theme to the document root so the whole UI re-themes instantly. */
-export function applyTheme(mode, paletteId, surface) {
+export function applyTheme(mode, paletteId, surface, designId) {
   if (typeof document === "undefined") return;
-  const { resolved, vars } = computeVars(mode, paletteId, surface);
+  const { resolved, vars, design, surface: effectiveSurface } = computeVars(
+    mode,
+    paletteId,
+    surface,
+    designId
+  );
   const root = document.documentElement;
   Object.entries(vars).forEach(([key, value]) => root.style.setProperty(key, value));
   root.dataset.theme = resolved;
+  root.dataset.design = design.id;
   // The surface material (solid | glass) is a global attribute the SCSS keys off
   // to swap every surface between opaque and the translucent "Liquid Glass" look.
-  root.dataset.material = resolveSurface(surface);
+  root.dataset.material = effectiveSurface;
   root.style.colorScheme = resolved;
 }
 
-/** Build a MUI theme that matches the active palette + mode. */
-export function buildMuiTheme(mode, paletteId) {
+/** Build a MUI theme that matches the active palette + mode + design. */
+export function buildMuiTheme(mode, paletteId, designId) {
   const resolved = resolveMode(mode);
-  const neutral = NEUTRALS[resolved];
-  const palette = getPalette(paletteId);
+  const theme = resolveTheme({
+    designId,
+    mode,
+    paletteId,
+    prefersDark: resolved === "dark",
+  });
+  const { palette, neutral } = theme;
+
+  // Classic keeps the exact MUI defaults it has always had; other designs
+  // drive shape/typography/component radii from their tokens.
+  const designOverrides =
+    theme.design.id === "classic"
+      ? {}
+      : {
+          shape: { borderRadius: remToPx(theme.web.radii.md) },
+          typography: { fontFamily: theme.web.fontFamily },
+          components: {
+            MuiButton: {
+              styleOverrides: {
+                root: {
+                  borderRadius: remToPx(theme.web.buttonRadius),
+                  fontWeight: theme.web.buttonFontWeight,
+                  textTransform: "none",
+                },
+              },
+            },
+            MuiCard: {
+              styleOverrides: {
+                root: { borderRadius: remToPx(theme.web.cardRadius) },
+              },
+            },
+            MuiPaper: {
+              styleOverrides: {
+                root: { borderRadius: remToPx(theme.web.cardRadius) },
+              },
+            },
+            MuiChip: {
+              styleOverrides: {
+                root: { borderRadius: remToPx(theme.web.radii.pill) },
+              },
+            },
+            MuiOutlinedInput: {
+              styleOverrides: {
+                root: { borderRadius: remToPx(theme.web.radii.md) },
+              },
+            },
+          },
+        };
 
   return createTheme({
+    ...designOverrides,
     palette: {
       mode: resolved,
       primary: { main: palette.primary, contrastText: palette.onPrimary },
@@ -179,19 +275,30 @@ export function readStoredTheme() {
         mode: parsed.mode || DEFAULT_MODE,
         palette: parsed.palette || DEFAULT_PALETTE,
         surface: resolveSurface(parsed.surface),
+        design: resolveDesign(parsed.design),
       };
     }
   } catch {
     /* ignore malformed cache */
   }
-  return { mode: DEFAULT_MODE, palette: DEFAULT_PALETTE, surface: DEFAULT_SURFACE };
+  return {
+    mode: DEFAULT_MODE,
+    palette: DEFAULT_PALETTE,
+    surface: DEFAULT_SURFACE,
+    design: DEFAULT_DESIGN,
+  };
 }
 
-export function writeStoredTheme(mode, palette, surface) {
+export function writeStoredTheme(mode, palette, surface, design) {
   try {
     localStorage.setItem(
       THEME_STORAGE_KEY,
-      JSON.stringify({ mode, palette, surface: resolveSurface(surface) })
+      JSON.stringify({
+        mode,
+        palette,
+        surface: resolveSurface(surface),
+        design: resolveDesign(design),
+      })
     );
   } catch {
     /* storage may be unavailable (private mode) */

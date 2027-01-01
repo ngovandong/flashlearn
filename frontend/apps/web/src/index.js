@@ -31,7 +31,12 @@ try {
 
 // Apply the cached theme before first paint to avoid a flash of default colors.
 const storedTheme = readStoredTheme();
-applyTheme(storedTheme.mode, storedTheme.palette, storedTheme.surface);
+applyTheme(
+  storedTheme.mode,
+  storedTheme.palette,
+  storedTheme.surface,
+  storedTheme.design
+);
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(

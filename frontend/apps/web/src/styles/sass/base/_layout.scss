@@ -22,7 +22,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: san-fran, Helvetica, sans-serif;
+    font-family: var(--fl-font-sans, san-fran, Helvetica, sans-serif);
 
     &:focus {
         outline: 0;

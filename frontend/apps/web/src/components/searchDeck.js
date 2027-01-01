@@ -1,7 +1,6 @@
 import { styled } from "@mui/material/styles";
 import InputBase from "@mui/material/InputBase";
 import SearchIcon from "@mui/icons-material/Search";
-import { COLORS } from "@constants/colors";
 import { CircularProgress, List, ListItemText } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { deckService } from "@api-services/deckService";
@@ -12,7 +11,7 @@ import { Link } from "react-router-dom";
 const Search = styled("div")(({ theme }) => ({
   position: "relative",
   borderRadius: theme.shape.borderRadius,
-  backgroundColor: COLORS.APP_BACKGROUND,
+  backgroundColor: "var(--fl-bg)",
   marginLeft: 0,
   marginRight: "1rem",
   width: "100%",
@@ -31,7 +30,7 @@ const SearchIconWrapper = styled("div")(({ theme }) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  color: COLORS.MINOR_TEXT,
+  color: "var(--fl-text-minor)",
 }));
 
 const StyledInputBase = styled(InputBase)(({ theme, isfocus }) => ({
@@ -43,10 +42,10 @@ const StyledInputBase = styled(InputBase)(({ theme, isfocus }) => ({
     transition: theme.transitions.create("width"),
     width: "100%",
     "::placeholder": {
-      color: COLORS.MINOR_TEXT,
+      color: "var(--fl-text-minor)",
     },
     "&:focus": {
-      border: `0.5px solid ${COLORS.MINOR_TEXT}`,
+      border: "0.5px solid var(--fl-text-minor)",
       borderRadius: theme.shape.borderRadius,
     },
     [theme.breakpoints.up("sm")]: {
@@ -73,7 +72,7 @@ const ItemContainer = styled(List)({
     borderRadius: "0.5rem",
   },
   "&::-webkit-scrollbar-thumb": {
-    backgroundColor: COLORS.PRIMARY,
+    backgroundColor: "var(--fl-primary)",
     borderRadius: "0.5rem",
   },
   "&.loading": {
