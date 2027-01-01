@@ -40,6 +40,17 @@
     color: $main-purple;
 }
 
+// Labels stay visible at every desktop width; in the lg band the items go
+// compact so all eight fit beside the logo, action buttons and search box.
+@media (min-width: 1200px) and (max-width: 1535px) {
+    .nav-item {
+        padding: 0 0.5rem;
+        margin: 0 0.05rem;
+        gap: 0.35rem;
+        font-size: $fs-13;
+    }
+}
+
 // Mobile navigation: a horizontal, scrollable pill bar that always shows every
 // section so users can see (and reach) the full app without opening a menu.
 .nav-mobile {

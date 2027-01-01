@@ -13,7 +13,7 @@ const Search = styled("div")(({ theme }) => ({
   borderRadius: theme.shape.borderRadius,
   backgroundColor: "var(--fl-bg)",
   marginLeft: 0,
-  marginRight: "1rem",
+  marginRight: 0,
   width: "100%",
   [theme.breakpoints.up("sm")]: {
     marginLeft: 0,
@@ -33,15 +33,16 @@ const SearchIconWrapper = styled("div")(({ theme }) => ({
   color: "var(--fl-text-minor)",
 }));
 
-const StyledInputBase = styled(InputBase)(({ theme, isfocus }) => ({
+const StyledInputBase = styled(InputBase)(({ theme }) => ({
   color: "inherit",
+  width: "100%",
   "& .MuiInputBase-input": {
     padding: theme.spacing(1, 1, 1, 0),
     // vertical padding + font size from searchIcon
     paddingLeft: `calc(1em + ${theme.spacing(4)})`,
-    transition: theme.transitions.create("width"),
     width: "100%",
     maxWidth: "100%",
+    minWidth: 0,
     "::placeholder": {
       color: "var(--fl-text-minor)",
     },
@@ -49,20 +50,19 @@ const StyledInputBase = styled(InputBase)(({ theme, isfocus }) => ({
       border: "0.5px solid var(--fl-text-minor)",
       borderRadius: theme.shape.borderRadius,
     },
-    [theme.breakpoints.up("sm")]: {
-      width: isfocus === "true" ? "28ch" : "18ch",
-    },
   },
 }));
 
 const ItemContainer = styled(List)({
-  backgroundColor: "white",
+  backgroundColor: "var(--fl-surface)",
   boxShadow: "var(--fl-shadow)",
+  border: "1px solid var(--fl-border)",
   borderRadius: "4px",
   padding: "0.5rem",
   position: "absolute",
-  top: "46px",
-  width: "30ch",
+  top: "calc(100% + 0.5rem)",
+  left: 0,
+  right: 0,
   overflow: "auto",
   maxHeight: "16rem",
   "&::-webkit-scrollbar": {
@@ -89,7 +89,7 @@ const Item = styled(Link)({
   display: "block",
   padding: ".25rem .5rem",
   textDecoration: "none",
-  backgroundColor: "var(--fl-surface)",
+  backgroundColor: "transparent",
   marginTop: "2px",
   marginBottom: "2px",
   borderRadius: "4px",
@@ -183,7 +183,6 @@ function SearchDeckInput() {
           onChange={handleSearchChange}
           value={searchValue}
           onFocus={() => setIsFocus(true)}
-          isfocus={isFocus.toString()}
         />
         {isFocus && (
           <ItemList

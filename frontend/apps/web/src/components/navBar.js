@@ -125,8 +125,6 @@ function ResponsiveAppBar()
                 <NavLink
                   key={link.link}
                   data-tour={link.tour}
-                  aria-label={link.name}
-                  title={link.name}
                   end={link.link === ""}
                   className={({ isActive }) =>
                     isActive ? "nav-item nav-item--active" : "nav-item"
@@ -134,13 +132,7 @@ function ResponsiveAppBar()
                   to={link.link}
                 >
                   {Icon && <Icon fontSize="small" />}
-                  <Box
-                    component="span"
-                    className="nav-item__label"
-                    sx={{ display: { lg: "none", xl: "block" } }}
-                  >
-                    {link.name}
-                  </Box>
+                  {link.name}
                 </NavLink>
               );
             })}
@@ -204,7 +196,7 @@ function ResponsiveAppBar()
             sx={{
               flexShrink: 1,
               minWidth: 0,
-              width: { sm: "11rem", lg: "12rem", xl: "16rem" },
+              width: { sm: "10.5rem", lg: "10rem", xl: "15rem" },
               display: { xs: "none", sm: "block" },
             }}
           >
