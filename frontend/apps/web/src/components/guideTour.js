@@ -273,7 +273,10 @@ function GuideTour({ open, onClose, onStepDone, onSkipAll, steps = [] }) {
           maxHeight: "calc(100dvh - 24px)",
           overflowY: "auto",
           pointerEvents: "auto",
-          backgroundColor: "var(--fl-surface)",
+          // Solid surface, not --fl-surface: in Liquid Glass that token is
+          // translucent and this card floats over the tour's dim overlay, which
+          // washed the body text out to near-zero contrast.
+          backgroundColor: "var(--fl-surface-solid)",
           border: "1px solid var(--fl-border)",
           borderRadius: "1rem",
           boxShadow: "0 1.2rem 2.8rem rgba(15, 17, 23, 0.32)",
@@ -290,7 +293,8 @@ function GuideTour({ open, onClose, onStepDone, onSkipAll, steps = [] }) {
               [placeBelow ? "top" : "bottom"]: -7,
               width: 14,
               height: 14,
-              backgroundColor: "var(--fl-surface)",
+              // Matches the tooltip card's solid surface above.
+              backgroundColor: "var(--fl-surface-solid)",
               borderLeft: "1px solid var(--fl-border)",
               borderTop: "1px solid var(--fl-border)",
               transform: `translateX(-50%) rotate(${placeBelow ? 45 : 225}deg)`,

@@ -171,6 +171,11 @@ export function computeVars(mode, paletteId, surface, designId) {
       "--fl-bg": neutral.bg,
       "--fl-surface": neutral.surface,
       "--fl-surface-2": neutral.surface2,
+      // Always-opaque surface, even in Liquid Glass (glassVars below only
+      // overrides --fl-surface/-2). Floating overlays that sit over a dim or
+      // arbitrary backdrop — e.g. the onboarding tour tooltip — must use this
+      // so their text keeps the contrast it was designed for.
+      "--fl-surface-solid": neutral.surface,
       "--fl-text": neutral.text,
       "--fl-text-minor": neutral.textMinor,
       "--fl-text-muted": neutral.textMuted,
