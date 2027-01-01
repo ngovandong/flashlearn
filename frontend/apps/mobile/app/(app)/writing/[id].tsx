@@ -228,8 +228,8 @@ export default function WritingSessionScreen() {
     const marks: TextMark[] = [
       ...((feedback?.corrections as { text?: string }[] | undefined) ?? []).map((c) => ({
         text: c.text || "",
-        color: t.mode === "dark" ? "#f87171" : "#d32f2f",
-        tint: t.alpha("#d32f2f", 0.14),
+        color: t.semantic.error,
+        tint: t.alpha(t.semantic.error, 0.14),
       })),
       ...highlights.map((h) => ({ text: h.text, color: t.neutral.text, tint: t.primaryAlpha(0.16) })),
     ];
@@ -411,7 +411,7 @@ export default function WritingSessionScreen() {
       />
 
       {sendMutation.isError ? (
-        <View style={[styles.errorBox, { backgroundColor: t.alpha("#ef4444", 0.12) }]}>
+        <View style={[styles.errorBox, { backgroundColor: t.alpha(t.semantic.error, 0.12) }]}>
           <MaterialIcons name="error-outline" size={16} color={t.semantic.error} />
           <Text style={{ color: t.semantic.error, flex: 1 }}>Could not send your message.</Text>
           <PressableScale onPress={() => canSend && sendMutation.mutate(input)}>

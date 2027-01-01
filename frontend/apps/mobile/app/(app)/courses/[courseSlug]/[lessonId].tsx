@@ -840,7 +840,7 @@ export default function CourseLessonScreen() {
           {lesson.title}
         </Text>
         {passed ? (
-          <View style={[styles.badge, { backgroundColor: t.alpha("#2e9e5b", 0.16) }]}>
+          <View style={[styles.badge, { backgroundColor: t.alpha(t.semantic.success, 0.16) }]}>
             <MaterialCommunityIcons name="check-circle" size={16} color={t.semantic.success} />
             <Text style={{ color: t.semantic.success, fontWeight: "700", fontSize: t.type["13"] }}>Passed</Text>
           </View>
@@ -944,7 +944,7 @@ export default function CourseLessonScreen() {
       {result && !rpActive && !dictationOn ? (
         <AppCard style={styles.section}>
           <View style={styles.resultRow}>
-            <Text style={[styles.resultScore, { color: result.passed ? "#2e9e5b" : t.palette.primary }]}>
+            <Text style={[styles.resultScore, { color: result.passed ? t.semantic.success : t.palette.primary }]}>
               {result.score}
             </Text>
             <View style={styles.flex}>
@@ -1015,7 +1015,7 @@ export default function CourseLessonScreen() {
             <Text
               style={[
                 styles.resultScore,
-                { color: dictationResult.score >= DICTATION_GOOD ? "#2e9e5b" : t.palette.primary },
+                { color: dictationResult.score >= DICTATION_GOOD ? t.semantic.success : t.palette.primary },
               ]}
             >
               {dictationResult.score}%
@@ -1090,7 +1090,7 @@ export default function CourseLessonScreen() {
                             <Text
                               key={k}
                               style={{
-                                color: tok.status === "missing" ? "#d14343" : t.neutral.text,
+                                color: tok.status === "missing" ? t.semantic.error : t.neutral.text,
                                 fontWeight: tok.status === "missing" ? "700" : "400",
                               }}
                             >
@@ -1106,7 +1106,7 @@ export default function CourseLessonScreen() {
                                 <Text
                                   key={k}
                                   style={{
-                                    color: tok.status === "wrong" ? "#d14343" : t.neutral.textMinor,
+                                    color: tok.status === "wrong" ? t.semantic.error : t.neutral.textMinor,
                                     textDecorationLine: tok.status === "wrong" ? "line-through" : "none",
                                   }}
                                 >
@@ -1175,7 +1175,7 @@ export default function CourseLessonScreen() {
                         {
                           color:
                             Math.round(lineResults[i].accuracyScore ?? 0) >= PASS_THRESHOLD
-                              ? "#2e9e5b"
+                              ? t.semantic.success
                               : t.palette.primary,
                         },
                       ]}
@@ -1295,7 +1295,7 @@ export default function CourseLessonScreen() {
                 <Text style={{ color: t.neutral.text, flex: 1 }} numberOfLines={2}>
                   {s.text}
                 </Text>
-                <Text style={{ color: acc >= PASS_THRESHOLD ? "#2e9e5b" : t.palette.primary, fontWeight: "800" }}>
+                <Text style={{ color: acc >= PASS_THRESHOLD ? t.semantic.success : t.palette.primary, fontWeight: "800" }}>
                   {acc}
                 </Text>
               </View>

@@ -20,8 +20,6 @@ import { unwrap } from "@/utils/apiError";
 import { useTokens, type Tokens } from "@/theme/tokens";
 
 const SESSION_SIZE = 12;
-const GREEN = "#10b981";
-const RED = "#ef4444";
 
 const KIND_ICON: Record<string, string> = {
   vocab: "style",
@@ -56,9 +54,9 @@ function OptionRow({
 }) {
   const toneStyle =
     tone === "correct"
-      ? { backgroundColor: t.alpha(GREEN, 0.16), borderColor: GREEN, borderWidth: 1.5 }
+      ? { backgroundColor: t.alpha(t.semantic.success, 0.16), borderColor: t.semantic.success, borderWidth: 1.5 }
       : tone === "wrong"
-      ? { backgroundColor: t.alpha(RED, 0.16), borderColor: RED, borderWidth: 1.5 }
+      ? { backgroundColor: t.alpha(t.semantic.error, 0.16), borderColor: t.semantic.error, borderWidth: 1.5 }
       : {};
   return (
     <PressableScale
@@ -254,7 +252,7 @@ export default function MixedReviseScreen() {
         <Text variant="labelLarge" style={{ color: t.neutral.textMinor, fontWeight: "700" }}>
           {index + 1} / {total}
         </Text>
-        <View style={[styles.streak, { backgroundColor: t.alpha("#f97316", 0.14), borderRadius: t.radii.pill }]}>
+        <View style={[styles.streak, { backgroundColor: t.alpha(t.feature("local-fire-department").fg, 0.14), borderRadius: t.radii.pill }]}>
           <MaterialIcons name="local-fire-department" size={16} color={t.feature("local-fire-department").fg} />
           <Text style={{ color: t.feature("local-fire-department").fg, fontWeight: "800", fontSize: t.type["13"] }}>{streak}</Text>
         </View>
@@ -364,8 +362,8 @@ export default function MixedReviseScreen() {
                             value={blanks[i] || ""}
                             onChangeText={(v) => setBlanks((b) => ({ ...b, [i]: v }))}
                             disabled={!!result}
-                            outlineColor={result ? (blankOk ? GREEN : RED) : undefined}
-                            activeOutlineColor={result ? (blankOk ? GREEN : RED) : t.palette.primary}
+                            outlineColor={result ? (blankOk ? t.semantic.success : t.semantic.error) : undefined}
+                            activeOutlineColor={result ? (blankOk ? t.semantic.success : t.semantic.error) : t.palette.primary}
                             outlineStyle={{ borderRadius: t.radii.md }}
                             autoCapitalize="none"
                             autoCorrect={false}
@@ -379,8 +377,8 @@ export default function MixedReviseScreen() {
                         value={textValue}
                         onChangeText={setTextValue}
                         disabled={!!result}
-                        outlineColor={result ? (result.correct ? GREEN : RED) : undefined}
-                        activeOutlineColor={result ? (result.correct ? GREEN : RED) : t.palette.primary}
+                        outlineColor={result ? (result.correct ? t.semantic.success : t.semantic.error) : undefined}
+                        activeOutlineColor={result ? (result.correct ? t.semantic.success : t.semantic.error) : t.palette.primary}
                         outlineStyle={{ borderRadius: t.radii.md }}
                         placeholder="Type what you hear…"
                         autoCapitalize="none"
@@ -455,11 +453,11 @@ export default function MixedReviseScreen() {
               <View
                 style={[
                   styles.result,
-                  { backgroundColor: result.correct ? t.alpha(GREEN, 0.12) : t.alpha(RED, 0.12), borderRadius: t.radii.md },
+                  { backgroundColor: result.correct ? t.alpha(t.semantic.success, 0.12) : t.alpha(t.semantic.error, 0.12), borderRadius: t.radii.md },
                 ]}
               >
-                <MaterialIcons name={result.correct ? "check-circle" : "cancel"} size={20} color={result.correct ? GREEN : RED} />
-                <Text style={{ color: result.correct ? "#0f9b6c" : RED, fontWeight: "700", flex: 1 }}>
+                <MaterialIcons name={result.correct ? "check-circle" : "cancel"} size={20} color={result.correct ? t.semantic.success : t.semantic.error} />
+                <Text style={{ color: result.correct ? t.semantic.success : t.semantic.error, fontWeight: "700", flex: 1 }}>
                   {result.correct
                     ? card?.kind === "speaking" && typeof result.score === "number"
                       ? `Correct! Pronunciation score: ${result.score}`

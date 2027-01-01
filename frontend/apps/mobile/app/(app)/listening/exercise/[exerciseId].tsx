@@ -79,10 +79,10 @@ function ToolChip({
   );
 }
 
-function scoreColor(score: number): string {
-  if (score === 100) return "#22c55e";
-  if (score >= 50) return "#f59e0b";
-  return "#ef4444";
+function scoreColor(score: number, t: Tokens): string {
+  if (score === 100) return t.semantic.success;
+  if (score >= 50) return t.semantic.warning;
+  return t.semantic.error;
 }
 
 export default function ListeningExerciseScreen() {
@@ -401,7 +401,7 @@ export default function ListeningExerciseScreen() {
             const done = revealed[i];
             const score = results[i]?.total ? Math.round(((results[i]?.correct ?? 0) / (results[i]!.total || 1)) * 100) : null;
             const dotColor = done
-              ? scoreColor(score ?? 0)
+              ? scoreColor(score ?? 0, t)
               : i === index
                 ? t.palette.primary
                 : t.neutral.surface2;
@@ -485,15 +485,15 @@ export default function ListeningExerciseScreen() {
               <View
                 style={[
                   styles.scoreBadge,
-                  { backgroundColor: t.alpha(scoreColor(currentResult?.total ? Math.round((currentResult.correct / currentResult.total) * 100) : 0), 0.12) },
+                  { backgroundColor: t.alpha(scoreColor(currentResult?.total ? Math.round((currentResult.correct / currentResult.total) * 100) : 0, t), 0.12) },
                 ]}
               >
                 <MaterialIcons
                   name={currentResult?.total && currentResult.correct === currentResult.total ? "check-circle" : "info"}
                   size={18}
-                  color={scoreColor(currentResult?.total ? Math.round((currentResult.correct / currentResult.total) * 100) : 0)}
+                  color={scoreColor(currentResult?.total ? Math.round((currentResult.correct / currentResult.total) * 100) : 0, t)}
                 />
-                <Text style={{ color: scoreColor(currentResult?.total ? Math.round((currentResult.correct / currentResult.total) * 100) : 0), fontWeight: "800" }}>
+                <Text style={{ color: scoreColor(currentResult?.total ? Math.round((currentResult.correct / currentResult.total) * 100) : 0, t), fontWeight: "800" }}>
                   {currentResult ? `${currentResult.correct}/${currentResult.total} words · ${currentResult.total ? Math.round((currentResult.correct / currentResult.total) * 100) : 0}%` : ""}
                 </Text>
               </View>
@@ -509,7 +509,7 @@ export default function ListeningExerciseScreen() {
                     <Text
                       key={i}
                       style={{
-                        color: ok ? t.neutral.text : "#ef4444",
+                        color: ok ? t.neutral.text : t.semantic.error,
                         fontWeight: ok ? "400" : "700",
                         textDecorationLine: ok ? "none" : "underline",
                       }}

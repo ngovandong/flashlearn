@@ -571,7 +571,7 @@ export const TOURS = [
         id: "settings.appearance",
         selector: '[data-tour="settings-appearance"]',
         title: "Make it yours",
-        body: "Switch between light and dark mode and pick a color theme — the whole app re-themes instantly.",
+        body: "Pick a whole design, switch between light and dark, choose a surface and a color theme — the whole app re-themes instantly.",
       },
       {
         id: "settings.save",

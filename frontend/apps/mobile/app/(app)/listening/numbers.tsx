@@ -369,7 +369,7 @@ export default function NumberListeningScreen() {
                 padding={12}
                 style={{
                   marginBottom: 8,
-                  borderColor: item.correct ? "#22c55e" : "#ef4444",
+                  borderColor: item.correct ? t.semantic.success : t.semantic.error,
                   borderWidth: 1,
                 }}
               >
@@ -387,7 +387,7 @@ export default function NumberListeningScreen() {
                   <MaterialIcons
                     name={item.correct ? "check-circle" : "cancel"}
                     size={20}
-                    color={item.correct ? "#22c55e" : "#ef4444"}
+                    color={item.correct ? t.semantic.success : t.semantic.error}
                   />
                 </View>
               </AppCard>
@@ -436,16 +436,16 @@ export default function NumberListeningScreen() {
               <View
                 style={[
                   styles.feedback,
-                  { backgroundColor: isCorrect ? t.alpha("#22c55e", 0.12) : t.alpha("#ef4444", 0.12) },
+                  { backgroundColor: isCorrect ? t.alpha(t.semantic.success, 0.12) : t.alpha(t.semantic.error, 0.12) },
                 ]}
               >
                 <View style={styles.rowCenter}>
                   <MaterialIcons
                     name={isCorrect ? "check-circle" : "cancel"}
                     size={20}
-                    color={isCorrect ? "#22c55e" : "#ef4444"}
+                    color={isCorrect ? t.semantic.success : t.semantic.error}
                   />
-                  <Text style={{ color: isCorrect ? "#22c55e" : "#ef4444", fontWeight: "800" }}>
+                  <Text style={{ color: isCorrect ? t.semantic.success : t.semantic.error, fontWeight: "800" }}>
                     {isCorrect ? "Correct!" : "Incorrect"}
                   </Text>
                 </View>

@@ -71,8 +71,8 @@ interface AnalysisResult {
 // the generator defaults to "Me" unless the setup screen overrides it.
 const USER_SPEAKER = "Me";
 
-const wordStatusColor = (status: string) =>
-  status === "correct" ? "#10b981" : status === "incorrect" ? "#ef4444" : "#f59e0b";
+const wordStatusColor = (status: string, t: Tokens) =>
+  status === "correct" ? t.semantic.success : status === "incorrect" ? t.semantic.error : t.semantic.warning;
 
 /** Small rounded meta chip (level / tone). */
 function MetaChip({ label, t }: { label: string; t: Tokens }) {
@@ -441,7 +441,7 @@ export default function SpeakingConversationScreen() {
       </View>
 
       {playbackError ? (
-        <View style={[styles.errorBox, { backgroundColor: t.alpha("#ef4444", 0.12), borderRadius: t.radii.md }]}>
+        <View style={[styles.errorBox, { backgroundColor: t.alpha(t.semantic.error, 0.12), borderRadius: t.radii.md }]}>
           <MaterialIcons name="error-outline" size={18} color={t.semantic.error} />
           <Text style={{ color: t.semantic.error, flex: 1 }}>{playbackError}</Text>
         </View>
@@ -686,7 +686,7 @@ export default function SpeakingConversationScreen() {
                 </Text>
                 <View style={styles.wordWrap}>
                   {wordAnalysis.map((w, i) => {
-                    const color = wordStatusColor(w.status);
+                    const color = wordStatusColor(w.status, t);
                     const isActive = selectedWord?.word === w.word;
                     return (
                       <PressableScale

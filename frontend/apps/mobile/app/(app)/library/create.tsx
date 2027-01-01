@@ -80,7 +80,7 @@ export default function CreateDeckScreen() {
             <Switch value={isPublic} onValueChange={setIsPublic} color={t.palette.primary} />
           </View>
           {error ? (
-            <Text style={{ color: t.mode === "dark" ? "#f87171" : "#d32f2f", marginTop: 8 }}>{error}</Text>
+            <Text style={{ color: t.semantic.error, marginTop: 8 }}>{error}</Text>
           ) : null}
           <GradientButton
             label="Create deck"

@@ -20,8 +20,6 @@ import { unwrap } from "@/utils/apiError";
 import { speakText } from "@/utils/audio";
 import { useTokens, type Tokens } from "@/theme/tokens";
 
-const GREEN = "#10b981";
-const RED = "#ef4444";
 
 interface ExplanationBlock {
   label?: string;
@@ -359,8 +357,8 @@ function TapChip({
   const map = {
     default: { bg: t.neutral.surface2, fg: t.neutral.text },
     selected: { bg: t.palette.primary, fg: t.palette.onPrimary },
-    correct: { bg: t.alpha(GREEN, 0.16), fg: GREEN },
-    wrong: { bg: t.alpha(RED, 0.16), fg: RED },
+    correct: { bg: t.alpha(t.semantic.success, 0.16), fg: t.semantic.success },
+    wrong: { bg: t.alpha(t.semantic.error, 0.16), fg: t.semantic.error },
   }[tone];
   return (
     <PressableScale
@@ -755,7 +753,7 @@ function ExerciseCard({ exercise, unitTitle }: { exercise: GrammarExercise; unit
             {r && !r.correct ? (
               <>
                 {(r.answers ?? []).length > 0 ? (
-                  <Text style={{ color: RED, marginTop: 6, fontWeight: "600" }}>
+                  <Text style={{ color: t.semantic.error, marginTop: 6, fontWeight: "600" }}>
                     Answer: {(r.answers ?? []).join(", ")}
                   </Text>
                 ) : null}
@@ -780,7 +778,7 @@ function ExerciseCard({ exercise, unitTitle }: { exercise: GrammarExercise; unit
                   </View>
                 ) : null}
                 {explain[i] && "error" in explain[i] ? (
-                  <Text style={{ color: RED, marginTop: 4 }}>{explain[i].error}</Text>
+                  <Text style={{ color: t.semantic.error, marginTop: 4 }}>{explain[i].error}</Text>
                 ) : null}
               </>
             ) : null}
@@ -794,9 +792,9 @@ function ExerciseCard({ exercise, unitTitle }: { exercise: GrammarExercise; unit
             <MaterialIcons
               name={result.completed ? "check-circle" : "cancel"}
               size={20}
-              color={result.completed ? GREEN : RED}
+              color={result.completed ? t.semantic.success : t.semantic.error}
             />
-            <Text style={{ color: result.completed ? GREEN : RED, fontWeight: "800" }}>
+            <Text style={{ color: result.completed ? t.semantic.success : t.semantic.error, fontWeight: "800" }}>
               Score: {result.score}%
             </Text>
           </View>
@@ -852,7 +850,7 @@ function FillBlankItem({ item, given, result, onBlank }: ItemViewProps) {
       ) : null}
       {Array.from({ length: count }).map((_, idx) => {
         const ok = result?.blanks?.[idx];
-        const borderColor = result ? (ok ? GREEN : RED) : t.neutral.border;
+        const borderColor = result ? (ok ? t.semantic.success : t.semantic.error) : t.neutral.border;
         return (
           <TextInput
             key={idx}
@@ -876,7 +874,7 @@ function FillBlankItem({ item, given, result, onBlank }: ItemViewProps) {
 function RewriteItem({ item, given, result, onSelect }: ItemViewProps) {
   const t = useTokens();
   const ok = result?.correct;
-  const borderColor = result ? (ok ? GREEN : RED) : t.neutral.border;
+  const borderColor = result ? (ok ? t.semantic.success : t.semantic.error) : t.neutral.border;
   return (
     <View>
       {item.text ? (
@@ -931,7 +929,7 @@ function ChooseItem({ item, exerciseOptions, given, result, onSelect }: ItemView
 function ReorderItem({ order, result, onMoveToLine, onMoveToBank }: ItemViewProps) {
   const t = useTokens();
   if (!order) return null;
-  const lineColor = result ? (result.correct ? GREEN : RED) : t.neutral.border;
+  const lineColor = result ? (result.correct ? t.semantic.success : t.semantic.error) : t.neutral.border;
   return (
     <View>
       <View style={[styles.tokenLine, { borderColor: lineColor, borderRadius: t.radii.md }]}>

@@ -15,7 +15,6 @@ import { queryKeys } from "@/query/keys";
 import { unwrap } from "@/utils/apiError";
 import { useTokens } from "@/theme/tokens";
 
-const SUCCESS_GREEN = "#22c55e";
 
 interface ExerciseProgress {
   status?: string;
@@ -65,7 +64,7 @@ export default function ListeningTopicScreen() {
                 disabled={!hasAudio}
                 trailing={
                   done ? (
-                    <MaterialIcons name="check-circle" size={22} color={SUCCESS_GREEN} />
+                    <MaterialIcons name="check-circle" size={22} color={t.semantic.success} />
                   ) : undefined
                 }
                 onPress={hasAudio ? () => router.push(`/listening/exercise/${item.id}`) : undefined}

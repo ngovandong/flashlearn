@@ -4,11 +4,7 @@ import DarkModeOutlinedIcon from "@mui/icons-material/DarkModeOutlined";
 import SettingsBrightnessOutlinedIcon from "@mui/icons-material/SettingsBrightnessOutlined";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import { useAppTheme } from "@app/themeContext";
-import {
-  CATEGORY_ORDER,
-  PALETTE_CATEGORIES,
-  SURFACE_META,
-} from "@constants/themes";
+import { CATEGORY_ORDER, DESIGN_META, PALETTE_CATEGORIES, SURFACE_META } from "@constants/themes";
 
 const MODE_OPTIONS = [
   { id: "light", label: "Light", Icon: LightModeOutlinedIcon },
@@ -63,12 +59,32 @@ function PaletteSwatch({ palette, selected, onSelect }) {
 }
 
 function AppearanceSettings() {
-  const { mode, palette, surface, setMode, setPalette, setSurface } =
+  const { mode, palette, surface, design, designMeta, setMode, setPalette, setSurface, setDesign } =
     useAppTheme();
 
   return (
     <div className="settings-card appearance-card" data-tour="settings-appearance">
       <h5 className="settings-section-title">Appearance</h5>
+
+      <div className="settings-field">
+        <label>Design</label>
+        <small className="appearance-hint">
+          Pick a whole design system — colours, shapes and type. Classic keeps your palettes and
+          Liquid Glass; other designs use their own fixed colours.
+        </small>
+        <div className="surface-options">
+          {DESIGN_META.map((meta) => (
+            <SurfaceOption
+              key={meta.id}
+              meta={meta}
+              selected={design === meta.id}
+              onSelect={setDesign}
+            />
+          ))}
+        </div>
+      </div>
+
+      <hr className="settings-divider" />
 
       <div className="settings-field">
         <label>Color mode</label>
@@ -91,50 +107,58 @@ function AppearanceSettings() {
         </div>
       </div>
 
-      <hr className="settings-divider" />
+      {designMeta.supports.surfaces ? (
+        <>
+          <hr className="settings-divider" />
 
-      <div className="settings-field">
-        <label>Surface style</label>
-        <small className="appearance-hint">
-          Choose the material of cards, bars and menus. Liquid Glass turns them
-          translucent and frosted, like iOS.
-        </small>
-        <div className="surface-options">
-          {SURFACE_META.map((meta) => (
-            <SurfaceOption
-              key={meta.id}
-              meta={meta}
-              selected={surface === meta.id}
-              onSelect={setSurface}
-            />
-          ))}
-        </div>
-      </div>
-
-      <hr className="settings-divider" />
-
-      <div className="settings-field">
-        <label>Color theme</label>
-        <small className="appearance-hint">
-          Pick an accent palette — it applies across the whole app instantly.
-        </small>
-
-        {CATEGORY_ORDER.map((category) => (
-          <div key={category} className="palette-group">
-            <div className="palette-group__title">{category}</div>
-            <div className="palette-grid">
-              {(PALETTE_CATEGORIES[category] || []).map((p) => (
-                <PaletteSwatch
-                  key={p.id}
-                  palette={p}
-                  selected={palette === p.id}
-                  onSelect={setPalette}
+          <div className="settings-field">
+            <label>Surface style</label>
+            <small className="appearance-hint">
+              Choose the material of cards, bars and menus. Liquid Glass turns them translucent and
+              frosted, like iOS.
+            </small>
+            <div className="surface-options">
+              {SURFACE_META.map((meta) => (
+                <SurfaceOption
+                  key={meta.id}
+                  meta={meta}
+                  selected={surface === meta.id}
+                  onSelect={setSurface}
                 />
               ))}
             </div>
           </div>
-        ))}
-      </div>
+        </>
+      ) : null}
+
+      {designMeta.supports.palettes ? (
+        <>
+          <hr className="settings-divider" />
+
+          <div className="settings-field">
+            <label>Color theme</label>
+            <small className="appearance-hint">
+              Pick an accent palette — it applies across the whole app instantly.
+            </small>
+
+            {CATEGORY_ORDER.map((category) => (
+              <div key={category} className="palette-group">
+                <div className="palette-group__title">{category}</div>
+                <div className="palette-grid">
+                  {(PALETTE_CATEGORIES[category] || []).map((p) => (
+                    <PaletteSwatch
+                      key={p.id}
+                      palette={p}
+                      selected={palette === p.id}
+                      onSelect={setPalette}
+                    />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </>
+      ) : null}
     </div>
   );
 }

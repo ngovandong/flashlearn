@@ -48,7 +48,7 @@ export default function InviteScreen() {
           <FeatureTile icon={status === "ok" ? "emoji-events" : "spellcheck"} size={72} variant="solid" />
           <Text
             variant="titleLarge"
-            style={{ color: status === "ok" ? t.neutral.text : "#ef4444", textAlign: "center", fontWeight: "800", marginTop: 18 }}
+            style={{ color: status === "ok" ? t.neutral.text : t.semantic.error, textAlign: "center", fontWeight: "800", marginTop: 18 }}
           >
             {message}
           </Text>

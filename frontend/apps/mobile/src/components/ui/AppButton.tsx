@@ -64,7 +64,7 @@ export function AppButton({
     disabled
       ? { backgroundColor: t.neutral.surface2 }
       : isDanger
-        ? { backgroundColor: "#e5484d" }
+        ? { backgroundColor: t.semantic.error }
         : isSecondary
           ? { backgroundColor: t.neutral.surface, borderWidth: 1, borderColor: t.neutral.borderStrong }
           : isGhost

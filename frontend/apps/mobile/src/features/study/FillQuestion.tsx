@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { View, StyleSheet } from "react-native";
 import { Button, Text, TextInput, useTheme } from "react-native-paper";
+import { useTokens } from "@/theme/tokens";
 import { checkAnswer, diffAnswer } from "@flashlearn/core";
 import type { Question } from "@flashlearn/core";
 
@@ -12,6 +13,7 @@ interface Props {
 
 export function FillQuestion({ question, onAnswer, disabled }: Props) {
   const theme = useTheme();
+  const t = useTokens();
   const [value, setValue] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [result, setResult] = useState<ReturnType<typeof checkAnswer> | null>(null);
@@ -71,7 +73,7 @@ export function FillQuestion({ question, onAnswer, disabled }: Props) {
       {submitted && result ? (
         <Text
           style={{
-            color: result.isCorrect ? "#2e7d32" : theme.colors.error,
+            color: result.isCorrect ? t.semantic.success : theme.colors.error,
             textAlign: "center",
           }}
         >

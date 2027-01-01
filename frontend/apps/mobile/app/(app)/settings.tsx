@@ -12,6 +12,7 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   CATEGORY_ORDER,
+  DESIGN_META,
   PALETTE_CATEGORIES,
   type Palette,
   type ThemeMode,
@@ -22,6 +23,8 @@ import { useAppTheme } from "@/theme/ThemeProvider";
 import { useAppDispatch } from "@/store/hooks";
 import { logoutUser } from "@/store/authSlice";
 import { AppCard } from "@/components/ui/AppCard";
+import { AppButton } from "@/components/ui/AppButton";
+import { GradientButton } from "@/components/ui/GradientButton";
 import { GradientSurface } from "@/components/ui/GradientSurface";
 import { useFloatingTabBarHeight } from "@/components/ui/FloatingTabBar";
 import { useTokens, type Tokens } from "@/theme/tokens";
@@ -80,7 +83,8 @@ function PaletteSwatch({
 export default function SettingsScreen() {
   const t = useTokens();
   const tabBarHeight = useFloatingTabBarHeight();
-  const { mode, palette, surface, setMode, setPalette, setSurface } = useAppTheme();
+  const { mode, palette, surface, design, designMeta, setMode, setPalette, setSurface, setDesign } =
+    useAppTheme();
   const dispatch = useAppDispatch();
   const queryClient = useQueryClient();
   const assistant = useAssistantPrefs();
@@ -150,6 +154,11 @@ export default function SettingsScreen() {
     persistTheme({ theme_palette: id });
   };
 
+  const handleDesign = (id: string) => {
+    setDesign(id);
+    persistTheme({ theme_design: id });
+  };
+
   const handleLogout = () => {
     queryClient.clear();
     dispatch(logoutUser());
@@ -166,6 +175,16 @@ export default function SettingsScreen() {
           <Text variant="titleMedium" style={[styles.cardTitle, { color: t.neutral.text }]}>
             Appearance
           </Text>
+          <Text variant="bodySmall" style={{ color: t.neutral.textMinor }}>
+            Design
+          </Text>
+          <SegmentedButtons
+            value={design}
+            onValueChange={(v) => handleDesign(v)}
+            style={{ marginTop: 6, marginBottom: 14 }}
+            buttons={DESIGN_META.map((d) => ({ value: d.id, label: d.name }))}
+          />
+
           <SegmentedButtons
             value={mode}
             onValueChange={(v) => handleMode(v as ThemeMode)}
@@ -176,6 +195,8 @@ export default function SettingsScreen() {
             ]}
           />
 
+          {designMeta.supports.surfaces ? (
+            <>
           <Text variant="bodySmall" style={{ color: t.neutral.textMinor, marginTop: 14 }}>
             Surface style
           </Text>
@@ -188,7 +209,11 @@ export default function SettingsScreen() {
               { value: "glass", label: "Liquid Glass", icon: "blur" },
             ]}
           />
+            </>
+          ) : null}
 
+          {designMeta.supports.palettes ? (
+            <>
           <Text variant="bodySmall" style={{ color: t.neutral.textMinor, marginTop: 14 }}>
             Color theme
           </Text>
@@ -214,6 +239,8 @@ export default function SettingsScreen() {
               </View>
             </View>
           ))}
+            </>
+          ) : null}
         </AppCard>
 
         <AppCard padding={16} style={styles.card}>
@@ -236,15 +263,13 @@ export default function SettingsScreen() {
             disabled={!dailyReminder}
             style={{ marginTop: 12 }}
           />
-          <Button
-            mode="contained"
+          <GradientButton
+            label="Save settings"
             loading={mutation.isPending}
             disabled={settingsLoading}
             onPress={save}
             style={styles.save}
-          >
-            Save settings
-          </Button>
+          />
         </AppCard>
 
         <AppCard padding={16} style={styles.card}>
@@ -292,9 +317,7 @@ export default function SettingsScreen() {
           <Text variant="titleMedium" style={[styles.cardTitle, { color: t.neutral.text }]}>
             Account
           </Text>
-          <Button mode="outlined" icon="logout" onPress={handleLogout}>
-            Log out
-          </Button>
+          <AppButton label="Log out" variant="secondary" icon="logout" onPress={handleLogout} />
         </AppCard>
       </ScrollView>
 

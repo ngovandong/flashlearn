@@ -20,9 +20,8 @@ Markdown (with a small YAML frontmatter header) and are readable by any tool —
 **open the linked file for the full rule.** Summaries:
 
 ### 1. Theme adherence (frontend) — `.cursor/rules/frontend-theming.mdc`
-Applies to `frontend/apps/web/src/**`. The app is themeable at runtime (light/dark +
-palette) via CSS custom properties. All new/updated UI MUST use theme tokens —
-never hardcode brand/neutral/surface/text/border colors.
+Applies to `frontend/apps/web/src/**` and `frontend/apps/mobile/**`. The app is themeable at runtime (design × light/dark + palette) via CSS custom properties (web) / resolved tokens (mobile). All new/updated UI MUST use theme tokens —
+never hardcode brand/neutral/surface/text/border colors. `npm run lint:design` enforces this in `frontend/`.
 - SCSS: use Sass aliases (`$main-purple`, `$surface`, `$main-text-color`, …) and
   the `@mixin`s (`card`, `purple_btn`, …) from `base/_variables.scss` & `_mixins.scss`.
 - JS/MUI `sx`: reference CSS vars directly (`var(--fl-text)`,

@@ -24,7 +24,7 @@ function isDismissed() {
 }
 
 function ThemeSuggestion() {
-  const { mode, palette, setPalette } = useAppTheme();
+  const { mode, palette, designMeta, setPalette } = useAppTheme();
   const navigate = useNavigate();
   const [show, setShow] = useState(false);
   const [closed, setClosed] = useState(false);
@@ -54,6 +54,9 @@ function ThemeSuggestion() {
   };
 
   const open = show && !closed;
+
+  // Palette suggestions only apply to designs that support user palettes.
+  if (!designMeta.supports.palettes) return null;
 
   return (
     <Slide direction="up" in={open} mountOnEnter unmountOnExit>
