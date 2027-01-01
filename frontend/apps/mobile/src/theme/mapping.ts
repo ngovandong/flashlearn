@@ -3,21 +3,27 @@ import {
   DarkTheme as NavDarkTheme,
   DefaultTheme as NavDefaultTheme,
 } from "expo-router";
-import { NEUTRALS, getPalette } from "@flashlearn/core";
+import { resolveTheme } from "@flashlearn/core";
 
 const SEMANTIC_ERROR = "#e5484d";
 type NavigationTheme = typeof NavDefaultTheme;
 
 /**
- * Map a FlashLearn core palette + resolved light/dark mode onto a React Native
+ * Map the resolved design (palette + mode + design) onto a React Native
  * Paper MD3 theme. Pure function so it can be unit-tested without native code.
+ * Omitting `designId` keeps the original Classic behaviour.
  */
 export function buildPaperTheme(
   paletteId: string,
-  resolvedMode: "light" | "dark"
+  resolvedMode: "light" | "dark",
+  designId?: string
 ): MD3Theme {
-  const palette = getPalette(paletteId);
-  const n = NEUTRALS[resolvedMode];
+  const { palette, neutral: n } = resolveTheme({
+    designId,
+    mode: resolvedMode,
+    paletteId,
+    prefersDark: resolvedMode === "dark",
+  });
   const base = resolvedMode === "dark" ? MD3DarkTheme : MD3LightTheme;
 
   return {
@@ -44,13 +50,18 @@ export function buildPaperTheme(
   };
 }
 
-/** Matching React Navigation theme so headers/tab bars follow the palette. */
+/** Matching React Navigation theme so headers/tab bars follow the design. */
 export function buildNavigationTheme(
   paletteId: string,
-  resolvedMode: "light" | "dark"
+  resolvedMode: "light" | "dark",
+  designId?: string
 ): NavigationTheme {
-  const palette = getPalette(paletteId);
-  const n = NEUTRALS[resolvedMode];
+  const { palette, neutral: n } = resolveTheme({
+    designId,
+    mode: resolvedMode,
+    paletteId,
+    prefersDark: resolvedMode === "dark",
+  });
   const base = resolvedMode === "dark" ? NavDarkTheme : NavDefaultTheme;
 
   return {

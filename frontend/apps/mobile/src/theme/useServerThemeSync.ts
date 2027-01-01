@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import {
+  DESIGN_MAP,
   MODES,
   PALETTE_MAP,
   SURFACES,
@@ -19,7 +20,7 @@ import { useAppTheme } from "@/theme/ThemeProvider";
  */
 export function useServerThemeSync() {
   const token = useAppSelector(selectToken);
-  const { setMode, setPalette, setSurface } = useAppTheme();
+  const { setMode, setPalette, setSurface, setDesign } = useAppTheme();
   const syncedRef = useRef(false);
 
   useEffect(() => {
@@ -34,6 +35,7 @@ export function useServerThemeSync() {
         const mode = settings.theme_mode;
         const palette = settings.theme_palette;
         const surface = settings.theme_surface;
+        const design = settings.theme_design;
         if (mode && MODES.includes(mode as ThemeMode)) {
           setMode(mode as ThemeMode);
         }
@@ -42,6 +44,9 @@ export function useServerThemeSync() {
         }
         if (surface && SURFACES.includes(surface as ThemeSurface)) {
           setSurface(surface as ThemeSurface);
+        }
+        if (design && DESIGN_MAP[design]) {
+          setDesign(design);
         }
       } catch {
         // Non-fatal: fall back to the locally stored theme.
@@ -52,5 +57,5 @@ export function useServerThemeSync() {
     return () => {
       cancelled = true;
     };
-  }, [token, setMode, setPalette, setSurface]);
+  }, [token, setMode, setPalette, setSurface, setDesign]);
 }

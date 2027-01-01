@@ -21,13 +21,13 @@ export function GradientButton({ label, onPress, loading, disabled, icon, style 
   const inactive = disabled || loading;
 
   const inner = (
-    <View style={styles.inner}>
+    <View style={[styles.inner, { height: t.buttonHeight }]}>
       {loading ? (
-        <ActivityIndicator color="#ffffff" size="small" />
+        <ActivityIndicator color={t.palette.onPrimary} size="small" />
       ) : (
         <>
-          {icon ? <MaterialIcons name={icon as any} size={20} color="#ffffff" /> : null}
-          <Text style={styles.label}>{label}</Text>
+          {icon ? <MaterialIcons name={icon as any} size={20} color={t.palette.onPrimary} /> : null}
+          <Text style={[styles.label, { color: t.palette.onPrimary, fontWeight: t.buttonFontWeight, fontSize: t.type["16"] ?? 16 }]}>{label}</Text>
         </>
       )}
     </View>
@@ -38,11 +38,11 @@ export function GradientButton({ label, onPress, loading, disabled, icon, style 
       <View
         style={[
           styles.base,
-          { backgroundColor: t.neutral.surface2, borderRadius: t.radii.pill },
+          { backgroundColor: t.neutral.surface2, borderRadius: t.buttonRadius },
           style,
         ]}
       >
-        <View style={styles.inner}>
+        <View style={[styles.inner, { height: t.buttonHeight }]}>
           {loading ? (
             <ActivityIndicator color={t.neutral.textMinor} size="small" />
           ) : (
@@ -56,9 +56,9 @@ export function GradientButton({ label, onPress, loading, disabled, icon, style 
   return (
     <PressableScale
       onPress={onPress}
-      style={[styles.base, { borderRadius: t.radii.pill }, t.shadow, style]}
+      style={[styles.base, { borderRadius: t.buttonRadius }, t.shadow, style]}
     >
-      <GradientSurface style={[styles.fill, { borderRadius: t.radii.pill }]}>
+      <GradientSurface style={[styles.fill, { borderRadius: t.buttonRadius }]}>
         {inner}
       </GradientSurface>
     </PressableScale>
@@ -73,7 +73,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 8,
-    height: 52,
+    // height comes from the design's buttonHeight token (inline below)
+    minHeight: 44,
     paddingHorizontal: 20,
   },
   label: { color: "#ffffff", fontWeight: "800", fontSize: 16 },

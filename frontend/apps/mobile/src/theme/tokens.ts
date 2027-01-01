@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Easing, Platform, type EasingFunction, type ViewStyle } from "react-native";
-import { getPalette, hexToRgb, NEUTRALS, rgbTriplet, type Neutral, type Palette } from "@flashlearn/core";
+import { hexToRgb, resolveTheme, rgbTriplet, type Neutral, type Palette } from "@flashlearn/core";
 import { useAppTheme } from "@/theme/ThemeProvider";
 
 /**
@@ -87,6 +87,8 @@ export interface GlassTokens {
 }
 
 export interface Tokens {
+  /** Active design-system id (e.g. "classic"). */
+  design: string;
   mode: "light" | "dark";
   palette: Palette;
   neutral: Neutral;
@@ -96,6 +98,14 @@ export interface Tokens {
   /** Elevated card / surface presets. */
   radii: { sm: number; md: number; lg: number; xl: number; pill: number };
   spacing: { xs: number; sm: number; md: number; lg: number; xl: number };
+  /** Type scale (px sizes as keys, mirroring the web `--fl-type-*` tokens). */
+  type: Record<string, number>;
+  /** Corner radius for standard cards in the active design. */
+  cardRadius: number;
+  /** Shared button shape from the active design. */
+  buttonRadius: number;
+  buttonHeight: number;
+  buttonFontWeight: "600" | "700" | "800";
   /** Soft elevation shadow (iOS + Android). */
   shadow: ViewStyle;
   /** Stronger shadow for hero / floating surfaces. */
@@ -115,7 +125,11 @@ export interface Tokens {
   tintSurface: (hex: string, amount: number) => string;
 }
 
-function makeShadow(mode: "light" | "dark", strong: boolean): ViewStyle {
+function makeShadow(
+  mode: "light" | "dark",
+  strong: boolean,
+  elevation: { card: number; strong: number }
+): ViewStyle {
   const opacity = mode === "dark" ? (strong ? 0.5 : 0.35) : strong ? 0.16 : 0.08;
   if (Platform.OS === "android") {
     return {
@@ -132,18 +146,25 @@ function makeShadow(mode: "light" | "dark", strong: boolean): ViewStyle {
     shadowOffset: { width: 0, height: strong ? 10 : 6 },
     shadowOpacity: opacity,
     shadowRadius: strong ? 22 : 14,
-    elevation: strong ? 8 : 3,
+    elevation: strong ? elevation.strong : elevation.card,
   };
 }
 
 export function useTokens(): Tokens {
-  const { palette: paletteId, resolvedMode, surface } = useAppTheme();
+  const { palette: paletteId, resolvedMode, surface, design } = useAppTheme();
 
   return useMemo(() => {
-    const palette = getPalette(paletteId);
-    const neutral = NEUTRALS[resolvedMode];
+    const theme = resolveTheme({
+      designId: design,
+      mode: resolvedMode,
+      paletteId,
+      surface,
+      prefersDark: resolvedMode === "dark",
+    });
+    const palette = theme.palette;
+    const neutral = theme.neutral;
     const primaryRgb = rgbTriplet(palette.primary);
-    const glassOn = surface === "glass";
+    const glassOn = theme.surface === "glass";
     const glass: GlassTokens = {
       enabled: glassOn,
       tint: resolvedMode,
@@ -184,19 +205,25 @@ export function useTokens(): Tokens {
     };
 
     return {
+      design: theme.design.id,
       mode: resolvedMode,
       palette,
       neutral,
       gradient: palette.gradient,
       glass,
-      radii: { sm: 10, md: 14, lg: 20, xl: 28, pill: 999 },
-      spacing: { xs: 4, sm: 8, md: 12, lg: 16, xl: 24 },
-      shadow: makeShadow(resolvedMode, false),
-      shadowStrong: makeShadow(resolvedMode, true),
+      radii: theme.native.radii,
+      spacing: theme.native.spacing,
+      type: theme.native.type,
+      cardRadius: theme.native.cardRadius,
+      buttonRadius: theme.native.buttonRadius,
+      buttonHeight: theme.native.buttonHeight,
+      buttonFontWeight: theme.native.buttonFontWeight,
+      shadow: makeShadow(resolvedMode, false, theme.native.elevation),
+      shadowStrong: makeShadow(resolvedMode, true, theme.native.elevation),
       primaryAlpha: (a: number) => `rgba(${primaryRgb}, ${a})`,
       feature,
       alpha,
       tintSurface,
     };
-  }, [paletteId, resolvedMode, surface]);
+  }, [paletteId, resolvedMode, surface, design]);
 }
