@@ -16,7 +16,8 @@ import { initSentry, Sentry } from "@/config/sentry";
 initSentry();
 
 function RootLayout() {
-  // Self-hosted open font substitutes for design faces (Inter / Newsreader).
+  // Self-hosted open font substitutes for design faces (Inter / Newsreader
+  // for Midnight; Rubik / Space Grotesk for Sentry).
   // Registered under their family names; designs opt in via fontFamily tokens.
   const [fontsLoaded] = useFonts({
     Inter: require("../assets/fonts/Inter-Regular.ttf"),
@@ -25,6 +26,12 @@ function RootLayout() {
     "Inter-Bold": require("../assets/fonts/Inter-Bold.ttf"),
     Newsreader: require("../assets/fonts/Newsreader-Regular.ttf"),
     "Newsreader-Medium": require("../assets/fonts/Newsreader-Medium.ttf"),
+    Rubik: require("../assets/fonts/Rubik-Regular.ttf"),
+    "Rubik-Medium": require("../assets/fonts/Rubik-Medium.ttf"),
+    "Rubik-SemiBold": require("../assets/fonts/Rubik-SemiBold.ttf"),
+    "Rubik-Bold": require("../assets/fonts/Rubik-Bold.ttf"),
+    SpaceGrotesk: require("../assets/fonts/SpaceGrotesk-Medium.ttf"),
+    "SpaceGrotesk-Bold": require("../assets/fonts/SpaceGrotesk-Bold.ttf"),
   });
   if (!fontsLoaded) return null;
   return (

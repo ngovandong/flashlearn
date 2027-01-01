@@ -12,6 +12,7 @@ import {
 } from "../theme";
 import { classicDesign } from "./classic";
 import { midnightDesign } from "./midnight";
+import { sentryDesign } from "./sentry";
 import type {
   DesignDefinition,
   DesignMeta,
@@ -31,8 +32,9 @@ export type {
 
 export { classicDesign } from "./classic";
 export { midnightDesign } from "./midnight";
+export { sentryDesign } from "./sentry";
 
-export const DESIGNS: DesignDefinition[] = [classicDesign, midnightDesign];
+export const DESIGNS: DesignDefinition[] = [classicDesign, midnightDesign, sentryDesign];
 
 export const DESIGN_MAP: Record<string, DesignDefinition> = DESIGNS.reduce(
   (acc, d) => {

@@ -73,6 +73,42 @@
     font-style: italic;
 }
 
+@font-face {
+    src: url(../../fonts/Rubik-Regular.ttf);
+    font-family: rubik;
+    font-weight: 400;
+}
+
+@font-face {
+    src: url(../../fonts/Rubik-Medium.ttf);
+    font-family: rubik;
+    font-weight: 500;
+}
+
+@font-face {
+    src: url(../../fonts/Rubik-SemiBold.ttf);
+    font-family: rubik;
+    font-weight: 600;
+}
+
+@font-face {
+    src: url(../../fonts/Rubik-Bold.ttf);
+    font-family: rubik;
+    font-weight: 700;
+}
+
+@font-face {
+    src: url(../../fonts/SpaceGrotesk-Medium.ttf);
+    font-family: "Space Grotesk";
+    font-weight: 500;
+}
+
+@font-face {
+    src: url(../../fonts/SpaceGrotesk-Bold.ttf);
+    font-family: "Space Grotesk";
+    font-weight: 700;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -92,6 +128,17 @@
     h3 {
         font-family: var(--fl-font-serif, newsreader, Georgia, serif);
         font-weight: 400;
+        letter-spacing: -0.01em;
+    }
+}
+
+// Sentry design: chunky display-sans headings (its serif slot holds the
+// Space Grotesk display face substituted for the proprietary Sentry Display).
+:root[data-design="sentry"] {
+    h1,
+    h2,
+    h3 {
+        font-family: var(--fl-font-serif, "Space Grotesk", Rubik, sans-serif);
         letter-spacing: -0.01em;
     }
 }

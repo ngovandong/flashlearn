@@ -51,8 +51,10 @@ tokens; run `npm run lint:design` from `frontend/` to check both apps.
 
 Above mode/palette/surface sits the **design** axis (`theme_design` setting,
 `data-design` on `<html>`): Classic (default — the catalog palettes + Liquid
-Glass above) and Midnight (token-fixed colours, pill buttons, serif headings;
-spec in `frontend/docs/designs/suno.md`). Screens must never branch on the
+Glass above), Midnight (token-fixed colours, pill buttons, serif headings;
+spec in `frontend/docs/designs/suno.md`) and Sentry (token-fixed violet/lime
+colours, 8px buttons, Rubik UI type with a Space Grotesk display face; spec
+in `frontend/docs/designs/sentry.md`). Screens must never branch on the
 active design — consume tokens/components only, and the design switch just
 works. Designs that don't support palettes/surfaces simply hide those pickers.
 
