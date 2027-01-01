@@ -29,7 +29,6 @@ import { getImagesURL } from "@api-services/crawlerService";
 import { getFirstError } from "@utils/errorHandler";
 import { LocalLoadingWrapper } from "@components/loading";
 import { TERM_EDIT_PAGE_SIZE } from "@constants/pageSize";
-import { COLORS } from "@constants/colors";
 import TermRow from "./termRow";
 import TermEditorDrawer from "./termEditorDrawer";
 import BulkAddDialog from "./bulkAddDialog";
@@ -427,7 +426,7 @@ function TermManager({ onError: setError, onNotice: setNotice }) {
               <Button
                 size="small"
                 startIcon={<DeleteOutlineIcon />}
-                sx={{ ...BULK_BTN_SX, color: COLORS.ERROR_RED }}
+                sx={{ ...BULK_BTN_SX, color: "var(--fl-error)" }}
                 onClick={() =>
                   setPendingDelete({
                     ids: selectedIds,
@@ -547,7 +546,7 @@ function TermManager({ onError: setError, onNotice: setNotice }) {
               borderRadius: "999px",
               paddingInline: "1.5rem",
               textTransform: "none",
-              backgroundColor: COLORS.ERROR_RED,
+              backgroundColor: "var(--fl-error)",
             }}
             onClick={confirmDelete}
           >

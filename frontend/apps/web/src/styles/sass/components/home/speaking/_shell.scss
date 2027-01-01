@@ -1,0 +1,103 @@
+@use "../../../base/shared" as *;
+@use "shared" as *;
+
+.sc-wrapper {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: $space-5 $space-4 $space-8;
+    color: $main-text-color;
+    // Shared by Speaking Coach, Course, Grammar and Listening shells — one calm
+    // entrance so switching between these hubs feels continuous.
+    @include page_enter;
+}
+
+/* ---------- Top bar ---------- */
+.sc-topbar {
+    display: flex;
+    align-items: center;
+    gap: $space-4;
+    flex-wrap: wrap;
+    margin-bottom: $space-5;
+}
+
+.sc-back {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-1;
+    background: $surface;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-sm;
+    padding: 0.5rem 0.85rem;
+    color: $minor-text-color;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s $ease;
+
+    &:hover {
+        color: $main-purple;
+        border-color: $hover-purple;
+    }
+}
+
+.sc-brand {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    margin-right: auto;
+
+    &__icon {
+        width: 40px;
+        height: 40px;
+        border-radius: $radius-md;
+        display: grid;
+        place-items: center;
+        background: $brand-gradient;
+        color: $on-primary;
+        flex-shrink: 0;
+    }
+
+    h2 {
+        margin: 0;
+        font-size: $fs-18;
+        font-weight: 800;
+    }
+
+    p {
+        margin: 0;
+        font-size: $fs-12;
+        color: $minor-text-color;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+    }
+}
+
+.sc-tabs {
+    display: flex;
+    gap: 0.25rem;
+    background: $surface-2;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-md;
+    padding: 0.25rem;
+
+    button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        border: none;
+        background: transparent;
+        color: $minor-text-color;
+        font-weight: 700;
+        font-size: $fs-13;
+        padding: 0.5rem 0.9rem;
+        border-radius: $radius-sm;
+        cursor: pointer;
+        transition: all 0.18s $ease;
+
+        &.active {
+            background: $surface;
+            color: $main-purple;
+            box-shadow: $shadow-sm;
+        }
+    }
+}
+

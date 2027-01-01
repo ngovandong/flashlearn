@@ -271,7 +271,7 @@ export default function SpeakingScreen() {
                     { backgroundColor: vocabMode ? t.palette.primary : t.neutral.border, borderRadius: t.radii.pill },
                   ]}
                 >
-                  <Text style={{ color: vocabMode ? t.palette.onPrimary : t.neutral.textMinor, fontWeight: "800", fontSize: 12 }}>
+                  <Text style={{ color: vocabMode ? t.palette.onPrimary : t.neutral.textMinor, fontWeight: "800", fontSize: t.type["12"] }}>
                     {vocabMode ? "ON" : "OFF"}
                   </Text>
                 </View>
@@ -408,7 +408,7 @@ export default function SpeakingScreen() {
             {generateMutation.isPending ? "Assembling dialogue…" : "Generate conversation"}
           </Button>
           {generateMutation.isError ? (
-            <Text variant="bodySmall" style={{ color: t.mode === "dark" ? "#f87171" : "#d32f2f", marginTop: 8, textAlign: "center" }}>
+            <Text variant="bodySmall" style={{ color: t.semanticText.error, marginTop: 8, textAlign: "center" }}>
               Could not generate a conversation. Please try again.
             </Text>
           ) : null}

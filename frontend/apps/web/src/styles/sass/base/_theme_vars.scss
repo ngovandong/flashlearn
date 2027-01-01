@@ -19,9 +19,22 @@
     --fl-accent: #2ec5ea;
     --fl-accent-rgb: 46, 197, 234;
     --fl-accent-strong: #28adcd;
+    --fl-accent-hover: #28adcd;
     --fl-accent-2: #9447eb;
     --fl-accent-2-rgb: 148, 71, 235;
     --fl-accent-2-strong: #823ecf;
+    --fl-accent-2-hover: #823ecf;
+    --fl-on-accent: #1a1d29;
+    --fl-on-accent-2: #ffffff;
+    --fl-accent-text: #2ec5ea;
+    --fl-accent-2-text: #9447eb;
+    --fl-cover-gradient: linear-gradient(135deg, #4255ff 0%, #6c7aff 100%);
+    --fl-on-cover: rgba(255, 255, 255, 0.85);
+    --fl-error-text: #d32f2f;
+    --fl-success-text: #1b7f4f;
+    --fl-warning-text: #a15c00;
+    --fl-error-fill: #d32f2f;
+    --fl-error-fill-hover: #b71c1c;
 
     // Logo hue rotation (0 for the default Indigo palette)
     --fl-logo-rotate: 0deg;
@@ -30,11 +43,53 @@
     --fl-bg: #f6f7fb;
     --fl-surface: #ffffff;
     --fl-surface-2: #f1f3f9;
+    --fl-surface-solid: #ffffff;
     --fl-text: #282e3e;
     --fl-text-minor: #646f90;
     --fl-text-muted: #939bb4;
     --fl-border: #edeff4;
     --fl-border-strong: #e4e7f2;
+
+    // Design scale fallbacks (Classic) — overridden inline by themeController
+    // from the active design. Keep in sync with packages/core classic.ts.
+    --fl-font-sans: san-fran, Helvetica, sans-serif;
+    --fl-font-serif: san-fran, Helvetica, sans-serif;
+    --fl-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    --fl-radius-sm: 0.5rem;
+    --fl-radius-md: 0.75rem;
+    --fl-radius-lg: 1rem;
+    --fl-radius-xl: 1.25rem;
+    --fl-radius-pill: 999px;
+    --fl-space-1: 0.25rem;
+    --fl-space-2: 0.5rem;
+    --fl-space-3: 0.75rem;
+    --fl-space-4: 1rem;
+    --fl-space-5: 1.5rem;
+    --fl-space-6: 2rem;
+    --fl-space-7: 2.5rem;
+    --fl-space-8: 3rem;
+    --fl-shadow: 0 0.125rem 0.5rem 0 #30354514;
+    --fl-shadow-sm: 0 1px 2px rgba(40, 46, 62, 0.04), 0 1px 3px rgba(40, 46, 62, 0.06);
+    --fl-shadow-md: 0 2px 6px rgba(40, 46, 62, 0.06), 0 6px 16px rgba(40, 46, 62, 0.08);
+    --fl-shadow-lg: 0 10px 30px rgba(40, 46, 62, 0.12);
+    --fl-shadow-primary: 0 6px 16px rgba(var(--fl-primary-rgb), 0.28);
+    --fl-card-radius: 0.75rem;
+    --fl-btn-radius: 0.5rem;
+    --fl-btn-weight: 600;
+    --fl-border-width: 1px;
+    --fl-type-11: 0.6875rem;
+    --fl-type-12: 0.75rem;
+    --fl-type-13: 0.8125rem;
+    --fl-type-14: 0.875rem;
+    --fl-type-15: 0.9375rem;
+    --fl-type-16: 1rem;
+    --fl-type-17: 1.0625rem;
+    --fl-type-18: 1.125rem;
+    --fl-type-20: 1.25rem;
+    --fl-type-22: 1.375rem;
+    --fl-type-24: 1.5rem;
+    --fl-type-28: 1.75rem;
+    --fl-type-32: 2rem;
 }
 
 // Neutrals (Dark) — fallback if JS hasn't applied yet.
@@ -42,9 +97,13 @@
     --fl-bg: #0f1117;
     --fl-surface: #181b22;
     --fl-surface-2: #222632;
+    --fl-surface-solid: #181b22;
     --fl-text: #e8eaf2;
     --fl-text-minor: #a7afc4;
     --fl-text-muted: #7b8499;
     --fl-border: #2a2f3b;
     --fl-border-strong: #353c4a;
+    --fl-error-text: #ff7873;
+    --fl-success-text: #59e8b5;
+    --fl-warning-text: #ffb74d;
 }

@@ -10,6 +10,7 @@ import { ErrorView } from "@/components/ErrorView";
 import { LoadingView } from "@/components/LoadingView";
 import { FadeSlideIn } from "@/components/FadeSlideIn";
 import { PressableScale } from "@/components/PressableScale";
+import { NotePanel } from "@/components/note/NotePanel";
 import { AppCard } from "@/components/ui/AppCard";
 import { FeatureTile } from "@/components/ui/FeatureTile";
 import { GradientButton } from "@/components/ui/GradientButton";
@@ -19,8 +20,6 @@ import { unwrap } from "@/utils/apiError";
 import { speakText } from "@/utils/audio";
 import { useTokens, type Tokens } from "@/theme/tokens";
 
-const GREEN = "#10b981";
-const RED = "#ef4444";
 
 interface ExplanationBlock {
   label?: string;
@@ -54,6 +53,8 @@ interface UnitDetail {
   exercises: GrammarExercise[];
   progress?: { highlights?: Highlight[] };
 }
+
+const PASS_THRESHOLD = 80;
 
 // The explanation blocks carry light HTML (`<b>` etc.). React Native has no HTML
 // renderer, so flatten to plain text for display and for the highlight helper.
@@ -218,7 +219,7 @@ function VocabModal({
         >
           <View style={styles.modalHead}>
             <View style={{ flex: 1 }}>
-              <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: 12 }}>VOCABULARY</Text>
+              <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: t.type["12"] }}>VOCABULARY</Text>
               <Text variant="titleMedium" style={{ color: t.neutral.text, fontWeight: "800", marginTop: 2 }}>
                 "{selected.text}"
               </Text>
@@ -246,28 +247,28 @@ function VocabModal({
               </View>
             ) : (
               <>
-                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12 }}>MEANING</Text>
+                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"] }}>MEANING</Text>
                 <Text style={{ color: t.neutral.text, marginTop: 2 }}>{selected.fields?.definition || "—"}</Text>
 
                 <View style={styles.modalGrid}>
                   <View style={{ flex: 1 }}>
-                    <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12 }}>PRONUNCIATION</Text>
+                    <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"] }}>PRONUNCIATION</Text>
                     <Text style={{ color: t.neutral.text, marginTop: 2 }}>{selected.fields?.pronunciation || "/--/"}</Text>
                   </View>
                   <View style={{ flex: 1 }}>
-                    <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12 }}>WORD TYPE</Text>
+                    <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"] }}>WORD TYPE</Text>
                     <Text style={{ color: t.neutral.text, marginTop: 2 }}>{selected.fields?.word_type || "—"}</Text>
                   </View>
                 </View>
 
                 {(selected.fields?.examples ?? []).length > 0 ? (
                   <View style={{ marginTop: 12 }}>
-                    <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12 }}>EXAMPLE</Text>
+                    <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"] }}>EXAMPLE</Text>
                     <Text style={{ color: t.neutral.text, marginTop: 2 }}>{stripHtml(selected.fields?.examples?.[0])}</Text>
                   </View>
                 ) : null}
 
-                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12, marginTop: 14 }}>
+                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"], marginTop: 14 }}>
                   NOTE (OPTIONAL)
                 </Text>
                 <TextInput
@@ -356,8 +357,8 @@ function TapChip({
   const map = {
     default: { bg: t.neutral.surface2, fg: t.neutral.text },
     selected: { bg: t.palette.primary, fg: t.palette.onPrimary },
-    correct: { bg: t.alpha(GREEN, 0.16), fg: GREEN },
-    wrong: { bg: t.alpha(RED, 0.16), fg: RED },
+    correct: { bg: t.alpha(t.semantic.success, 0.16), fg: t.semantic.success },
+    wrong: { bg: t.alpha(t.semantic.error, 0.16), fg: t.semantic.error },
   }[tone];
   return (
     <PressableScale
@@ -380,6 +381,10 @@ export default function GrammarUnitScreen() {
   const [noteDraft, setNoteDraft] = useState("");
   const [clearing, setClearing] = useState(false);
   const [snack, setSnack] = useState<string | null>(null);
+  // Bumped after a successful clear to force-remount every ExerciseCard —
+  // they keep local given/order/result state that a query invalidation alone
+  // won't reset (mirrors web's `resetNonce`).
+  const [resetNonce, setResetNonce] = useState(0);
 
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: queryKeys.grammar.unit(unitKey!),
@@ -454,6 +459,7 @@ export default function GrammarUnitScreen() {
           try {
             unwrap(await grammarApi.clearUnitProgress(unitKey));
             await queryClient.invalidateQueries({ queryKey: ["grammar"] });
+            setResetNonce((n) => n + 1);
             setSnack("Lesson results cleared.");
           } catch {
             setSnack("Could not clear results.");
@@ -471,7 +477,10 @@ export default function GrammarUnitScreen() {
   const exercises = data?.exercises ?? [];
   const blocks = data?.explanation ?? [];
   const hasResults = exercises.some(
-    (e: any) => e.progress?.status === "completed" || (e.progress?.best_score || 0) > 0
+    (e: any) =>
+      e.progress?.status === "completed" ||
+      (e.progress?.best_score || 0) > 0 ||
+      (e.progress?.last_result?.results || []).length > 0
   );
 
   return (
@@ -492,7 +501,7 @@ export default function GrammarUnitScreen() {
               <Text variant="titleMedium" style={{ color: t.neutral.text, fontWeight: "800" }}>
                 Grammar
               </Text>
-              <Text style={{ color: t.neutral.textMuted, fontSize: 12, flex: 1, textAlign: "right" }}>
+              <Text style={{ color: t.neutral.textMuted, fontSize: t.type["12"], flex: 1, textAlign: "right" }}>
                 Tap any word to look it up
               </Text>
             </View>
@@ -510,7 +519,7 @@ export default function GrammarUnitScreen() {
                       text={body}
                       highlights={highlights}
                       onWordPress={openVocab}
-                      style={{ color: t.neutral.textMinor, marginTop: 2, lineHeight: 22, fontSize: 15 }}
+                      style={{ color: t.neutral.textMinor, marginTop: 2, lineHeight: 22, fontSize: t.type["15"] }}
                       t={t}
                     />
                   ) : null}
@@ -536,22 +545,27 @@ export default function GrammarUnitScreen() {
       {highlights.length > 0 ? (
         <View style={styles.chips}>
           {highlights.map((h) => (
-            <PressableScale
+            <View
               key={h.text}
-              onPress={() => openVocab(h.text)}
               style={[styles.wordChip, { backgroundColor: t.feature("spellcheck").tint, borderRadius: t.radii.pill }]}
             >
-              <Text style={{ color: t.feature("spellcheck").fg, fontWeight: "700", fontSize: 13 }}>{h.text}</Text>
-              <MaterialIcons
-                name="close"
-                size={15}
-                color={t.feature("spellcheck").fg}
-                onPress={() => highlightMutation.mutate({ text: h.text, remove: true })}
-              />
-            </PressableScale>
+              <PressableScale onPress={() => openVocab(h.text)}>
+                <Text style={{ color: t.feature("spellcheck").fg, fontWeight: "700", fontSize: t.type["13"] }}>{h.text}</Text>
+              </PressableScale>
+              <PressableScale onPress={() => highlightMutation.mutate({ text: h.text, remove: true })} hitSlop={6}>
+                <MaterialIcons name="close" size={15} color={t.feature("spellcheck").fg} />
+              </PressableScale>
+            </View>
           ))}
         </View>
       ) : null}
+
+      <NotePanel
+        targetType="grammar_unit"
+        targetKey={unitKey}
+        title={data?.title}
+        targetUrl={`/grammar/${unitKey}`}
+      />
 
       {exercises.length > 0 ? (
         <View style={styles.practiceHead}>
@@ -574,7 +588,7 @@ export default function GrammarUnitScreen() {
       ) : null}
 
       {exercises.map((exercise, i) => (
-        <FadeSlideIn key={exercise.key} delay={40 + i * 30} style={{ marginTop: 12 }}>
+        <FadeSlideIn key={`${exercise.key}:${resetNonce}`} delay={40 + i * 30} style={{ marginTop: 12 }}>
           <ExerciseCard exercise={exercise} unitTitle={data?.title ?? ""} />
         </FadeSlideIn>
       ))}
@@ -612,15 +626,35 @@ function ExerciseCard({ exercise, unitTitle }: { exercise: GrammarExercise; unit
   const kind = exercise.kind ?? "fill_blank";
   const items = (exercise.items ?? []) as ExerciseItem[];
   const exerciseOptions = exercise.options ?? [];
+  const progress = exercise.progress as { status?: string; last_result?: GradeResult } | undefined;
+  const savedResults = progress?.last_result?.results;
 
   const initGiven = () =>
-    items.map((item) => (kind === "fill_blank" ? Array(item.blanks || 1).fill("") : [""]));
+    items.map((item, i) => {
+      const prev = Array.isArray(savedResults) ? savedResults[i]?.given : undefined;
+      if (kind === "fill_blank") {
+        const n = item.blanks || 1;
+        return Array.from({ length: n }, (_, k) => (Array.isArray(prev) ? prev[k] ?? "" : ""));
+      }
+      return [Array.isArray(prev) ? prev[0] ?? "" : ""];
+    });
   const initOrder = (): ReorderState[] =>
     items.map((item) => ({ bank: [...(item.tokens ?? [])], line: [] }));
+  // Replay the last saved attempt so a revisited unit shows the prior score
+  // and per-item right/wrong state instead of a blank exercise (matches web).
+  const initResult = (): GradeResult | null => {
+    if (!Array.isArray(savedResults) || !savedResults.length) return null;
+    const score = progress?.last_result?.score || 0;
+    return {
+      score,
+      results: savedResults,
+      completed: progress?.status === "completed" || score >= PASS_THRESHOLD,
+    };
+  };
 
   const [given, setGiven] = useState<string[][]>(initGiven);
   const [order, setOrder] = useState<ReorderState[]>(initOrder);
-  const [result, setResult] = useState<GradeResult | null>(null);
+  const [result, setResult] = useState<GradeResult | null>(initResult);
   const [explain, setExplain] = useState<Record<number, { answer?: string; examples?: string[]; tip?: string } | { error: string } | { loading: true }>>({});
 
   const submitMutation = useMutation({
@@ -719,7 +753,7 @@ function ExerciseCard({ exercise, unitTitle }: { exercise: GrammarExercise; unit
             {r && !r.correct ? (
               <>
                 {(r.answers ?? []).length > 0 ? (
-                  <Text style={{ color: RED, marginTop: 6, fontWeight: "600" }}>
+                  <Text style={{ color: t.semantic.error, marginTop: 6, fontWeight: "600" }}>
                     Answer: {(r.answers ?? []).join(", ")}
                   </Text>
                 ) : null}
@@ -744,7 +778,7 @@ function ExerciseCard({ exercise, unitTitle }: { exercise: GrammarExercise; unit
                   </View>
                 ) : null}
                 {explain[i] && "error" in explain[i] ? (
-                  <Text style={{ color: RED, marginTop: 4 }}>{explain[i].error}</Text>
+                  <Text style={{ color: t.semantic.error, marginTop: 4 }}>{explain[i].error}</Text>
                 ) : null}
               </>
             ) : null}
@@ -758,9 +792,9 @@ function ExerciseCard({ exercise, unitTitle }: { exercise: GrammarExercise; unit
             <MaterialIcons
               name={result.completed ? "check-circle" : "cancel"}
               size={20}
-              color={result.completed ? GREEN : RED}
+              color={result.completed ? t.semantic.success : t.semantic.error}
             />
-            <Text style={{ color: result.completed ? GREEN : RED, fontWeight: "800" }}>
+            <Text style={{ color: result.completed ? t.semantic.success : t.semantic.error, fontWeight: "800" }}>
               Score: {result.score}%
             </Text>
           </View>
@@ -816,7 +850,7 @@ function FillBlankItem({ item, given, result, onBlank }: ItemViewProps) {
       ) : null}
       {Array.from({ length: count }).map((_, idx) => {
         const ok = result?.blanks?.[idx];
-        const borderColor = result ? (ok ? GREEN : RED) : t.neutral.border;
+        const borderColor = result ? (ok ? t.semantic.success : t.semantic.error) : t.neutral.border;
         return (
           <TextInput
             key={idx}
@@ -840,7 +874,7 @@ function FillBlankItem({ item, given, result, onBlank }: ItemViewProps) {
 function RewriteItem({ item, given, result, onSelect }: ItemViewProps) {
   const t = useTokens();
   const ok = result?.correct;
-  const borderColor = result ? (ok ? GREEN : RED) : t.neutral.border;
+  const borderColor = result ? (ok ? t.semantic.success : t.semantic.error) : t.neutral.border;
   return (
     <View>
       {item.text ? (
@@ -895,7 +929,7 @@ function ChooseItem({ item, exerciseOptions, given, result, onSelect }: ItemView
 function ReorderItem({ order, result, onMoveToLine, onMoveToBank }: ItemViewProps) {
   const t = useTokens();
   if (!order) return null;
-  const lineColor = result ? (result.correct ? GREEN : RED) : t.neutral.border;
+  const lineColor = result ? (result.correct ? t.semantic.success : t.semantic.error) : t.neutral.border;
   return (
     <View>
       <View style={[styles.tokenLine, { borderColor: lineColor, borderRadius: t.radii.md }]}>

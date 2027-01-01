@@ -40,7 +40,7 @@ function ActionChip({
       ]}
     >
       <MaterialIcons name={(loading ? "hourglass-empty" : icon) as any} size={16} color={t.palette.primary} />
-      <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: 13 }}>{label}</Text>
+      <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: t.type["13"] }}>{label}</Text>
     </PressableScale>
   );
 }

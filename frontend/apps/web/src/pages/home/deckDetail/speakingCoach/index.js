@@ -13,7 +13,6 @@ import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 import StopIcon from "@mui/icons-material/Stop";
 import MicIcon from "@mui/icons-material/Mic";
 import VolumeUpIcon from "@mui/icons-material/VolumeUp";
-import SwapHorizIcon from "@mui/icons-material/SwapHoriz";
 import RestartAltIcon from "@mui/icons-material/RestartAlt";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
@@ -21,7 +20,6 @@ import PersonOutlineIcon from "@mui/icons-material/Person";
 import StarIcon from "@mui/icons-material/Star";
 import StarBorderIcon from "@mui/icons-material/StarBorder";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineRounded";
-import UndoIcon from "@mui/icons-material/Undo";
 
 import { speakingService } from "@api-services/speakingService";
 import { termService } from "@api-services/termService";
@@ -29,63 +27,34 @@ import { userSettingService } from "@api-services/userSettingService";
 import LineAnalysis from "./lineAnalysis";
 import SessionAnalysis from "./sessionAnalysis";
 import CoursePanel from "./coursePanel";
+import NotePanel from "@components/note/notePanel";
 import VocabModal from "./vocabModal";
 import { renderMarkedText } from "./vocabMarks";
 import { blobToWav } from "./audioWav";
 import { markSpeakingCoachPracticed } from "@utils/practiceBanner";
-
-const ACCENTS = [
-  { id: "US", label: "American (US)", lang: "en-US" },
-  { id: "UK", label: "British (UK)", lang: "en-GB" },
-  { id: "AU", label: "Australian (AU)", lang: "en-AU" },
-];
-const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
-const TONES = [
-  { id: "casual", label: "Casual" },
-  { id: "formal", label: "Formal" },
-  { id: "professional", label: "Professional" },
-  { id: "humorous", label: "Humorous" },
-  { id: "academic", label: "Academic" },
-];
-const FALLBACK_TOPICS = ["Ordering Coffee", "Job Interview", "Airport Check-in"];
-// History list is paginated client-side to keep the conversations column tidy.
-const CONVERSATIONS_PER_PAGE = 8;
-
-// Tutor voices are loaded from the backend (ElevenLabs is the active provider;
-// Gemini voices are legacy and only shown when an old conversation used one).
-// This is just a safe fallback used before the API responds.
-const FALLBACK_VOICES = [{ id: "Kore", label: "Kore — Warm & clear" }];
-const DEFAULT_VOICE = "Kore";
-// Short sample played when previewing a voice from the dropdown.
-const VOICE_DEMO_TEXT = "Hi! This is how I sound. Let's practice speaking together.";
-
-function base64ToBytes(b64) {
-  const bin = atob(b64);
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return bytes;
-}
-
-function sampleRateFromMime(mime) {
-  const match = /rate=(\d+)/.exec(mime || "");
-  return match ? parseInt(match[1], 10) : 24000;
-}
-
-// Gemini (legacy) TTS returns raw 16-bit PCM; detect it so we decode correctly.
-function isPcmMime(mime) {
-  const m = (mime || "").toLowerCase();
-  return m.includes("l16") || m.includes("pcm") || m.includes("rate=");
-}
-
-// Gemini TTS returns raw signed 16-bit little-endian PCM (mono).
-function pcm16ToAudioBuffer(bytes, ctx, sampleRate) {
-  const usable = bytes.byteLength - (bytes.byteLength % 2);
-  const int16 = new Int16Array(bytes.buffer, 0, usable / 2);
-  const buffer = ctx.createBuffer(1, int16.length, sampleRate);
-  const channel = buffer.getChannelData(0);
-  for (let i = 0; i < int16.length; i++) channel[i] = int16[i] / 32768;
-  return buffer;
-}
+import {
+  sameSpeaker,
+  uniqueSpeakers,
+  speakerAlign,
+  avatarStyle,
+  initials,
+} from "./speakerRoles";
+import {
+  ACCENTS,
+  LEVELS,
+  TONES,
+  FALLBACK_TOPICS,
+  CONVERSATIONS_PER_PAGE,
+  FALLBACK_VOICES,
+  DEFAULT_VOICE,
+  VOICE_DEMO_TEXT,
+  base64ToBytes,
+  sampleRateFromMime,
+  isPcmMime,
+  pcm16ToAudioBuffer,
+  errorMessage,
+  undoToast,
+} from "./speakingUtils";
 
 // Get a clip's raw bytes — from its hosted URL (clips migrated to Cloudinary)
 // or the inline base64 fallback (clips not yet migrated).
@@ -106,37 +75,6 @@ async function decodeClip(entry, ctx) {
   }
   // decodeAudioData detaches the buffer, so hand it a fresh copy.
   return ctx.decodeAudioData(bytes.buffer.slice(0));
-}
-
-function errorMessage(err, fallback) {
-  if (!err) return fallback;
-  if (typeof err === "string") return err;
-  if (err.errors) return typeof err.errors === "string" ? err.errors : fallback;
-  return fallback;
-}
-
-// Success toast with an inline Undo action so the user can revert the last
-// highlight / save in one tap. react-toastify passes { closeToast } to a
-// content renderer.
-function undoToast(message, onUndo) {
-  toast.success(
-    ({ closeToast }) => (
-      <div className="sc-toast">
-        <span className="sc-toast__msg">{message}</span>
-        <button
-          type="button"
-          className="sc-toast__undo"
-          onClick={() => {
-            onUndo();
-            closeToast?.();
-          }}
-        >
-          <UndoIcon fontSize="small" /> Undo
-        </button>
-      </div>
-    ),
-    { autoClose: 6000 }
-  );
 }
 
 export default function SpeakingCoach() {
@@ -189,6 +127,7 @@ export default function SpeakingCoach() {
   const [speakingLineId, setSpeakingLineId] = useState(null);
   const [fullPlayState, setFullPlayState] = useState("stopped"); // stopped | playing
   const [rolePlayIndex, setRolePlayIndex] = useState(null);
+  const [rpCharacter, setRpCharacter] = useState(null);
   const [isRecording, setIsRecording] = useState(false);
   const [analyzing, setAnalyzing] = useState(false);
   const [analysisResult, setAnalysisResult] = useState(null);
@@ -208,6 +147,8 @@ export default function SpeakingCoach() {
   const sessionChunksRef = useRef([]);
   const cancelFullRef = useRef(false);
   const rolePlayRef = useRef(null);
+  const rpCharacterRef = useRef(null);
+  const playGenRef = useRef(0);
   const audioContextRef = useRef(null);
   const activeSourceRef = useRef(null);
   const audioCacheRef = useRef(new Map());
@@ -527,11 +468,14 @@ export default function SpeakingCoach() {
   };
 
   function resetPracticeState() {
+    playGenRef.current += 1;
     stopSpeaking();
     cancelFullRef.current = true;
     setFullPlayState("stopped");
     setRolePlayIndex(null);
     rolePlayRef.current = null;
+    rpCharacterRef.current = null;
+    setRpCharacter(null);
     sessionChunksRef.current = [];
     if (mediaRecorderRef.current && isRecording) {
       try {
@@ -559,6 +503,7 @@ export default function SpeakingCoach() {
   // ---- Full conversation playback ----
   const playFull = async () => {
     if (!conversation) return;
+    playGenRef.current += 1;
     cancelFullRef.current = false;
     setFullPlayState("playing");
     const lines = conversation.lines;
@@ -576,21 +521,49 @@ export default function SpeakingCoach() {
 
   const stopFull = () => {
     cancelFullRef.current = true;
+    playGenRef.current += 1;
     stopSpeaking();
     setFullPlayState("stopped");
     setActiveLineId(null);
   };
 
   // ---- Role play ----
-  const startRolePlay = () => {
+  const startRolePlay = (characterName) => {
     if (!conversation) return;
+    cancelFullRef.current = true;
+    stopSpeaking();
+    setFullPlayState("stopped");
+    const gen = ++playGenRef.current;
     sessionChunksRef.current = [];
     setAnalysisResult(null);
     setSessionAnalyses([]);
-    stepRolePlay(0);
+    rpCharacterRef.current = characterName;
+    setRpCharacter(characterName);
+    stepRolePlay(0, characterName, gen);
   };
 
-  const stepRolePlay = (index) => {
+  const cancelRolePlay = () => {
+    playGenRef.current += 1;
+    stopSpeaking();
+    setRolePlayIndex(null);
+    rolePlayRef.current = null;
+    rpCharacterRef.current = null;
+    setRpCharacter(null);
+    setActiveLineId(null);
+    if (mediaRecorderRef.current && isRecording) {
+      try {
+        mediaRecorderRef.current.onstop = null;
+        mediaRecorderRef.current.stop();
+        mediaRecorderRef.current.stream?.getTracks().forEach((t) => t.stop());
+      } catch {
+        /* ignore */
+      }
+    }
+    setIsRecording(false);
+  };
+
+  const stepRolePlay = (index, characterName = rpCharacterRef.current, gen = playGenRef.current) => {
+    if (gen !== playGenRef.current) return;
     if (!conversation || index >= conversation.lines.length) {
       finishRolePlay();
       return;
@@ -599,7 +572,7 @@ export default function SpeakingCoach() {
     setRolePlayIndex(index);
     const line = conversation.lines[index];
     setActiveLineId(line.id);
-    if (line.speaker === userName) {
+    if (sameSpeaker(line.speaker, characterName)) {
       // wait for the user to record their line
       return;
     }
@@ -607,13 +580,16 @@ export default function SpeakingCoach() {
     // recorded, not synthesized, so skip them).
     const nextSpoken = conversation.lines
       .slice(index + 1)
-      .find((l) => l.speaker !== userName);
-    playLine(line, () => stepRolePlay(index + 1), () => prefetchLine(nextSpoken?.text));
+      .find((l) => !sameSpeaker(l.speaker, characterName));
+    playLine(line, () => stepRolePlay(index + 1, characterName, gen), () => prefetchLine(nextSpoken?.text));
   };
 
   const finishRolePlay = async () => {
+    playGenRef.current += 1;
     setRolePlayIndex(null);
     rolePlayRef.current = null;
+    rpCharacterRef.current = null;
+    setRpCharacter(null);
     setActiveLineId(null);
     const turns = sessionChunksRef.current;
     if (!turns.length || !conversation) return;
@@ -868,11 +844,6 @@ export default function SpeakingCoach() {
     if (line) saveSentence(line.text);
   };
 
-  const swapRoles = () => {
-    setUserName(partnerName);
-    setPartnerName(userName);
-  };
-
   // Load history whenever the History tab becomes active (it's now a URL view).
   useEffect(() => {
     if (view !== "history") return;
@@ -1023,10 +994,18 @@ export default function SpeakingCoach() {
   // Load a conversation straight from the URL (/speaking-coach/:id) when
   // navigating between conversations after the initial load (the first load is
   // handled by the bootstrap effect). Restores the accent and voice it was
-  // generated with so the setup reflects the saved conversation.
+  // generated with so the setup reflects the saved conversation. Leaving the
+  // session URL (Practice tab) clears the loaded dialogue so the generate form
+  // is the only thing on screen.
   useEffect(() => {
     if (!bootstrappedRef.current) return;
-    if (!routeId) return;
+    if (!routeId) {
+      if (conversationRef.current) {
+        resetPracticeState();
+        setConversation(null);
+      }
+      return;
+    }
     if (conversationRef.current?.id === routeId) return;
     let active = true;
     speakingService.getConversation(routeId).then((res) => {
@@ -1066,6 +1045,10 @@ export default function SpeakingCoach() {
   }, [ttsVoices, selectedVoice, legacyVoiceMap, accent]);
 
   const busy = rolePlayIndex !== null || fullPlayState !== "stopped";
+  const convoSpeakers = useMemo(
+    () => uniqueSpeakers(conversation?.lines),
+    [conversation]
+  );
 
   return (
     <div className="sc-wrapper">
@@ -1117,6 +1100,10 @@ export default function SpeakingCoach() {
 
         {!initializing && view === "practice" && (
           <div className="sc-practice">
+            {/* Revising a saved session (/speaking-coach/:id) should show the
+                dialogue, not the generate form. Practice tab (no id) is how
+                you start a new conversation. */}
+            {!routeId && (
             <section className="sc-setup" data-tour="sc-setup">
               <div className="sc-mode-toggle">
                 <button
@@ -1304,6 +1291,7 @@ export default function SpeakingCoach() {
                 {loading ? "Assembling dialogue…" : "Generate conversation"}
               </button>
             </section>
+            )}
 
             {conversation && (
               <section className="sc-conversation">
@@ -1336,14 +1324,30 @@ export default function SpeakingCoach() {
                         <PlayArrowIcon fontSize="small" /> Listen to full
                       </button>
                     )}
-                    <button
-                      className="sc-btn sc-btn--primary"
-                      onClick={startRolePlay}
-                      disabled={busy}
-                    >
-                      <MicIcon fontSize="small" />
-                      {rolePlayIndex !== null ? "Role-playing…" : "Live role play"}
-                    </button>
+                    {rolePlayIndex !== null ? (
+                      <button className="sc-btn sc-btn--danger" onClick={cancelRolePlay}>
+                        <StopIcon fontSize="small" /> Stop role play
+                      </button>
+                    ) : convoSpeakers.length ? (
+                      convoSpeakers.map((name) => (
+                        <button
+                          key={name}
+                          className="sc-btn sc-btn--primary"
+                          onClick={() => startRolePlay(name)}
+                          disabled={busy}
+                        >
+                          <MicIcon fontSize="small" /> Play {name}
+                        </button>
+                      ))
+                    ) : (
+                      <button
+                        className="sc-btn sc-btn--primary"
+                        onClick={() => startRolePlay(userName)}
+                        disabled={busy}
+                      >
+                        <MicIcon fontSize="small" /> Live role play
+                      </button>
+                    )}
                   </div>
                   <div className="sc-action-group">
                     <div className="sc-speed">
@@ -1358,14 +1362,6 @@ export default function SpeakingCoach() {
                       />
                       <span className="sc-speed__val">{speed.toFixed(1)}x</span>
                     </div>
-                    <button
-                      className="sc-icon-btn"
-                      onClick={swapRoles}
-                      disabled={busy}
-                      title="Swap roles"
-                    >
-                      <SwapHorizIcon fontSize="small" />
-                    </button>
                     <button
                       className="sc-icon-btn sc-icon-btn--danger"
                       onClick={resetPracticeState}
@@ -1389,15 +1385,19 @@ export default function SpeakingCoach() {
 
                 <div className="sc-lines">
                   {conversation.lines.map((line) => {
-                    const isMe = line.speaker === userName;
+                    const isRight = speakerAlign(line.speaker, convoSpeakers) === "right";
+                    const isMine = rpCharacter && sameSpeaker(line.speaker, rpCharacter);
                     const isActive = activeLineId === line.id;
                     return (
                       <div
                         key={line.id}
-                        className={`sc-line ${isMe ? "sc-line--me" : "sc-line--them"} ${
+                        className={`sc-line ${isRight ? "is-right" : ""} ${
                           isActive ? "sc-line--active" : ""
                         }`}
                       >
+                        <span className="sc-line__avatar" style={avatarStyle(line.speaker)}>
+                          {initials(line.speaker)}
+                        </span>
                         <div className="sc-line__bubble">
                           <span className="sc-line__speaker">{line.speaker}</span>
                           <p
@@ -1441,7 +1441,7 @@ export default function SpeakingCoach() {
                             </div>
                           ) : (
                             isActive &&
-                            isMe && (
+                            isMine && (
                               <div className="sc-line__roleplay">
                                 {isRecording ? (
                                   <button
@@ -1466,6 +1466,22 @@ export default function SpeakingCoach() {
                     );
                   })}
                 </div>
+
+                {rolePlayIndex !== null && (
+                  <div className="sc-course-roleplay-bar">
+                    <span>Role-play as {rpCharacter}</span>
+                    <button type="button" onClick={cancelRolePlay}>
+                      Cancel
+                    </button>
+                  </div>
+                )}
+
+                <NotePanel
+                  targetType="speaking_session"
+                  targetKey={conversation.id}
+                  title={conversation.topic || "Speaking session"}
+                  targetUrl={`/speaking-coach/${conversation.id}`}
+                />
 
                 {analyzing && (
                   <div className="sc-analyzing">

@@ -20,9 +20,8 @@ Markdown (with a small YAML frontmatter header) and are readable by any tool —
 **open the linked file for the full rule.** Summaries:
 
 ### 1. Theme adherence (frontend) — `.cursor/rules/frontend-theming.mdc`
-Applies to `frontend/apps/web/src/**`. The app is themeable at runtime (light/dark +
-palette) via CSS custom properties. All new/updated UI MUST use theme tokens —
-never hardcode brand/neutral/surface/text/border colors.
+Applies to `frontend/apps/web/src/**` and `frontend/apps/mobile/**`. The app is themeable at runtime (design × light/dark + palette) via CSS custom properties (web) / resolved tokens (mobile). All new/updated UI MUST use theme tokens —
+never hardcode brand/neutral/surface/text/border colors. `npm run lint:design` enforces this in `frontend/`.
 - SCSS: use Sass aliases (`$main-purple`, `$surface`, `$main-text-color`, …) and
   the `@mixin`s (`card`, `purple_btn`, …) from `base/_variables.scss` & `_mixins.scss`.
 - JS/MUI `sx`: reference CSS vars directly (`var(--fl-text)`,
@@ -69,6 +68,14 @@ the graph:
 ```bash
 python3 -c "from graphify.watch import _rebuild_code; from pathlib import Path; _rebuild_code(Path('.'))"
 ```
+
+### 6. Dependencies and generated files — `.cursor/rules/generated-file-exclusions.mdc`
+Applies repo-wide. Whenever any `.gitignore` changes, MUST review and update
+`.graphifyignore` with corresponding exclusions; verify existing coverage when
+no additional pattern is needed. When adding a folder, package, or subapp,
+ensure its installed dependencies, build output, and caches are excluded from
+both Git tracking and Graphify scanning. Keep authored source and lockfiles
+eligible for inclusion, and verify representative generated and source paths.
 
 ## When you add a new rule
 

@@ -15,7 +15,6 @@ import { queryKeys } from "@/query/keys";
 import { unwrap } from "@/utils/apiError";
 import { useTokens } from "@/theme/tokens";
 
-const SUCCESS_GREEN = "#22c55e";
 
 export default function CourseDetailScreen() {
   const { courseSlug } = useLocalSearchParams<{ courseSlug: string }>();
@@ -66,8 +65,8 @@ export default function CourseDetailScreen() {
               subtitle={item.sectionTitle}
               onPress={() => router.push(`/courses/${courseSlug}/${item.id}`)}
               trailing={
-                item.passed ? (
-                  <MaterialIcons name="check-circle" size={24} color={SUCCESS_GREEN} />
+                item.progress?.status === "passed" ? (
+                  <MaterialIcons name="check-circle" size={24} color={t.semantic.success} />
                 ) : undefined
               }
             />

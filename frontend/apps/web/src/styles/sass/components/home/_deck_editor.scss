@@ -13,13 +13,13 @@
         gap: $space-2;
         min-height: 2.75rem;
         color: $minor-text-color;
-        font-size: 0.85rem;
+        font-size: $fs-14;
         font-weight: 600;
         text-decoration: none;
         transition: color $dur-fast $ease;
 
         svg {
-            font-size: 0.75rem;
+            font-size: $fs-12;
         }
 
         &:hover {
@@ -35,7 +35,7 @@
         margin-bottom: $space-5;
 
         h2 {
-            font-size: 1.5rem;
+            font-size: $fs-24;
             font-weight: 800;
             color: $main-text-color;
         }
@@ -44,7 +44,7 @@
             max-width: 36rem;
             margin-top: $space-1;
             color: $minor-text-color;
-            font-size: 0.9rem;
+            font-size: $fs-14;
         }
 
         .deck-editor__done {
@@ -57,7 +57,7 @@
             background: $brand-gradient;
             color: $on-primary;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: $fs-14;
             text-decoration: none;
             transition: box-shadow $dur-fast $ease, transform $dur-fast $ease;
 
@@ -112,7 +112,7 @@
 
     .deck-details__eyebrow {
         color: $main-purple;
-        font-size: 0.68rem;
+        font-size: $fs-11;
         font-weight: 800;
         letter-spacing: 0.08em;
         text-transform: uppercase;
@@ -120,7 +120,7 @@
 
     .deck-details__name {
         color: $main-text-color;
-        font-size: 1rem;
+        font-size: $fs-16;
         font-weight: 700;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -129,7 +129,7 @@
 
     .deck-details__description {
         color: $gray-text-color;
-        font-size: 0.82rem;
+        font-size: $fs-13;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -197,7 +197,7 @@
             border: 1px dashed $border-color;
             border-radius: $radius-pill;
             color: $minor-text-color;
-            font-size: 0.85rem;
+            font-size: $fs-14;
             font-weight: 600;
             cursor: pointer;
             transition: border-color $dur-fast $ease, color $dur-fast $ease,
@@ -232,7 +232,7 @@
             gap: $space-1;
             margin-right: auto;
             color: $gray-text-color;
-            font-size: 0.82rem;
+            font-size: $fs-13;
             font-weight: 600;
         }
     }

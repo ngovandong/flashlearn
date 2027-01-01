@@ -9,12 +9,28 @@ $orange: #fe984a;
 // Success / danger stay semantic (static) so correct = green, wrong = red.
 $light-blue: #59e8b5;
 $error-red: #ff7873;
+// Static semantic score colours (good / middling feedback) shared by the
+// speaking, listening, grammar and revise screens.
+$score-good: #2e9e6b;
+$score-mid: #e0992f;
+$score-mid-strong: #b8791c;
+// White text on saturated score/brand fills (danger buttons, score avatars).
+$on-color: #ffffff;
 
 // Themeable harmonious accents (derived from the primary, resolve to CSS vars)
 $blue: var(--fl-accent);
-$blue-hover: var(--fl-accent-strong);
+$blue-hover: var(--fl-accent-hover);
+$accent-text: var(--fl-accent-text);
 $yellow: var(--fl-accent-2);
-$yellow-hover: var(--fl-accent-2-strong);
+$yellow-hover: var(--fl-accent-2-hover);
+$accent-2-text: var(--fl-accent-2-text);
+$cover-gradient: var(--fl-cover-gradient);
+$on-cover: var(--fl-on-cover);
+$error-text-color: var(--fl-error-text);
+$success-text-color: var(--fl-success-text);
+$warning-text-color: var(--fl-warning-text);
+$error-fill: var(--fl-error-fill);
+$error-fill-hover: var(--fl-error-fill-hover);
 
 // Themeable brand (resolve to CSS variables)
 $main-purple: var(--fl-primary);
@@ -22,6 +38,8 @@ $dark-purple: var(--fl-primary-dark);
 $hover-purple: var(--fl-primary-hover);
 $minor-purple: var(--fl-primary-soft);
 $on-primary: var(--fl-on-primary);
+$on-accent: var(--fl-on-accent);
+$on-accent-2: var(--fl-on-accent-2);
 $brand-gradient: var(--fl-gradient);
 
 // Themeable neutrals (resolve to CSS variables)
@@ -34,29 +52,49 @@ $gray-text-color: var(--fl-text-muted);
 $border-subtle: var(--fl-border);
 $border-color: var(--fl-border-strong);
 
-// Shadow scale
-$shadow: 0 0.125rem 0.5rem 0 #30354514;
-$shadow-sm: 0 1px 2px rgba(40, 46, 62, 0.04), 0 1px 3px rgba(40, 46, 62, 0.06);
-$shadow-md: 0 2px 6px rgba(40, 46, 62, 0.06), 0 6px 16px rgba(40, 46, 62, 0.08);
-$shadow-lg: 0 10px 30px rgba(40, 46, 62, 0.12);
-$shadow-purple: 0 6px 16px rgba(var(--fl-primary-rgb), 0.28);
+// Shadow / radius / spacing scales — design-driven CSS custom properties
+// (materialized by utils/themeController from the active design; the
+// _theme_vars.scss fallbacks are the Classic values for first paint).
+$shadow: var(--fl-shadow);
+$shadow-sm: var(--fl-shadow-sm);
+$shadow-md: var(--fl-shadow-md);
+$shadow-lg: var(--fl-shadow-lg);
+$shadow-purple: var(--fl-shadow-primary);
 
-// Radius scale
-$radius-sm: 0.5rem; // 8px
-$radius-md: 0.75rem; // 12px
-$radius-lg: 1rem; // 16px
-$radius-xl: 1.25rem; // 20px
-$radius-pill: 999px;
+$radius-sm: var(--fl-radius-sm);
+$radius-md: var(--fl-radius-md);
+$radius-lg: var(--fl-radius-lg);
+$radius-xl: var(--fl-radius-xl);
+$radius-pill: var(--fl-radius-pill);
 
-// Spacing scale
-$space-1: 0.25rem;
-$space-2: 0.5rem;
-$space-3: 0.75rem;
-$space-4: 1rem;
-$space-5: 1.5rem;
-$space-6: 2rem;
-$space-7: 2.5rem;
-$space-8: 3rem;
+$space-1: var(--fl-space-1);
+$space-2: var(--fl-space-2);
+$space-3: var(--fl-space-3);
+$space-4: var(--fl-space-4);
+$space-5: var(--fl-space-5);
+$space-6: var(--fl-space-6);
+$space-7: var(--fl-space-7);
+$space-8: var(--fl-space-8);
+
+// Type scale — one token per px size (11px…32px at a 16px root), so migrated
+// font-sizes move by at most 1px. Prefer these over raw `font-size:` values.
+$fs-11: var(--fl-type-11);
+$fs-12: var(--fl-type-12);
+$fs-13: var(--fl-type-13);
+$fs-14: var(--fl-type-14);
+$fs-15: var(--fl-type-15);
+$fs-16: var(--fl-type-16);
+$fs-17: var(--fl-type-17);
+$fs-18: var(--fl-type-18);
+$fs-20: var(--fl-type-20);
+$fs-22: var(--fl-type-22);
+$fs-24: var(--fl-type-24);
+$fs-28: var(--fl-type-28);
+$fs-32: var(--fl-type-32);
+
+// Fonts — driven by the active design.
+$font-sans: var(--fl-font-sans);
+$font-mono: var(--fl-font-mono);
 
 // Motion
 $ease: cubic-bezier(0.4, 0, 0.2, 1); // standard — most transitions
@@ -73,7 +111,7 @@ $lift-sm: -2px;
 $lift-md: -3px;
 
 // Font
-$normal-font-size: 0.875rem;
+$normal-font-size: $fs-14;
 $menu-font-weight: 600;
 $back-up-fonts: "Helvetica, sans-serif";
 

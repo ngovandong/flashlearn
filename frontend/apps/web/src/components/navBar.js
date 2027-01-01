@@ -2,14 +2,13 @@ import React, { useState } from "react";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
-import IconButton from "@mui/material/IconButton";
+import { IconButton } from "@components/ui/IconButton";
 import AddIcon from "@mui/icons-material/Add";
 import Menu from "@mui/material/Menu";
 import Container from "@mui/material/Container";
 import Avatar from "@mui/material/Avatar";
 import Tooltip from "@mui/material/Tooltip";
 import MenuItem from "@mui/material/MenuItem";
-import { COLORS } from "@constants/colors";
 
 import { logoutUser, selectUser } from "@app/store/authSlice";
 import { useDispatch, useSelector } from "react-redux";
@@ -101,7 +100,7 @@ function ResponsiveAppBar()
       sx={{ borderBottom: ".0625rem solid var(--fl-border)", top: 0, zIndex: 1100 }}
     >
       <Container maxWidth="xxl">
-        <Toolbar disableGutters>
+        <Toolbar disableGutters sx={{ gap: "0.5rem" }}>
           <Box
             component="img"
             src="/icons/flashlearn.svg"
@@ -115,7 +114,7 @@ function ResponsiveAppBar()
             sx={{
               flexGrow: 1,
               minWidth: 0,
-              alignSelf: "stretch",
+              alignItems: "center",
               flexWrap: "nowrap",
               display: { xs: "none", lg: "flex" },
             }}
@@ -151,10 +150,11 @@ function ResponsiveAppBar()
               sx={{
                 width: 44,
                 height: 44,
+                borderRadius: "999px",
                 background: "var(--fl-primary)",
-                "&:hover": { background: "var(--fl-primary-dark)" },
+                color: "var(--fl-on-primary)",
+                "&:hover": { background: "var(--fl-primary-dark)", color: "var(--fl-on-primary)" },
               }}
-              color="white"
               id="basic-button"
               aria-controls={open ? "basic-menu" : undefined}
               aria-haspopup="true"
@@ -179,13 +179,13 @@ function ResponsiveAppBar()
             >
               <MenuItem
                 sx={{
-                  color: COLORS.GRAY_TEXT,
+                  color: "var(--fl-text-muted)",
                   padding: ".25rem 3rem .25rem 1rem",
-                  fontSize: "0.875",
+                  fontSize: "var(--fl-type-14)",
                 }}
                 onClick={handleClickDeck}
               >
-                <ListItemIcon sx={{ color: COLORS.GRAY_TEXT }}>
+                <ListItemIcon sx={{ color: "var(--fl-text-muted)" }}>
                   <AutoAwesomeMotionOutlinedIcon />
                 </ListItemIcon>
                 <ListItemText>Deck</ListItemText>
@@ -196,6 +196,7 @@ function ResponsiveAppBar()
             sx={{
               flexShrink: 1,
               minWidth: 0,
+              width: { sm: "10.5rem", lg: "10rem", xl: "15rem" },
               display: { xs: "none", sm: "block" },
             }}
           >
@@ -208,6 +209,7 @@ function ResponsiveAppBar()
                 data-tour="account"
                 sx={{
                   p: 0.25,
+                  borderRadius: "50%",
                   border: "2px solid transparent",
                   transition: "border-color 0.18s ease",
                   "&:hover": { borderColor: "var(--fl-primary-hover)" },
@@ -334,9 +336,9 @@ function ResponsiveAppBar()
                   borderRadius: "0.55rem",
                   px: 1.25,
                   py: 0.85,
-                  color: "#ef5350",
-                  "& .MuiListItemIcon-root": { minWidth: 34, color: "#ef5350" },
-                  "&:hover": { backgroundColor: "rgba(239, 83, 80, 0.1)" },
+                  color: "var(--fl-error-text)",
+                  "& .MuiListItemIcon-root": { minWidth: 34, color: "var(--fl-error-text)" },
+                  "&:hover": { backgroundColor: "rgba(var(--fl-error-rgb), 0.1)" },
                 }}
               >
                 <ListItemIcon>
@@ -360,6 +362,7 @@ function ResponsiveAppBar()
             return (
               <NavLink
                 key={link.link}
+                data-tour={link.tour}
                 end={link.link === ""}
                 className={({ isActive }) =>
                   isActive ? "nav-chip nav-chip--active" : "nav-chip"

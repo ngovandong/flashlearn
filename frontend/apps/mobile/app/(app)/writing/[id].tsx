@@ -9,10 +9,12 @@ import type { Highlight, Term, WritingMessage, WritingSession } from "@flashlear
 import { termApi, writingApi } from "@/api/services";
 import { ErrorView } from "@/components/ErrorView";
 import { LoadingView } from "@/components/LoadingView";
+import { FeedbackReport, type WritingFeedback } from "./index";
 import { FeatureTile } from "@/components/ui/FeatureTile";
 import { GradientSurface } from "@/components/ui/GradientSurface";
 import { PressableScale } from "@/components/PressableScale";
 import { MarkedText, type TextMark } from "@/components/MarkedText";
+import { NotePanel } from "@/components/note/NotePanel";
 import VocabModal, { type VocabSelection } from "@/components/VocabModal";
 import { useFloatingTabBarHeight } from "@/components/ui/FloatingTabBar";
 import { speakText } from "@/utils/audio";
@@ -52,7 +54,7 @@ function FeedbackSheet({ message, onClose, t }: { message: WritingMessage | null
           onPress={(e) => e.stopPropagation()}
         >
           <View style={styles.sheetHead}>
-            <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: 12, flex: 1 }}>FEEDBACK</Text>
+            <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: t.type["12"], flex: 1 }}>FEEDBACK</Text>
             <PressableScale onPress={onClose} hitSlop={8}>
               <MaterialIcons name="close" size={22} color={t.neutral.textMuted} />
             </PressableScale>
@@ -61,19 +63,19 @@ function FeedbackSheet({ message, onClose, t }: { message: WritingMessage | null
             <Text style={{ color: t.neutral.textMinor, fontStyle: "italic" }}>"{message.text}"</Text>
 
             {!fb.hasIssues && !hasMistakes ? (
-              <View style={[styles.perfectBox, { backgroundColor: t.alpha("#10b981", 0.12), borderRadius: t.radii.md }]}>
-                <MaterialIcons name="check-circle-outline" size={18} color="#10b981" />
+              <View style={[styles.perfectBox, { backgroundColor: t.alpha(t.semantic.success, 0.12), borderRadius: t.radii.md }]}>
+                <MaterialIcons name="check-circle-outline" size={18} color={t.semantic.success} />
                 <Text style={{ color: t.neutral.text, flex: 1 }}>Great job — this looks natural and correct!</Text>
               </View>
             ) : hasMistakes ? (
               <View style={{ marginTop: 12 }}>
-                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12 }}>MISTAKES</Text>
+                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"] }}>MISTAKES</Text>
                 {fb.mistakes!.map((m, i) => (
                   <View key={i} style={[styles.mistake, { borderColor: t.neutral.border }]}>
                     <Text>
-                      <Text style={{ color: "#d32f2f", textDecorationLine: "line-through" }}>{m.text}</Text>
+                      <Text style={{ color: t.semanticText.error, textDecorationLine: "line-through" }}>{m.text}</Text>
                       <Text style={{ color: t.neutral.textMinor }}>{"  →  "}</Text>
-                      <Text style={{ color: "#2e7d32", fontWeight: "700" }}>{m.correction}</Text>
+                      <Text style={{ color: t.semanticText.success, fontWeight: "700" }}>{m.correction}</Text>
                     </Text>
                     {m.issue ? <Text style={{ color: t.neutral.textMinor, marginTop: 4 }}>{m.issue}</Text> : null}
                   </View>
@@ -83,21 +85,21 @@ function FeedbackSheet({ message, onClose, t }: { message: WritingMessage | null
 
             {fb.correctedText && fb.correctedText !== message.text ? (
               <View style={{ marginTop: 12 }}>
-                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12 }}>CORRECTED</Text>
+                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"] }}>CORRECTED</Text>
                 <Text style={{ color: t.neutral.text, marginTop: 2 }}>{fb.correctedText}</Text>
               </View>
             ) : null}
 
             {fb.betterVersion ? (
               <View style={{ marginTop: 12 }}>
-                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12 }}>SAY IT EVEN BETTER</Text>
+                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"] }}>SAY IT EVEN BETTER</Text>
                 <Text style={{ color: t.palette.primary, marginTop: 2, fontStyle: "italic" }}>{fb.betterVersion}</Text>
               </View>
             ) : null}
 
             {(fb.tips ?? []).length > 0 ? (
               <View style={{ marginTop: 12 }}>
-                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12 }}>TIPS</Text>
+                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"] }}>TIPS</Text>
                 {fb.tips!.map((tip, i) => (
                   <Text key={i} style={{ color: t.neutral.textMinor, marginTop: 4 }}>
                     • {tip}
@@ -108,7 +110,7 @@ function FeedbackSheet({ message, onClose, t }: { message: WritingMessage | null
 
             {(fb.examples ?? []).length > 0 ? (
               <View style={{ marginTop: 12, marginBottom: 8 }}>
-                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12 }}>EXAMPLES</Text>
+                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"] }}>EXAMPLES</Text>
                 {fb.examples!.map((ex, i) => (
                   <Text key={i} style={{ color: t.neutral.textMinor, marginTop: 4 }}>
                     • {ex}
@@ -219,13 +221,74 @@ export default function WritingSessionScreen() {
   if (isLoading) return <LoadingView />;
   if (isError || !data) return <ErrorView message="Could not load session" onRetry={() => refetch()} />;
 
+  // Free-form sessions store a draft + IELTS-style band feedback, not a chat
+  // transcript — reopening one must show that report, not the (empty) chat UI.
+  if (data.mode === "freeform") {
+    const feedback = (data.feedback as WritingFeedback | undefined) ?? null;
+    const marks: TextMark[] = [
+      ...((feedback?.corrections as { text?: string }[] | undefined) ?? []).map((c) => ({
+        text: c.text || "",
+        color: t.semanticText.error,
+        tint: t.alpha(t.semantic.error, 0.14),
+      })),
+      ...highlights.map((h) => ({ text: h.text, color: t.neutral.text, tint: t.primaryAlpha(0.16) })),
+    ];
+    return (
+      <View style={[styles.flex, { backgroundColor: t.neutral.bg }]}>
+        <View style={[styles.header, { borderBottomColor: t.neutral.border }]}>
+          <FeatureTile icon="edit-note" size={40} variant="solid" />
+          <View style={{ flex: 1 }}>
+            <Text variant="titleMedium" numberOfLines={1} style={{ color: t.neutral.text, fontWeight: "800" }}>
+              {data.topic ?? "Writing session"}
+            </Text>
+            {data.level ? (
+              <Text variant="bodySmall" style={{ color: t.neutral.textMinor }}>
+                {data.level}
+              </Text>
+            ) : null}
+          </View>
+        </View>
+        <ScrollView contentContainerStyle={[styles.list, { paddingBottom: tabBarHeight }]} showsVerticalScrollIndicator={false}>
+          {feedback ? (
+            <FeedbackReport
+              feedback={feedback}
+              draft={data.draft || ""}
+              draftMarks={marks}
+              activeCorrection={null}
+              onWordPress={(w) => openVocab(w, data.draft)}
+              t={t}
+            />
+          ) : (
+            <Text style={{ color: t.neutral.textMinor }}>No feedback saved for this session.</Text>
+          )}
+        </ScrollView>
+        <VocabModal
+          selected={selected}
+          highlighted={selected ? isHighlighted(selected.text) : false}
+          noteDraft={noteDraft}
+          onNoteChange={setNoteDraft}
+          showHighlightControls
+          onClose={() => setSelected(null)}
+          onRetry={() => selected && openVocab(selected.text, selected.context)}
+          onListen={(text) => speakText(text)}
+          onToggleHighlight={(remove) =>
+            selected && highlightMutation.mutate({ text: selected.text, note: noteDraft, remove })
+          }
+          onSaveTerm={() => saveTermMutation.mutate()}
+          saving={saveTermMutation.isPending}
+        />
+      </View>
+    );
+  }
+
   const messages = data.messages ?? [];
   const canSend = input.trim().length > 0 && !sendMutation.isPending;
-  const marks: TextMark[] = highlights.map((h) => ({
-    text: h.text,
-    color: t.neutral.text,
-    tint: t.primaryAlpha(0.16),
-  }));
+  const marksFor = (onGradient: boolean): TextMark[] =>
+    highlights.map((h) =>
+      onGradient
+        ? { text: h.text, color: t.palette.onPrimary, tint: t.alpha(t.palette.onPrimary, 0.28) }
+        : { text: h.text, color: t.neutral.text, tint: t.primaryAlpha(0.16) }
+    );
 
   const renderBubble = ({ item }: { item: WritingMessage }) => {
     const isMe = item.role === "user";
@@ -238,9 +301,9 @@ export default function WritingSessionScreen() {
             <GradientSurface style={[styles.bubble, styles.meBubble, { borderRadius: t.radii.lg }]}>
               <MarkedText
                 text={item.text || ""}
-                marks={marks}
+                marks={marksFor(true)}
                 onWordPress={(w) => openVocab(w, item.text)}
-                style={styles.meText}
+                style={[styles.meText, { color: t.palette.onPrimary }]}
               />
             </GradientSurface>
           </PressableScale>
@@ -268,9 +331,9 @@ export default function WritingSessionScreen() {
         >
           <MarkedText
             text={item.text || ""}
-            marks={marks}
+            marks={marksFor(false)}
             onWordPress={(w) => openVocab(w, item.text)}
-            style={{ color: t.neutral.text, fontSize: 15, lineHeight: 22 }}
+            style={{ color: t.neutral.text, fontSize: t.type["15"], lineHeight: 22 }}
           />
           <PressableScale
             onPress={() => item.text && speakText(item.text)}
@@ -323,6 +386,14 @@ export default function WritingSessionScreen() {
         showsVerticalScrollIndicator={false}
         onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
         renderItem={renderBubble}
+        ListHeaderComponent={
+          <NotePanel
+            targetType="writing_session"
+            targetKey={id}
+            title={data?.topic}
+            targetUrl={`/writing/${id}`}
+          />
+        }
         ListFooterComponent={
           sendMutation.isPending ? (
             <View style={{ alignItems: "flex-start" }}>
@@ -341,9 +412,9 @@ export default function WritingSessionScreen() {
       />
 
       {sendMutation.isError ? (
-        <View style={[styles.errorBox, { backgroundColor: t.alpha("#ef4444", 0.12) }]}>
-          <MaterialIcons name="error-outline" size={16} color="#ef4444" />
-          <Text style={{ color: "#ef4444", flex: 1 }}>Could not send your message.</Text>
+        <View style={[styles.errorBox, { backgroundColor: t.alpha(t.semantic.error, 0.12) }]}>
+          <MaterialIcons name="error-outline" size={16} color={t.semantic.error} />
+          <Text style={{ color: t.semanticText.error, flex: 1 }}>Could not send your message.</Text>
           <PressableScale onPress={() => canSend && sendMutation.mutate(input)}>
             <Text style={{ color: t.palette.primary, fontWeight: "700" }}>Retry</Text>
           </PressableScale>
@@ -411,7 +482,7 @@ const styles = StyleSheet.create({
   bubble: { padding: 14, maxWidth: "88%" },
   meBubble: { overflow: "hidden" },
   coachBubble: { borderWidth: 1 },
-  meText: { color: "#ffffff", fontSize: 15, lineHeight: 22, fontWeight: "600" },
+  meText: { fontSize: 15, lineHeight: 22, fontWeight: "600" },
   listenBtn: { width: 28, height: 28, borderRadius: 14, alignItems: "center", justifyContent: "center", marginTop: 8 },
   errorBox: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 16, paddingVertical: 10 },
   inputBar: {

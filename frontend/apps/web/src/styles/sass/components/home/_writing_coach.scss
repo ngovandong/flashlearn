@@ -14,7 +14,7 @@
 // ── Shared atoms ────────────────────────────────────────────────────────────
 .wc-section-label {
   display: block;
-  font-size: 0.72rem;
+  font-size: $fs-12;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -26,7 +26,7 @@
 .wc-feedback__eyebrow,
 .wc-modal__eyebrow {
   display: block;
-  font-size: 0.72rem;
+  font-size: $fs-12;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -41,7 +41,7 @@
   border: 1px solid transparent;
   border-radius: $radius-sm;
   padding: 0.6rem 1rem;
-  font-size: 0.875rem;
+  font-size: $fs-14;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.18s $ease, box-shadow 0.18s $ease,
@@ -83,11 +83,11 @@
 
   &--sm {
     padding: 0.4rem 0.7rem;
-    font-size: 0.8rem;
+    font-size: $fs-13;
   }
   &--lg {
     padding: 0.85rem 1.5rem;
-    font-size: 0.95rem;
+    font-size: $fs-15;
   }
 }
 
@@ -153,7 +153,7 @@
       color: $main-purple;
     }
     h1 {
-      font-size: 1.4rem;
+      font-size: $fs-22;
       font-weight: 700;
       margin: 0;
     }
@@ -177,7 +177,7 @@
     background: transparent;
     color: $minor-text-color;
     font-weight: 600;
-    font-size: 0.85rem;
+    font-size: $fs-14;
     padding: 0.45rem 0.9rem;
     border-radius: $radius-pill;
     cursor: pointer;
@@ -204,7 +204,7 @@
 
   h2 {
     margin: $space-1 0 $space-4;
-    font-size: 1.3rem;
+    font-size: $fs-20;
     color: $main-text-color;
   }
 }
@@ -216,7 +216,7 @@
   border: 1px solid $border-subtle;
   background-color: $surface-2;
   color: $main-text-color;
-  font-size: 0.95rem;
+  font-size: $fs-15;
 
   &:focus {
     outline: none;
@@ -240,13 +240,13 @@
     color: $minor-text-color;
     border-radius: $radius-pill;
     padding: 0.4rem 0.85rem;
-    font-size: 0.82rem;
+    font-size: $fs-13;
     cursor: pointer;
     transition: all 0.15s $ease;
 
     svg {
       color: $main-purple;
-      font-size: 0.9rem;
+      font-size: $fs-14;
     }
     &:hover {
       border-color: $hover-purple;
@@ -311,11 +311,11 @@
   }
   strong {
     color: $main-text-color;
-    font-size: 1rem;
+    font-size: $fs-16;
   }
   span {
     color: $minor-text-color;
-    font-size: 0.82rem;
+    font-size: $fs-13;
   }
   &:hover {
     transform: translateY(-2px);
@@ -336,7 +336,7 @@
   border-radius: $radius-sm;
   background-color: rgba(var(--fl-primary-rgb), 0.08);
   color: $minor-text-color;
-  font-size: 0.82rem;
+  font-size: $fs-13;
 
   svg {
     color: $main-purple;
@@ -365,7 +365,7 @@
 
   h2 {
     margin: 0;
-    font-size: 1.2rem;
+    font-size: $fs-20;
     color: $main-text-color;
   }
 }
@@ -449,7 +449,7 @@
 }
 
 .wc-msg__speaker {
-  font-size: 0.7rem;
+  font-size: $fs-11;
   font-weight: 700;
   color: $gray-text-color;
   margin-bottom: 0.2rem;
@@ -477,12 +477,12 @@
 .wc-msg__text {
   margin: 0;
   color: $main-text-color;
-  font-size: 0.92rem;
+  font-size: $fs-15;
   line-height: 1.5;
 }
 
 .wc-msg__hint {
-  font-size: 0.7rem;
+  font-size: $fs-11;
   color: $gray-text-color;
   margin-top: 0.2rem;
 }
@@ -533,7 +533,7 @@
     border: 1px solid $border-subtle;
     background-color: $surface-2;
     color: $main-text-color;
-    font-size: 0.92rem;
+    font-size: $fs-15;
     font-family: inherit;
 
     &:focus {
@@ -564,7 +564,7 @@
     min-height: 12rem;
 
     svg {
-      font-size: 2rem;
+      font-size: $fs-32;
       color: rgba(var(--fl-primary-rgb), 0.5);
     }
   }
@@ -576,7 +576,7 @@
   border-radius: $radius-sm;
   background-color: $surface-2;
   color: $main-text-color;
-  font-size: 0.9rem;
+  font-size: $fs-14;
 }
 
 .wc-feedback__perfect {
@@ -585,13 +585,13 @@
   gap: $space-2;
   color: $light-blue;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: $fs-14;
 }
 
 .wc-feedback__text {
   margin: 0;
   color: $main-text-color;
-  font-size: 0.9rem;
+  font-size: $fs-14;
   line-height: 1.55;
 
   &--better {
@@ -623,7 +623,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: $space-2;
-  font-size: 0.88rem;
+  font-size: $fs-14;
 }
 
 .wc-mistake__wrong {
@@ -639,11 +639,11 @@
 }
 .wc-mistake__issue {
   margin: 0.3rem 0 0;
-  font-size: 0.8rem;
+  font-size: $fs-13;
   color: $minor-text-color;
 }
 .wc-mistake__tag {
-  font-size: 0.66rem;
+  font-size: $fs-11;
   text-transform: uppercase;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -660,7 +660,7 @@
   flex-direction: column;
   gap: 0.3rem;
   color: $main-text-color;
-  font-size: 0.86rem;
+  font-size: $fs-14;
 
   &--num {
     list-style: decimal;
@@ -694,7 +694,7 @@
     border: 1px solid $border-subtle;
     background-color: $surface-2;
     color: $main-text-color;
-    font-size: 0.95rem;
+    font-size: $fs-15;
     line-height: 1.6;
     font-family: inherit;
 
@@ -713,7 +713,7 @@
 }
 .wc-free__count {
   color: $gray-text-color;
-  font-size: 0.8rem;
+  font-size: $fs-13;
 }
 
 .wc-free__support {
@@ -748,7 +748,7 @@
   align-items: center;
   gap: $space-2;
   color: $minor-text-color;
-  font-size: 0.85rem;
+  font-size: $fs-14;
 }
 
 .wc-chips-list {
@@ -766,7 +766,7 @@
   border: 1px solid transparent;
   border-radius: $radius-pill;
   padding: 0.25rem 0.7rem;
-  font-size: 0.8rem;
+  font-size: $fs-13;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.15s $ease, border-color 0.15s $ease;
@@ -802,7 +802,7 @@
   white-space: pre-wrap;
   line-height: 1.7;
   color: $main-text-color;
-  font-size: 0.92rem;
+  font-size: $fs-15;
 }
 
 .wc-free__correction {
@@ -810,7 +810,7 @@
   padding: $space-3;
   border-radius: $radius-sm;
   background-color: rgba(var(--fl-primary-rgb), 0.08);
-  font-size: 0.85rem;
+  font-size: $fs-14;
 
   p {
     margin: 0.4rem 0 0;
@@ -847,7 +847,7 @@
   }
   &__scale {
     color: $gray-text-color;
-    font-size: 0.8rem;
+    font-size: $fs-13;
   }
 }
 
@@ -867,12 +867,12 @@
   text-align: center;
 
   &__value {
-    font-size: 1.4rem;
+    font-size: $fs-22;
     font-weight: 700;
     color: $main-text-color;
   }
   &__label {
-    font-size: 0.68rem;
+    font-size: $fs-11;
     color: $gray-text-color;
     line-height: 1.2;
   }
@@ -884,7 +884,7 @@
   p {
     margin: 0;
     color: $main-text-color;
-    font-size: 0.9rem;
+    font-size: $fs-14;
     line-height: 1.6;
   }
 }
@@ -952,7 +952,7 @@
   h3 {
     margin: 0.2rem 0 0;
     color: $main-text-color;
-    font-size: 1.15rem;
+    font-size: $fs-18;
   }
 }
 
@@ -977,7 +977,7 @@
 .wc-modal__cell p {
   margin: 0;
   color: $main-text-color;
-  font-size: 0.9rem;
+  font-size: $fs-14;
   line-height: 1.55;
 }
 
@@ -989,11 +989,11 @@
 
 .wc-modal__cell span:not(.wc-section-label) {
   color: $main-text-color;
-  font-size: 0.9rem;
+  font-size: $fs-14;
 }
 
 .wc-mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: $font-mono;
   &--good {
     color: $main-purple;
   }
@@ -1046,7 +1046,7 @@
   gap: $space-3;
   margin-bottom: $space-3;
   color: $minor-text-color;
-  font-size: 0.85rem;
+  font-size: $fs-14;
 }
 
 .wc-history__list {
@@ -1072,7 +1072,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 0.72rem;
+  font-size: $fs-12;
   font-weight: 700;
   padding: 0.2rem 0.55rem;
   border-radius: $radius-pill;
@@ -1083,7 +1083,7 @@
   }
   &--freeform {
     background-color: rgba(var(--fl-accent-rgb, 66, 85, 255), 0.16);
-    color: $blue;
+    color: $accent-text;
   }
 }
 
@@ -1099,12 +1099,12 @@
 .wc-history__band {
   font-weight: 700;
   color: $main-purple;
-  font-size: 0.82rem;
+  font-size: $fs-13;
 }
 .wc-history__meta,
 .wc-history__level {
   color: $gray-text-color;
-  font-size: 0.78rem;
+  font-size: $fs-12;
 }
 
 .wc-history__pager {
@@ -1114,7 +1114,7 @@
   gap: $space-3;
   margin-top: $space-4;
   color: $minor-text-color;
-  font-size: 0.85rem;
+  font-size: $fs-14;
 
   button {
     border: 1px solid $border-subtle;
@@ -1123,7 +1123,7 @@
     border-radius: $radius-sm;
     padding: 0.4rem 0.8rem;
     font-weight: 600;
-    font-size: 0.8rem;
+    font-size: $fs-13;
     cursor: pointer;
 
     &:disabled {

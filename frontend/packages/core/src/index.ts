@@ -1,4 +1,5 @@
 export * from "./types";
+export * from "./note";
 export * from "./errors";
 export * from "./jwt";
 export * from "./answerCheck";
@@ -9,6 +10,7 @@ export * from "./exampleText";
 export * from "./imageURL";
 export * from "./constants";
 export * from "./theme";
+export * from "./design";
 export * from "./revise";
 export * from "./reminders";
 export * from "./quickRevise";

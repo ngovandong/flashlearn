@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, View } from "react-native";
 import { Text, TextInput } from "react-native-paper";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useLocalSearchParams } from "expo-router";
-import { useQuery, useMutation } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { evaluateDictation, overallDictationScore, tokenDisplay } from "@flashlearn/core";
 import type { Highlight, ListeningSentence } from "@flashlearn/core";
 import { listeningApi } from "@/api/services";
@@ -11,6 +11,7 @@ import { ErrorView } from "@/components/ErrorView";
 import { LoadingView } from "@/components/LoadingView";
 import { FadeSlideIn } from "@/components/FadeSlideIn";
 import { PressableScale } from "@/components/PressableScale";
+import { NotePanel } from "@/components/note/NotePanel";
 import { AppCard } from "@/components/ui/AppCard";
 import { GradientButton } from "@/components/ui/GradientButton";
 import { ProgressRing } from "@/components/ui/ProgressRing";
@@ -73,20 +74,21 @@ function ToolChip({
       ]}
     >
       <MaterialIcons name={icon as any} size={18} color={t.palette.primary} />
-      <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: 13 }}>{label}</Text>
+      <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: t.type["13"] }}>{label}</Text>
     </PressableScale>
   );
 }
 
-function scoreColor(score: number): string {
-  if (score === 100) return "#22c55e";
-  if (score >= 50) return "#f59e0b";
-  return "#ef4444";
+function scoreColor(score: number, t: Tokens): string {
+  if (score === 100) return t.semantic.success;
+  if (score >= 50) return t.semantic.warning;
+  return t.semantic.error;
 }
 
 export default function ListeningExerciseScreen() {
   const { exerciseId } = useLocalSearchParams<{ exerciseId: string }>();
   const t = useTokens();
+  const qc = useQueryClient();
   const tabBarHeight = useFloatingTabBarHeight();
   const [index, setIndex] = useState(0);
   const [inputs, setInputs] = useState<string[]>([]);
@@ -108,6 +110,7 @@ export default function ListeningExerciseScreen() {
     queryFn: async () =>
       unwrap<{
         sentences: ListeningSentence[];
+        key?: string;
         title?: string;
         progress?: ExerciseProgress;
       }>(await listeningApi.getExercise(exerciseId!)),
@@ -150,6 +153,15 @@ export default function ListeningExerciseScreen() {
   const currentResult = results[index] ?? null;
   const isRevealed = !!revealed[index];
 
+  // Reset the note/translation drafts whenever the active sentence changes so
+  // edits (or a Save) never leak onto a different sentence's saved meta.
+  useEffect(() => {
+    setNoteDraft(currentMeta?.note ?? "");
+    setTranslationDraft(currentMeta?.translation ?? "");
+    setSelectedWord(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [index, exerciseId]);
+
   const saveProgressMutation = useMutation({
     mutationFn: (payload: LineResult[]) =>
       listeningApi.saveProgress({ exerciseId: exerciseId!, lines: payload }),
@@ -160,6 +172,11 @@ export default function ListeningExerciseScreen() {
       unwrap<{ progress?: { best_score?: number } }>(
         await listeningApi.submit({ exerciseId: exerciseId!, ...payload })
       ),
+    onSuccess: () => {
+      // Refresh the topic catalog / progress so the completion badge and
+      // best-score don't stay stale for a full staleTime window.
+      qc.invalidateQueries({ queryKey: ["listening"] });
+    },
   });
 
   const resetMutation = useMutation({
@@ -262,13 +279,19 @@ export default function ListeningExerciseScreen() {
 
   const finish = async () => {
     stopPlayback();
-    const finalResults = sentences.map((s, i) => results[i] ?? {
-      position: s.position,
-      target: s.text ?? "",
-      typed: inputs[i] || "",
-      correct: 0,
-      total: s.tokens?.length ?? 0,
-      tokens_correct: [],
+    // Any sentence the learner typed but never explicitly Checked/Revealed
+    // should still be graded against their typed answer, not scored as 0.
+    const finalResults = sentences.map((s, i) => {
+      if (results[i]) return results[i]!;
+      const evalResult = evaluateDictation(s.tokens ?? [], inputs[i] || "");
+      return {
+        position: s.position,
+        target: s.text ?? "",
+        typed: inputs[i] || "",
+        correct: evalResult.correct,
+        total: evalResult.total,
+        tokens_correct: evalResult.tokensCorrect,
+      };
     });
     setResults(finalResults);
     setRevealed(sentences.map(() => true));
@@ -316,12 +339,13 @@ export default function ListeningExerciseScreen() {
 
   const saveSentenceNote = () => {
     if (!current) return;
+    // Send the trimmed draft as-is (including "") so clearing a note or
+    // translation actually clears it server-side instead of being ignored.
     metaMutation.mutate({
       position: current.position,
-      note: noteDraft || undefined,
-      translation: translationDraft || undefined,
+      note: noteDraft.trim(),
+      translation: translationDraft.trim(),
     });
-    setNoteDraft("");
   };
 
   if (isLoading) return <LoadingView />;
@@ -377,7 +401,7 @@ export default function ListeningExerciseScreen() {
             const done = revealed[i];
             const score = results[i]?.total ? Math.round(((results[i]?.correct ?? 0) / (results[i]!.total || 1)) * 100) : null;
             const dotColor = done
-              ? scoreColor(score ?? 0)
+              ? scoreColor(score ?? 0, t)
               : i === index
                 ? t.palette.primary
                 : t.neutral.surface2;
@@ -406,7 +430,7 @@ export default function ListeningExerciseScreen() {
               onPress={() => { setSelectedWord(h.text); setNoteDraft(h.note ?? ""); }}
               style={[styles.wordChip, { backgroundColor: t.feature("spellcheck").tint, borderRadius: t.radii.pill }]}
             >
-              <Text style={{ color: t.feature("spellcheck").fg, fontWeight: "700", fontSize: 13 }}>{h.text}</Text>
+              <Text style={{ color: t.feature("spellcheck").fg, fontWeight: "700", fontSize: t.type["13"] }}>{h.text}</Text>
             </PressableScale>
           ))}
         </View>
@@ -461,15 +485,15 @@ export default function ListeningExerciseScreen() {
               <View
                 style={[
                   styles.scoreBadge,
-                  { backgroundColor: t.alpha(scoreColor(currentResult?.total ? Math.round((currentResult.correct / currentResult.total) * 100) : 0), 0.12) },
+                  { backgroundColor: t.alpha(scoreColor(currentResult?.total ? Math.round((currentResult.correct / currentResult.total) * 100) : 0, t), 0.12) },
                 ]}
               >
                 <MaterialIcons
                   name={currentResult?.total && currentResult.correct === currentResult.total ? "check-circle" : "info"}
                   size={18}
-                  color={scoreColor(currentResult?.total ? Math.round((currentResult.correct / currentResult.total) * 100) : 0)}
+                  color={scoreColor(currentResult?.total ? Math.round((currentResult.correct / currentResult.total) * 100) : 0, t)}
                 />
-                <Text style={{ color: scoreColor(currentResult?.total ? Math.round((currentResult.correct / currentResult.total) * 100) : 0), fontWeight: "800" }}>
+                <Text style={{ color: scoreColor(currentResult?.total ? Math.round((currentResult.correct / currentResult.total) * 100) : 0, t), fontWeight: "800" }}>
                   {currentResult ? `${currentResult.correct}/${currentResult.total} words · ${currentResult.total ? Math.round((currentResult.correct / currentResult.total) * 100) : 0}%` : ""}
                 </Text>
               </View>
@@ -485,7 +509,7 @@ export default function ListeningExerciseScreen() {
                     <Text
                       key={i}
                       style={{
-                        color: ok ? t.neutral.text : "#ef4444",
+                        color: ok ? t.neutral.text : t.semantic.error,
                         fontWeight: ok ? "400" : "700",
                         textDecorationLine: ok ? "none" : "underline",
                       }}
@@ -561,6 +585,14 @@ export default function ListeningExerciseScreen() {
           </View>
         </AppCard>
       ) : null}
+
+      <NotePanel
+        targetType="listening_exercise"
+        targetKey={data?.key}
+        title={data?.title}
+        targetUrl={`/listening/exercise/${exerciseId}`}
+        label="Exercise notes"
+      />
 
       <Text variant="bodySmall" style={{ color: t.neutral.textMuted, marginTop: 16, textAlign: "center" }}>
         Progress auto-saves after each checked sentence.

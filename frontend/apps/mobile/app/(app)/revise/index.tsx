@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Image, ScrollView, StyleSheet, View } from "react-native";
-import { Text, TextInput } from "react-native-paper";
+import { Snackbar, Text, TextInput } from "react-native-paper";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -20,8 +20,6 @@ import { unwrap } from "@/utils/apiError";
 import { useTokens, type Tokens } from "@/theme/tokens";
 
 const SESSION_SIZE = 12;
-const GREEN = "#10b981";
-const RED = "#ef4444";
 
 const KIND_ICON: Record<string, string> = {
   vocab: "style",
@@ -56,9 +54,9 @@ function OptionRow({
 }) {
   const toneStyle =
     tone === "correct"
-      ? { backgroundColor: t.alpha(GREEN, 0.16), borderColor: GREEN, borderWidth: 1.5 }
+      ? { backgroundColor: t.alpha(t.semantic.success, 0.16), borderColor: t.semantic.success, borderWidth: 1.5 }
       : tone === "wrong"
-      ? { backgroundColor: t.alpha(RED, 0.16), borderColor: RED, borderWidth: 1.5 }
+      ? { backgroundColor: t.alpha(t.semantic.error, 0.16), borderColor: t.semantic.error, borderWidth: 1.5 }
       : {};
   return (
     <PressableScale
@@ -81,6 +79,8 @@ export default function MixedReviseScreen() {
   const insets = useSafeAreaInsets();
   const tabBarHeight = useFloatingTabBarHeight();
   const [cards, setCards] = useState<ReviseCard[] | null>(null);
+  const [loadError, setLoadError] = useState(false);
+  const [snack, setSnack] = useState<string | null>(null);
   const [index, setIndex] = useState(0);
   const [result, setResult] = useState<{ correct: boolean; answer?: unknown; blanks?: boolean[]; score?: number } | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -97,12 +97,16 @@ export default function MixedReviseScreen() {
   const loadSession = useCallback(() => {
     let active = true;
     setCards(null);
+    setLoadError(false);
     reviseApi.buildSession(SESSION_SIZE).then((res) => {
       if (!active) return;
       try {
         const data = unwrap<{ cards: ReviseCard[] }>(res);
         setCards(data.cards ?? []);
       } catch {
+        // Distinguish "request failed" from "nothing to revise" so the retry
+        // button actually retries instead of just going back.
+        setLoadError(true);
         setCards([]);
       }
     });
@@ -155,9 +159,10 @@ export default function MixedReviseScreen() {
         } else {
           setStreak(0);
         }
-      } catch {
-        setResult({ correct: false });
-        setStreak(0);
+      } catch (e) {
+        // A failed request is not a wrong answer — leave the card unanswered
+        // so the user can retry instead of silently losing their streak/score.
+        setSnack(e instanceof Error ? e.message : "Could not check that answer.");
       }
     },
     [submitting, result, card]
@@ -195,7 +200,13 @@ export default function MixedReviseScreen() {
   };
 
   if (cards === null) return <LoadingView />;
-  if (cards.length === 0) return <ErrorView message="Nothing to revise right now" onRetry={() => router.back()} />;
+  if (cards.length === 0) {
+    return loadError ? (
+      <ErrorView message="Could not load your revise session" onRetry={loadSession} />
+    ) : (
+      <ErrorView message="Nothing to revise right now" onRetry={() => router.back()} />
+    );
+  }
 
   if (done) {
     const pct = total ? Math.round((score / total) * 100) : 0;
@@ -241,9 +252,9 @@ export default function MixedReviseScreen() {
         <Text variant="labelLarge" style={{ color: t.neutral.textMinor, fontWeight: "700" }}>
           {index + 1} / {total}
         </Text>
-        <View style={[styles.streak, { backgroundColor: t.alpha("#f97316", 0.14), borderRadius: t.radii.pill }]}>
-          <MaterialIcons name="local-fire-department" size={16} color="#f97316" />
-          <Text style={{ color: "#f97316", fontWeight: "800", fontSize: 13 }}>{streak}</Text>
+        <View style={[styles.streak, { backgroundColor: t.alpha(t.feature("local-fire-department").fg, 0.14), borderRadius: t.radii.pill }]}>
+          <MaterialIcons name="local-fire-department" size={16} color={t.feature("local-fire-department").fg} />
+          <Text style={{ color: t.feature("local-fire-department").fg, fontWeight: "800", fontSize: t.type["13"] }}>{streak}</Text>
         </View>
       </View>
       <AnimatedBar progress={progress} color={t.palette.primary} trackColor={t.neutral.surface2} style={styles.bar} />
@@ -257,7 +268,7 @@ export default function MixedReviseScreen() {
                 size={14}
                 color={t.feature(KIND_ICON[card?.kind ?? "vocab"] ?? "style").fg}
               />
-              <Text style={{ color: t.feature(KIND_ICON[card?.kind ?? "vocab"] ?? "style").fg, fontWeight: "800", fontSize: 12, textTransform: "capitalize" }}>
+              <Text style={{ color: t.feature(KIND_ICON[card?.kind ?? "vocab"] ?? "style").fg, fontWeight: "800", fontSize: t.type["12"], textTransform: "capitalize" }}>
                 {card?.kind}
               </Text>
             </View>
@@ -351,8 +362,8 @@ export default function MixedReviseScreen() {
                             value={blanks[i] || ""}
                             onChangeText={(v) => setBlanks((b) => ({ ...b, [i]: v }))}
                             disabled={!!result}
-                            outlineColor={result ? (blankOk ? GREEN : RED) : undefined}
-                            activeOutlineColor={result ? (blankOk ? GREEN : RED) : t.palette.primary}
+                            outlineColor={result ? (blankOk ? t.semantic.success : t.semantic.error) : undefined}
+                            activeOutlineColor={result ? (blankOk ? t.semantic.success : t.semantic.error) : t.palette.primary}
                             outlineStyle={{ borderRadius: t.radii.md }}
                             autoCapitalize="none"
                             autoCorrect={false}
@@ -366,8 +377,8 @@ export default function MixedReviseScreen() {
                         value={textValue}
                         onChangeText={setTextValue}
                         disabled={!!result}
-                        outlineColor={result ? (result.correct ? GREEN : RED) : undefined}
-                        activeOutlineColor={result ? (result.correct ? GREEN : RED) : t.palette.primary}
+                        outlineColor={result ? (result.correct ? t.semantic.success : t.semantic.error) : undefined}
+                        activeOutlineColor={result ? (result.correct ? t.semantic.success : t.semantic.error) : t.palette.primary}
                         outlineStyle={{ borderRadius: t.radii.md }}
                         placeholder="Type what you hear…"
                         autoCapitalize="none"
@@ -403,7 +414,7 @@ export default function MixedReviseScreen() {
                 speakingBusy ? (
                   <View style={[styles.recordBtn, { borderColor: t.neutral.border }]}>
                     <MaterialIcons name="hourglass-top" size={18} color={t.neutral.textMinor} />
-                    <Text style={{ color: t.neutral.textMinor, fontWeight: "800", fontSize: 16 }}>Scoring…</Text>
+                    <Text style={{ color: t.neutral.textMinor, fontWeight: "800", fontSize: t.type["16"] }}>Scoring…</Text>
                   </View>
                 ) : recording ? (
                   <GradientButton
@@ -432,7 +443,7 @@ export default function MixedReviseScreen() {
                     style={[styles.recordBtn, { borderColor: t.palette.primary, borderRadius: t.radii.pill, opacity: result ? 0.5 : 1 }]}
                   >
                     <MaterialIcons name="mic" size={20} color={t.palette.primary} />
-                    <Text style={{ color: t.palette.primary, fontWeight: "800", fontSize: 16 }}>Record</Text>
+                    <Text style={{ color: t.palette.primary, fontWeight: "800", fontSize: t.type["16"] }}>Record</Text>
                   </PressableScale>
                 )
               ) : null}
@@ -442,11 +453,11 @@ export default function MixedReviseScreen() {
               <View
                 style={[
                   styles.result,
-                  { backgroundColor: result.correct ? t.alpha(GREEN, 0.12) : t.alpha(RED, 0.12), borderRadius: t.radii.md },
+                  { backgroundColor: result.correct ? t.alpha(t.semantic.success, 0.12) : t.alpha(t.semantic.error, 0.12), borderRadius: t.radii.md },
                 ]}
               >
-                <MaterialIcons name={result.correct ? "check-circle" : "cancel"} size={20} color={result.correct ? GREEN : RED} />
-                <Text style={{ color: result.correct ? "#0f9b6c" : RED, fontWeight: "700", flex: 1 }}>
+                <MaterialIcons name={result.correct ? "check-circle" : "cancel"} size={20} color={result.correct ? t.semantic.success : t.semantic.error} />
+                <Text style={{ color: result.correct ? t.semantic.success : t.semantic.error, fontWeight: "700", flex: 1 }}>
                   {result.correct
                     ? card?.kind === "speaking" && typeof result.score === "number"
                       ? `Correct! Pronunciation score: ${result.score}`
@@ -466,6 +477,10 @@ export default function MixedReviseScreen() {
           <GradientButton label={index + 1 >= total ? "Finish" : "Continue"} icon="arrow-forward" onPress={advance} />
         </View>
       ) : null}
+
+      <Snackbar visible={!!snack} onDismiss={() => setSnack(null)} duration={3000}>
+        {snack}
+      </Snackbar>
     </View>
   );
 }

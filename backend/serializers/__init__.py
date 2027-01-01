@@ -16,6 +16,7 @@ from .learning_progress import (
     ProgressSerializer,
     UserLearningProgressSerializer,
 )
+from .note import NoteSerializer
 from .role import (
     AddUserSerializer,
     AddUserToDeckSerializer,
@@ -31,6 +32,7 @@ from .term import (
     ReviseTermSerializer,
     TermNestInDeckSerializer,
     TermSerializer,
+    TermWithProgressSerializer,
 )
 from .token import ActiveAccountSerializer, CustomTokenObtainPairSerializer
 from .user import (

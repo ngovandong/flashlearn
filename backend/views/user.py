@@ -12,10 +12,17 @@ from rest_framework.response import Response
 from rest_framework_simplejwt.exceptions import InvalidToken, TokenError
 from rest_framework_simplejwt.serializers import TokenRefreshSerializer
 
+from backend.shared.application.exceptions import (
+    PermissionDeniedError as DomainPermissionDeniedError,
+)
+from backend.shared.application.exceptions import (
+    ServiceUnavailableError as DomainServiceUnavailableError,
+)
 from backend.shared.application.exceptions import ValidationError as DomainValidationError
 from backend.shared.interfaces.viewsets import FlexibleViewSet
 
 from ..models import User
+from ..permissions import IsSuperUser
 from ..serializers import (
     ActiveAccountSerializer,
     ChangePasswordSerializer,
@@ -94,6 +101,7 @@ class UserViewSet(viewsets.ReadOnlyModelViewSet, FlexibleViewSet):
         "learning_streak": [permissions.IsAuthenticated],
         "record_study": [permissions.IsAuthenticated],
         "my_settings": [permissions.IsAuthenticated],
+        "apply_theme_to_all_users": [permissions.IsAuthenticated, IsSuperUser],
         "extension_token": [permissions.IsAuthenticated],
         # Logout acts only on the presented refresh cookie, so it must work even
         # when the short-lived access token has already expired.
@@ -139,6 +147,23 @@ class UserViewSet(viewsets.ReadOnlyModelViewSet, FlexibleViewSet):
         if request.method == "GET":
             return Response(user_service.get_settings(request.user))
         return Response(user_service.update_settings(request.user, request.data))
+
+    @action(detail=False, methods=["POST"])
+    def apply_theme_to_all_users(self, request, *args, **kwargs):
+        """Admin-only: queue the admin's current theme for every user.
+
+        Responds 202 as soon as the background task is queued — applying the
+        theme to a large user base happens on the RQ worker, never inline.
+        """
+        try:
+            result = user_service.request_theme_override_for_all_users(request.user, request.data)
+        except DomainPermissionDeniedError as exc:
+            return Response({"errors": exc.message}, status=status.HTTP_403_FORBIDDEN)
+        except DomainValidationError as exc:
+            return Response({"errors": exc.message}, status=status.HTTP_400_BAD_REQUEST)
+        except DomainServiceUnavailableError as exc:
+            return Response({"errors": exc.message}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
+        return Response(result, status=status.HTTP_202_ACCEPTED)
 
     @action(detail=False, methods=["POST"])
     def login(self, request, *args, **kwargs):

@@ -1,0 +1,581 @@
+@use "../../../base/shared" as *;
+@use "shared" as *;
+
+/* ---------- Guided courses ---------- */
+.sc-course {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+
+    &__intro {
+        h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin: 0 0 0.25rem;
+            font-size: $fs-18;
+            font-weight: 800;
+        }
+
+        p {
+            margin: 0;
+            color: $minor-text-color;
+            font-size: $fs-14;
+        }
+    }
+
+    &__back {
+        align-self: flex-start;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        background: $surface;
+        border: 1px solid $border-subtle;
+        border-radius: $radius-sm;
+        padding: 0.4rem 0.75rem;
+        color: $minor-text-color;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.18s $ease;
+
+        &:hover {
+            color: $main-purple;
+            border-color: $hover-purple;
+        }
+    }
+
+    &__empty {
+        @include card;
+        padding: $space-5;
+        text-align: center;
+        color: $minor-text-color;
+    }
+
+    &__filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    &__filter {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 0.35rem 0.85rem;
+        border: 1px solid $border-subtle;
+        border-radius: $radius-pill;
+        background: $surface;
+        color: $minor-text-color;
+        font-size: $fs-13;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.18s $ease;
+
+        &:hover {
+            border-color: $hover-purple;
+            color: $main-purple;
+        }
+
+        &.is-active {
+            background: rgba(var(--fl-primary-rgb), 0.12);
+            border-color: $main-purple;
+            color: $main-purple;
+        }
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: $space-3;
+    }
+}
+
+.sc-course-card-wrap {
+    position: relative;
+    display: flex;
+    // Wrapper carries the staggered entrance so the inner card keeps its hover
+    // lift (a finished transform animation would otherwise pin it).
+    @include enter_fade;
+    @include stagger;
+
+    // Reveal the admin delete control on hover/focus (always visible on touch).
+    &:hover .sc-course-card__delete,
+    &:focus-within .sc-course-card__delete {
+        opacity: 1;
+    }
+}
+
+.sc-course-card {
+    @include card_interactive;
+    width: 100%;
+    text-align: left;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    overflow: hidden;
+
+    &__cover {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        background-color: $surface-2;
+        background-image: $cover-gradient;
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 0.6rem;
+
+        // Legibility scrim so the level/done chips read on any generated art.
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(0, 0, 0, 0.28) 0%,
+                rgba(0, 0, 0, 0) 38%,
+                rgba(0, 0, 0, 0.18) 100%
+            );
+            pointer-events: none;
+        }
+    }
+
+    &__cover-icon {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: $on-cover;
+
+        svg {
+            font-size: 2.6rem;
+        }
+    }
+
+    &__level {
+        position: relative;
+        z-index: 1;
+        font-size: $fs-11;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: $on-primary;
+        background: rgba(var(--fl-primary-rgb), 0.92);
+        border-radius: $radius-sm;
+        padding: 0.2rem 0.55rem;
+        box-shadow: $shadow-sm;
+    }
+
+    &__done {
+        position: relative;
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.2rem;
+        font-size: $fs-11;
+        font-weight: 800;
+        color: $on-color;
+        background: rgba(46, 158, 107, 0.95);
+        border-radius: $radius-sm;
+        padding: 0.2rem 0.45rem;
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: $space-4;
+        flex: 1;
+    }
+
+    h4 {
+        margin: 0;
+        font-size: $fs-16;
+        font-weight: 800;
+    }
+
+    p {
+        margin: 0;
+        color: $minor-text-color;
+        font-size: $fs-14;
+        line-height: 1.4;
+    }
+
+    &__delete {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border: none;
+        border-radius: $radius-sm;
+        background: rgba(0, 0, 0, 0.55);
+        color: $on-color;
+        cursor: pointer;
+        opacity: 0;
+        transition: opacity 0.18s $ease, background 0.18s $ease;
+
+        &:hover {
+            background: $error-red;
+        }
+
+        // No hover on touch devices — keep the control discoverable there.
+        @media (hover: none) {
+            opacity: 1;
+        }
+    }
+}
+
+.sc-course__pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: $space-3;
+
+    .MuiPaginationItem-root {
+        color: $main-text-color;
+    }
+}
+
+.sc-course-progress {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+
+    &__track {
+        flex: 1;
+        height: 6px;
+        border-radius: $radius-pill;
+        background: $surface-2;
+        overflow: hidden;
+    }
+
+    &__fill {
+        height: 100%;
+        background: $brand-gradient;
+        transition: width 0.3s $ease;
+    }
+
+    span {
+        font-size: $fs-12;
+        font-weight: 700;
+        color: $minor-text-color;
+        white-space: nowrap;
+    }
+}
+
+.sc-course-section {
+    @include card;
+    padding: $space-4;
+
+    h4 {
+        margin: 0 0 $space-3;
+        font-size: $fs-15;
+        font-weight: 800;
+    }
+}
+
+.sc-course-lessons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.sc-course-lesson-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    text-align: left;
+    background: $surface-2;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-sm;
+    padding: 0.6rem 0.8rem;
+    cursor: pointer;
+    color: $main-text-color;
+    transition: all 0.16s $ease;
+
+    &:hover {
+        border-color: $hover-purple;
+    }
+
+    &__icon {
+        display: grid;
+        place-items: center;
+        color: $minor-text-color;
+
+        &.is-passed {
+            color: $sc-good;
+        }
+    }
+
+    &__title {
+        flex: 1;
+        font-weight: 600;
+        font-size: $fs-14;
+    }
+
+    &__score {
+        font-size: $fs-12;
+        font-weight: 700;
+        color: $minor-text-color;
+    }
+}
+
+.sc-course-lesson__head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    h3 {
+        margin: 0;
+        font-size: $fs-18;
+        font-weight: 800;
+    }
+}
+
+.sc-course-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: $fs-12;
+    font-weight: 800;
+    padding: 0.2rem 0.55rem;
+    border-radius: $radius-sm;
+
+    &.is-passed {
+        color: $sc-good;
+        background: rgba(46, 158, 107, 0.12);
+    }
+}
+
+.sc-course-cast {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    &__chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: $surface-2;
+        border: 1px solid $border-subtle;
+        border-radius: $radius-pill;
+        padding: 0.2rem 0.7rem 0.2rem 0.2rem;
+        font-size: $fs-13;
+        font-weight: 600;
+    }
+
+    &__avatar {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: $on-color;
+        font-weight: 800;
+        font-size: $fs-12;
+    }
+}
+
+.sc-course-roleplay-setup {
+    @include card;
+    padding: $space-4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3;
+
+    &__text {
+        strong {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: $fs-15;
+        }
+
+        small {
+            color: $minor-text-color;
+        }
+    }
+
+    &__pick {
+        display: flex;
+        gap: 0.5rem;
+
+        button {
+            @include purple_btn;
+            padding: 0.5rem 1rem;
+            font-size: $fs-14;
+        }
+    }
+}
+
+.sc-course-roleplay-bar {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3;
+    background: $surface;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-md;
+    padding: 0.6rem 0.9rem;
+    box-shadow: $shadow-md;
+    font-weight: 700;
+
+    button {
+        background: transparent;
+        border: 1px solid $border-color;
+        border-radius: $radius-sm;
+        padding: 0.4rem 0.85rem;
+        color: $minor-text-color;
+        font-weight: 700;
+        cursor: pointer;
+
+        &:hover {
+            color: $sc-low;
+            border-color: $sc-low;
+        }
+    }
+}
+
+.sc-course-scoring {
+    @include card;
+    padding: $space-4;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: $minor-text-color;
+    font-weight: 600;
+}
+
+.sc-course-result {
+    @include card;
+    padding: $space-4;
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+
+    &__score {
+        font-size: $fs-28;
+        font-weight: 900;
+    }
+
+    strong {
+        display: block;
+    }
+
+    small {
+        color: $minor-text-color;
+    }
+
+    &.is-pass &__score {
+        color: $sc-good;
+    }
+
+    &.is-fail &__score {
+        color: $sc-mid;
+    }
+}
+
+.sc-course-transcript {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.sc-course-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+
+    &.is-right {
+        flex-direction: row-reverse;
+    }
+
+    &.is-current .sc-course-line__bubble {
+        border-color: $main-purple;
+        box-shadow: 0 0 0 2px rgba(var(--fl-primary-rgb), 0.25);
+    }
+
+    &__avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: $on-color;
+        font-weight: 800;
+        font-size: $fs-14;
+        flex-shrink: 0;
+    }
+
+    &__bubble {
+        max-width: 78%;
+        background: $surface;
+        border: 1px solid $border-subtle;
+        border-radius: $radius-md;
+        padding: 0.55rem 0.8rem;
+
+        p {
+            margin: 0.15rem 0 0;
+            font-size: $fs-15;
+            line-height: 1.45;
+        }
+    }
+
+    &__text {
+        cursor: text;
+    }
+
+    &__speaker {
+        font-size: $fs-12;
+        font-weight: 800;
+        color: $minor-text-color;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+
+    &__play {
+        margin-top: 0.4rem;
+        display: inline-flex;
+        align-items: center;
+        background: $surface-2;
+        border: 1px solid $border-subtle;
+        border-radius: $radius-pill;
+        width: 30px;
+        height: 30px;
+        justify-content: center;
+        color: $main-purple;
+        cursor: pointer;
+
+        &:disabled {
+            opacity: 0.4;
+            cursor: default;
+        }
+    }
+
+    &__rec {
+        margin-top: 0.5rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        @include purple_btn;
+        padding: 0.4rem 0.85rem;
+        font-size: $fs-13;
+
+        &.is-rec {
+            background: $sc-low;
+            border-color: $sc-low;
+        }
+    }
+}
+

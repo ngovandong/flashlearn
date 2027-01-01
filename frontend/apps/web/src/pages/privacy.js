@@ -1,4 +1,5 @@
 import React from 'react';
+import { Card } from "@components/ui/Card";
 
 const containerStyle = {
   display: 'flex',
@@ -7,14 +8,7 @@ const containerStyle = {
   height: '100vh', // This ensures that the content takes up the full height of the viewport
 };
 
-const pageStyle = {
-  maxWidth: '800px',
-  padding: '20px',
-  backgroundColor: 'var(--fl-surface)',
-  color: 'var(--fl-text)',
-  borderRadius: '8px',
-  boxShadow: '0 2px 6px rgba(0, 0, 0, 0.1)', // Box shadow for a card-like effect
-};
+
 
 const headingStyle = {
   color: 'var(--fl-primary)',
@@ -29,7 +23,7 @@ const accentTextStyle = {
 const PrivacyPage = () => {
   return (
     <div style={containerStyle}>
-      <div style={pageStyle}>
+      <Card sx={{ maxWidth: 800, p: 3 }}>
         <h1 style={{ ...headingStyle, borderBottom: `3px solid ${accentColor}` }}>
           Privacy Policy
         </h1>
@@ -65,7 +59,7 @@ const PrivacyPage = () => {
         <p>
           This privacy policy was last updated on Oct 12, 2023.
         </p>
-      </div>
+      </Card>
     </div>
   );
 };

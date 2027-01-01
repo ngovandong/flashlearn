@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { View, StyleSheet } from "react-native";
 import { Button, Text, TextInput, useTheme } from "react-native-paper";
+import { useTokens } from "@/theme/tokens";
 import { checkAnswer, diffAnswer } from "@flashlearn/core";
 import type { Question } from "@flashlearn/core";
 
@@ -12,9 +13,19 @@ interface Props {
 
 export function FillQuestion({ question, onAnswer, disabled }: Props) {
   const theme = useTheme();
+  const t = useTokens();
   const [value, setValue] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [result, setResult] = useState<ReturnType<typeof checkAnswer> | null>(null);
+
+  // The parent mounts a single FillQuestion for the whole session (no `key`
+  // per question), so state must be reset explicitly when the question
+  // changes or a second FILL in a row reuses the previous answer/result.
+  useEffect(() => {
+    setValue("");
+    setSubmitted(false);
+    setResult(null);
+  }, [question]);
 
   const submit = () => {
     if (disabled || submitted) return;
@@ -62,7 +73,7 @@ export function FillQuestion({ question, onAnswer, disabled }: Props) {
       {submitted && result ? (
         <Text
           style={{
-            color: result.isCorrect ? "#2e7d32" : theme.colors.error,
+            color: result.isCorrect ? t.semanticText.success : t.semanticText.error,
             textAlign: "center",
           }}
         >
@@ -72,7 +83,7 @@ export function FillQuestion({ question, onAnswer, disabled }: Props) {
       {diff ? (
         <Text variant="bodySmall" style={{ color: theme.colors.onSurfaceVariant }}>
           {diff.correct.map((seg, i) => (
-            <Text key={i} style={{ color: seg.match ? theme.colors.onSurface : theme.colors.error }}>
+            <Text key={i} style={{ color: seg.match ? theme.colors.onSurface : t.semanticText.error }}>
               {seg.text}
             </Text>
           ))}

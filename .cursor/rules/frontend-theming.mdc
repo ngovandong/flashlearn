@@ -1,6 +1,6 @@
 ---
-description: All new/updated frontend UI must adhere to the runtime theme system
-globs: frontend/apps/web/src/**
+description: All new/updated frontend UI must adhere to the runtime theme/design system
+globs: frontend/apps/web/src/**, frontend/apps/mobile/src/**, frontend/apps/mobile/app/**, frontend/packages/core/src/design/**
 alwaysApply: false
 ---
 
@@ -14,6 +14,12 @@ Flashlearn is fully themeable at runtime: a "mode" (light/dark/system) and a
 Whenever you ADD or UPDATE any UI, it MUST use these theme tokens so it adapts to
 light/dark and every palette. Verify your change looks correct in both light and
 dark mode.
+
+On mobile (`frontend/apps/mobile/**`) the same selection is resolved by
+`resolveTheme()` from `@flashlearn/core` into `useTokens()` (`t.type[...]`,
+`t.radii.*`, `t.cardRadius`, `t.buttonRadius`, `t.semantic.*`) and the Paper /
+navigation themes in `src/theme/mapping.ts`. Inline styles must use those
+tokens; run `npm run lint:design` from `frontend/` to check both apps.
 
 ## Use the tokens — never hardcode brand/neutral colors
 
@@ -40,6 +46,22 @@ dark mode.
   `--fl-text-minor` / `$minor-text-color`, `--fl-text-muted` /
   `$gray-text-color`, `--fl-border` / `$border-subtle`, `--fl-border-strong` /
   `$border-color`
+
+## Designs (switchable design systems)
+
+Above mode/palette/surface sits the **design** axis (`theme_design` setting,
+`data-design` on `<html>`): Classic (default — the catalog palettes + Liquid
+Glass above), Midnight (token-fixed colours, pill buttons, serif headings;
+spec in `frontend/docs/designs/suno.md`) and Sentry (token-fixed violet/lime
+colours, 8px buttons, Rubik UI type with a Space Grotesk display face; spec
+in `frontend/docs/designs/sentry.md`). Screens must never branch on the
+active design — consume tokens/components only, and the design switch just
+works. Designs that don't support palettes/surfaces simply hide those pickers.
+
+**Adding a design:** create `packages/core/src/design/<id>.ts` exporting a
+`DesignDefinition`, register it in `design/index.ts`, and load its fonts in
+each app (web `@font-face` in `styles/sass/base/_layout.scss`; mobile
+`expo-font` in `app/_layout.tsx` + `assets/fonts/`). No screen changes.
 
 ## Don'ts
 

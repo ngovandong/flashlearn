@@ -16,6 +16,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { courseApi, speakingApi, termApi } from "@/api/services";
 import { ErrorView } from "@/components/ErrorView";
 import { LoadingView } from "@/components/LoadingView";
+import { NotePanel } from "@/components/note/NotePanel";
 import { AppCard } from "@/components/ui/AppCard";
 import { PressableScale } from "@/components/PressableScale";
 import { useTokens } from "@/theme/tokens";
@@ -27,6 +28,7 @@ import {
   type PlaybackResult,
 } from "@/utils/audio";
 import { unwrap } from "@/utils/apiError";
+import { queryKeys } from "@/query/keys";
 import { MarkedText, type TextMark } from "@/components/MarkedText";
 import VocabModal, { type VocabSelection, type TermMatch } from "@/components/VocabModal";
 import { useFloatingTabBarHeight } from "@/components/ui/FloatingTabBar";
@@ -93,6 +95,8 @@ interface LessonExercise {
 
 interface CourseLesson {
   id: string;
+  /** Stable natural key — what per-user data (progress, notes) is filed under. */
+  key?: string;
   title?: string;
   description?: string;
   lines?: LessonLine[];
@@ -226,12 +230,14 @@ function StageFigure({
   active,
   dim,
   primary,
+  onPrimary,
 }: {
   name?: string;
   images?: Record<string, string>;
   active: boolean;
   dim: boolean;
   primary: string;
+  onPrimary: string;
 }) {
   const [failed, setFailed] = useState(false);
   const stored = images && Object.keys(images).length > 0;
@@ -263,7 +269,10 @@ function StageFigure({
         )}
       </View>
       <View style={[styles.figureName, active && { backgroundColor: primary }]}>
-        <Text numberOfLines={1} style={styles.figureNameText}>
+        <Text
+          numberOfLines={1}
+          style={[styles.figureNameText, active ? { color: onPrimary } : undefined]}
+        >
           {name}
         </Text>
       </View>
@@ -370,7 +379,9 @@ export default function CourseLessonScreen() {
   const [vocabSnack, setVocabSnack] = useState<string | null>(null);
 
   const courseQuery = useQuery({
-    queryKey: ["course", courseSlug],
+    // Shared with the course-detail (lesson list) screen so a role-play/dictation
+    // save here is reflected there without a stale re-fetch.
+    queryKey: queryKeys.courses.detail(courseSlug!),
     queryFn: async () => unwrap<{ sections?: { lessons?: CourseLesson[] }[] }>(await courseApi.getCourse(courseSlug!)),
     enabled: !!courseSlug,
   });
@@ -540,6 +551,11 @@ export default function CourseLessonScreen() {
     setScenePlaying(false);
     setSceneIndex(null);
     stopPlayback();
+    // stopPlayback() interrupts the native player without resolving the
+    // "didJustFinish" listener playLine() is awaiting, so that promise may
+    // never settle — clear the Listen/Stop indicator here instead of relying
+    // on it.
+    setPlayingLine(null);
   }, []);
 
   const playScene = async () => {
@@ -610,6 +626,7 @@ export default function CourseLessonScreen() {
   const cancelRolePlay = async () => {
     rpRef.current = false;
     stopPlayback();
+    setPlayingLine(null);
     if (recorder.current.isRecording) await recorder.current.cancel();
     setRpActive(false);
     setRpIndex(null);
@@ -627,15 +644,24 @@ export default function CourseLessonScreen() {
   };
 
   const stopRecording = async () => {
-    const recorded = await recorder.current.stop();
-    setRpRecording(false);
-    const idx = rpIndexRef.current;
-    if (idx == null) return;
-    const line = lines[idx];
-    if (recorded && line?.text) {
-      turnsRef.current.push({ target_text: line.text, audio: recorded.base64, mime_type: recorded.mimeType });
+    try {
+      const recorded = await recorder.current.stop();
+      const idx = rpIndexRef.current;
+      if (idx == null) return;
+      if (!recorded) {
+        setPlaybackError("The microphone didn't capture any sound. Please try again.");
+        return;
+      }
+      const line = lines[idx];
+      if (line?.text) {
+        turnsRef.current.push({ target_text: line.text, audio: recorded.base64, mime_type: recorded.mimeType });
+      }
+      runRolePlayFrom(idx + 1, rpCharacterRef.current || rpCharacter || "");
+    } catch (e) {
+      setPlaybackError(e instanceof Error ? e.message : "Could not save that recording.");
+    } finally {
+      setRpRecording(false);
     }
-    runRolePlayFrom(idx + 1, rpCharacterRef.current || rpCharacter || "");
   };
 
   // ── Per-line pronunciation practice ────────────────────────────────────
@@ -658,6 +684,7 @@ export default function CourseLessonScreen() {
 
   const startLineRecording = async (index: number) => {
     try {
+      stopScene();
       await lineRecorder.current.start();
       setLineRecordingIndex(index);
     } catch (e) {
@@ -666,15 +693,24 @@ export default function CourseLessonScreen() {
   };
 
   const stopLineRecording = async (index: number, text: string) => {
-    const recorded = await lineRecorder.current.stop();
-    setLineRecordingIndex(null);
-    if (!recorded || !text) return;
-    analyzeLineMutation.mutate({
-      index,
-      targetText: text,
-      audio: recorded.base64,
-      mimeType: recorded.mimeType,
-    });
+    try {
+      const recorded = await lineRecorder.current.stop();
+      if (!recorded) {
+        setPlaybackError("The microphone didn't capture any sound. Please try again.");
+        return;
+      }
+      if (!text) return;
+      analyzeLineMutation.mutate({
+        index,
+        targetText: text,
+        audio: recorded.base64,
+        mimeType: recorded.mimeType,
+      });
+    } catch (e) {
+      setPlaybackError(e instanceof Error ? e.message : "Could not save that recording.");
+    } finally {
+      setLineRecordingIndex(null);
+    }
   };
 
   // ── Listen & type ─────────────────────────────────────────────────────
@@ -687,6 +723,7 @@ export default function CourseLessonScreen() {
     setDictationPlaying(false);
     setDictationIndex(null);
     stopPlayback();
+    setPlayingLine(null);
   }, []);
 
   const enterDictation = () => {
@@ -763,6 +800,11 @@ export default function CourseLessonScreen() {
   const dictationMutation = useMutation({
     mutationFn: async (payload: { score: number; lines: DictationSavedLine[] }) =>
       unwrap(await courseApi.submitDictation({ lessonId: lessonId!, ...payload })),
+    onSuccess: () => {
+      // Refresh so `lesson.progress.last_dictation` (the "Last X%" badge) and a
+      // re-entered dictation both reflect the just-saved score immediately.
+      courseQuery.refetch();
+    },
   });
 
   const checkDictation = () => {
@@ -803,9 +845,9 @@ export default function CourseLessonScreen() {
           {lesson.title}
         </Text>
         {passed ? (
-          <View style={[styles.badge, { backgroundColor: t.alpha("#2e9e5b", 0.16) }]}>
-            <MaterialCommunityIcons name="check-circle" size={16} color="#2e9e5b" />
-            <Text style={{ color: "#2e9e5b", fontWeight: "700", fontSize: 13 }}>Passed</Text>
+          <View style={[styles.badge, { backgroundColor: t.alpha(t.semantic.success, 0.16) }]}>
+            <MaterialCommunityIcons name="check-circle" size={16} color={t.semantic.success} />
+            <Text style={{ color: t.semantic.success, fontWeight: "700", fontSize: t.type["13"] }}>Passed</Text>
           </View>
         ) : null}
       </View>
@@ -853,6 +895,7 @@ export default function CourseLessonScreen() {
                   active={activeSpeaker === c.name}
                   dim={!!activeSpeaker && activeSpeaker !== c.name}
                   primary={t.palette.primary}
+                  onPrimary={t.palette.onPrimary}
                 />
               ))}
             </View>
@@ -872,7 +915,7 @@ export default function CourseLessonScreen() {
         <AppCard style={styles.section}>
           <View style={styles.rowCenter}>
             <MaterialCommunityIcons name="drama-masks" size={20} color={t.palette.primary} />
-            <Text style={{ color: t.neutral.text, fontWeight: "800", fontSize: 16 }}>Live Role-play</Text>
+            <Text style={{ color: t.neutral.text, fontWeight: "800", fontSize: t.type["16"] }}>Live Role-play</Text>
           </View>
           <Text style={{ color: t.neutral.textMinor, marginTop: 4, marginBottom: 12 }}>
             Pick a character and speak their lines.{" "}
@@ -907,11 +950,11 @@ export default function CourseLessonScreen() {
       {result && !rpActive && !dictationOn ? (
         <AppCard style={styles.section}>
           <View style={styles.resultRow}>
-            <Text style={[styles.resultScore, { color: result.passed ? "#2e9e5b" : t.palette.primary }]}>
+            <Text style={[styles.resultScore, { color: result.passed ? t.semantic.success : t.palette.primary }]}>
               {result.score}
             </Text>
             <View style={styles.flex}>
-              <Text style={{ color: t.neutral.text, fontWeight: "800", fontSize: 16 }}>
+              <Text style={{ color: t.neutral.text, fontWeight: "800", fontSize: t.type["16"] }}>
                 {result.passed ? "Passed!" : "Keep practicing"}
               </Text>
               <Text style={{ color: t.neutral.textMinor }}>Pass mark: {result.threshold || PASS_THRESHOLD}</Text>
@@ -978,13 +1021,13 @@ export default function CourseLessonScreen() {
             <Text
               style={[
                 styles.resultScore,
-                { color: dictationResult.score >= DICTATION_GOOD ? "#2e9e5b" : t.palette.primary },
+                { color: dictationResult.score >= DICTATION_GOOD ? t.semantic.success : t.palette.primary },
               ]}
             >
               {dictationResult.score}%
             </Text>
             <View style={styles.flex}>
-              <Text style={{ color: t.neutral.text, fontWeight: "800", fontSize: 16 }}>
+              <Text style={{ color: t.neutral.text, fontWeight: "800", fontSize: t.type["16"] }}>
                 {dictationResult.score >= DICTATION_GOOD ? "Great listening!" : "Keep listening"}
               </Text>
               <Text style={{ color: t.neutral.textMinor }}>Words heard correctly across all lines</Text>
@@ -1026,7 +1069,7 @@ export default function CourseLessonScreen() {
                 ]}
               >
                 <View style={styles.speakerRow}>
-                  <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: 13 }}>
+                  <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: t.type["13"] }}>
                     {line.speaker}
                   </Text>
                   {isCurrent ? <PlayingIndicator color={t.palette.primary} /> : null}
@@ -1053,7 +1096,7 @@ export default function CourseLessonScreen() {
                             <Text
                               key={k}
                               style={{
-                                color: tok.status === "missing" ? "#d14343" : t.neutral.text,
+                                color: tok.status === "missing" ? t.semantic.error : t.neutral.text,
                                 fontWeight: tok.status === "missing" ? "700" : "400",
                               }}
                             >
@@ -1069,7 +1112,7 @@ export default function CourseLessonScreen() {
                                 <Text
                                   key={k}
                                   style={{
-                                    color: tok.status === "wrong" ? "#d14343" : t.neutral.textMinor,
+                                    color: tok.status === "wrong" ? t.semantic.error : t.neutral.textMinor,
                                     textDecorationLine: tok.status === "wrong" ? "line-through" : "none",
                                   }}
                                 >
@@ -1098,7 +1141,14 @@ export default function CourseLessonScreen() {
                       compact
                       icon={playingLine === line.text ? "stop" : "volume-high"}
                       disabled={!hasAudio}
-                      onPress={() => (playingLine === line.text ? stopPlayback() : playLine(line))}
+                      onPress={() => {
+                        if (playingLine === line.text) {
+                          stopPlayback();
+                          setPlayingLine(null);
+                        } else {
+                          playLine(line);
+                        }
+                      }}
                       style={styles.linePlay}
                     >
                       {playingLine === line.text ? "Stop" : "Listen"}
@@ -1131,7 +1181,7 @@ export default function CourseLessonScreen() {
                         {
                           color:
                             Math.round(lineResults[i].accuracyScore ?? 0) >= PASS_THRESHOLD
-                              ? "#2e9e5b"
+                              ? t.semantic.success
                               : t.palette.primary,
                         },
                       ]}
@@ -1187,7 +1237,7 @@ export default function CourseLessonScreen() {
       {(lesson.exercises?.length ?? 0) > 0 && !rpActive && !dictationOn ? (
         <AppCard style={styles.section}>
           <PressableScale onPress={() => setShowExercises((v) => !v)} style={styles.exercisesHead}>
-            <Text style={{ color: t.neutral.text, fontWeight: "800", fontSize: 15, flex: 1 }}>
+            <Text style={{ color: t.neutral.text, fontWeight: "800", fontSize: t.type["15"], flex: 1 }}>
               Study notes &amp; exercises ({lesson.exercises!.length})
             </Text>
             <MaterialCommunityIcons
@@ -1231,10 +1281,17 @@ export default function CourseLessonScreen() {
         </AppCard>
       ) : null}
 
+      <NotePanel
+        targetType="course_lesson"
+        targetKey={lesson.key}
+        title={lesson.title}
+        targetUrl={`/courses/${courseSlug}/${lessonId}`}
+      />
+
       {/* Per-sentence role-play breakdown */}
       {sessions.length > 0 && !rpActive && !dictationOn ? (
         <AppCard style={styles.section}>
-          <Text style={{ color: t.neutral.text, fontWeight: "800", fontSize: 16, marginBottom: 8 }}>
+          <Text style={{ color: t.neutral.text, fontWeight: "800", fontSize: t.type["16"], marginBottom: 8 }}>
             Pronunciation breakdown
           </Text>
           {sessions.map((s) => {
@@ -1244,7 +1301,7 @@ export default function CourseLessonScreen() {
                 <Text style={{ color: t.neutral.text, flex: 1 }} numberOfLines={2}>
                   {s.text}
                 </Text>
-                <Text style={{ color: acc >= PASS_THRESHOLD ? "#2e9e5b" : t.palette.primary, fontWeight: "800" }}>
+                <Text style={{ color: acc >= PASS_THRESHOLD ? t.semantic.success : t.palette.primary, fontWeight: "800" }}>
                   {acc}
                 </Text>
               </View>

@@ -19,6 +19,24 @@ def dispatch(func: Callable, *args, queue_name: str = "default", **kwargs) -> No
         func(*args, **kwargs)
 
 
+def enqueue(func: Callable, *args, queue_name: str = "default", job_timeout=None, **kwargs) -> None:
+    """
+    Always enqueue func on the RQ queue; never run it inline.
+
+    Unlike ``dispatch``, this is for work that must not run in the request
+    (e.g. the admin theme override over the whole user base). If no worker is
+    running the job simply waits in Redis. Raises if Redis is unreachable so
+    callers can surface a 503 instead of silently doing the work inline.
+    """
+    from django_rq import get_queue
+
+    opts = {}
+    if job_timeout is not None:
+        opts["job_timeout"] = job_timeout
+    get_queue(queue_name).enqueue(func, *args, **opts, **kwargs)
+    logger.info("Task %s enqueued to '%s' queue", func.__name__, queue_name)
+
+
 def _has_active_worker(queue_name: str = "default") -> bool:
     try:
         from django_rq import get_connection

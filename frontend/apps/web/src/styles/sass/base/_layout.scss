@@ -18,16 +18,129 @@
     font-family: san-fran-semi;
 }
 
+@font-face {
+    src: url(../../fonts/Inter-Regular.ttf);
+    font-family: inter;
+    font-weight: 400;
+}
+
+@font-face {
+    src: url(../../fonts/Inter-Medium.ttf);
+    font-family: inter;
+    font-weight: 500;
+}
+
+@font-face {
+    src: url(../../fonts/Inter-SemiBold.ttf);
+    font-family: inter;
+    font-weight: 600;
+}
+
+@font-face {
+    src: url(../../fonts/Inter-Bold.ttf);
+    font-family: inter;
+    font-weight: 700;
+}
+
+@font-face {
+    src: url(../../fonts/Inter-ExtraBold.ttf);
+    font-family: inter;
+    font-weight: 800;
+}
+
+@font-face {
+    src: url(../../fonts/Newsreader-Light.ttf);
+    font-family: newsreader;
+    font-weight: 300;
+}
+
+@font-face {
+    src: url(../../fonts/Newsreader-Regular.ttf);
+    font-family: newsreader;
+    font-weight: 400;
+}
+
+@font-face {
+    src: url(../../fonts/Newsreader-Medium.ttf);
+    font-family: newsreader;
+    font-weight: 500;
+}
+
+@font-face {
+    src: url(../../fonts/Newsreader-Italic.ttf);
+    font-family: newsreader;
+    font-weight: 400;
+    font-style: italic;
+}
+
+@font-face {
+    src: url(../../fonts/Rubik-Regular.ttf);
+    font-family: rubik;
+    font-weight: 400;
+}
+
+@font-face {
+    src: url(../../fonts/Rubik-Medium.ttf);
+    font-family: rubik;
+    font-weight: 500;
+}
+
+@font-face {
+    src: url(../../fonts/Rubik-SemiBold.ttf);
+    font-family: rubik;
+    font-weight: 600;
+}
+
+@font-face {
+    src: url(../../fonts/Rubik-Bold.ttf);
+    font-family: rubik;
+    font-weight: 700;
+}
+
+@font-face {
+    src: url(../../fonts/SpaceGrotesk-Medium.ttf);
+    font-family: "Space Grotesk";
+    font-weight: 500;
+}
+
+@font-face {
+    src: url(../../fonts/SpaceGrotesk-Bold.ttf);
+    font-family: "Space Grotesk";
+    font-weight: 700;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: san-fran, Helvetica, sans-serif;
+    font-family: var(--fl-font-sans, san-fran, Helvetica, sans-serif);
 
     &:focus {
         outline: 0;
     }
 
+}
+
+// Midnight design: editorial serif headings (designs with a serif face).
+:root[data-design="midnight"] {
+    h1,
+    h2,
+    h3 {
+        font-family: var(--fl-font-serif, newsreader, Georgia, serif);
+        font-weight: 400;
+        letter-spacing: -0.01em;
+    }
+}
+
+// Sentry design: chunky display-sans headings (its serif slot holds the
+// Space Grotesk display face substituted for the proprietary Sentry Display).
+:root[data-design="sentry"] {
+    h1,
+    h2,
+    h3 {
+        font-family: var(--fl-font-serif, "Space Grotesk", Rubik, sans-serif);
+        letter-spacing: -0.01em;
+    }
 }
 
 html,

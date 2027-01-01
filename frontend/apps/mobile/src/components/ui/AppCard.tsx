@@ -19,7 +19,7 @@ interface Props {
 export function AppCard({ children, onPress, style, padding = 16, flat = false }: Props) {
   const t = useTokens();
   const { glass } = t;
-  const radius = glass.enabled ? glass.radius : t.radii.lg;
+  const radius = glass.enabled ? glass.radius : t.cardRadius;
 
   const cardStyle: StyleProp<ViewStyle> = [
     styles.card,

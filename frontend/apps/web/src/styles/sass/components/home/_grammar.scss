@@ -5,7 +5,7 @@
 // .sc-brand/.sc-back/.sc-btn/.sc-body/.sc-loading/.sc-spinner). Brand/neutral
 // colours use theme tokens; only correct/wrong diff colours stay static.
 
-$gr-good: #2e9e6b;
+$gr-good: $score-good;
 $gr-wrong: $error-red;
 
 .gr-wrapper {
@@ -42,7 +42,7 @@ $gr-wrong: $error-red;
 
         h3 {
             margin: 0 0 $space-2;
-            font-size: 1.3rem;
+            font-size: $fs-20;
             font-weight: 800;
             color: $main-text-color;
         }
@@ -50,7 +50,7 @@ $gr-wrong: $error-red;
         p {
             margin: 0;
             color: $minor-text-color;
-            font-size: 0.9rem;
+            font-size: $fs-14;
             line-height: 1.6;
         }
     }
@@ -72,7 +72,7 @@ $gr-wrong: $error-red;
     min-width: 0;
 
     &__label {
-        font-size: 0.72rem;
+        font-size: $fs-12;
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.04em;
@@ -106,7 +106,7 @@ $gr-wrong: $error-red;
     border-radius: $radius-pill;
     background: $surface;
     color: $main-text-color;
-    font-size: 0.85rem;
+    font-size: $fs-14;
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
@@ -123,7 +123,7 @@ $gr-wrong: $error-red;
     }
 
     &__meta {
-        font-size: 0.72rem;
+        font-size: $fs-12;
         font-weight: 700;
         padding: 0.05rem 0.4rem;
         border-radius: $radius-pill;
@@ -176,7 +176,7 @@ $gr-wrong: $error-red;
             margin: 0;
             flex: 1;
             min-width: 0;
-            font-size: 1.05rem;
+            font-size: $fs-17;
             font-weight: 800;
             color: $main-text-color;
             overflow-wrap: anywhere;
@@ -197,7 +197,7 @@ $gr-wrong: $error-red;
 
     &__count {
         flex-shrink: 0;
-        font-size: 0.75rem;
+        font-size: $fs-12;
         font-weight: 700;
         color: $main-purple;
         background: rgba(var(--fl-primary-rgb), 0.12);
@@ -215,7 +215,7 @@ $gr-wrong: $error-red;
 
     &__desc {
         margin: 0 0 $space-3;
-        font-size: 0.82rem;
+        font-size: $fs-13;
         color: $minor-text-color;
     }
 
@@ -264,7 +264,7 @@ $gr-wrong: $error-red;
         background: rgba(var(--fl-primary-rgb), 0.12);
         color: $main-purple;
         font-weight: 800;
-        font-size: 0.9rem;
+        font-size: $fs-14;
         filter: hue-rotate(var(--gr-hue, 0deg));
     }
 
@@ -284,7 +284,7 @@ $gr-wrong: $error-red;
 
     &__title {
         font-weight: 700;
-        font-size: 0.92rem;
+        font-size: $fs-15;
         color: $main-text-color;
         overflow-wrap: anywhere;
         // Keep very long/OCR-ragged titles from blowing out the card.
@@ -328,7 +328,7 @@ $gr-wrong: $error-red;
     }
 
     span {
-        font-size: 0.7rem;
+        font-size: $fs-11;
         font-weight: 700;
         color: $minor-text-color;
         white-space: nowrap;
@@ -340,13 +340,14 @@ $gr-wrong: $error-red;
     --gr-hue: 0deg;
     position: relative;
 
-    // Paint a per-section, on-theme tint behind the cover content so each card
-    // reads distinctly, while the icon/level/Done badge keep their true colours.
+    // Paint a per-section tint behind the cover content so each card reads
+    // distinctly. The cover gradient stays saturated under hue-rotation, so
+    // the on-cover icon (and level/Done chips) keep their contrast.
     &::before {
         content: "";
         position: absolute;
         inset: 0;
-        background: $brand-gradient;
+        background: $cover-gradient;
         filter: hue-rotate(var(--gr-hue));
     }
 
@@ -381,7 +382,7 @@ $gr-wrong: $error-red;
 
     &__num {
         display: inline-block;
-        font-size: 0.72rem;
+        font-size: $fs-12;
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.05em;
@@ -393,7 +394,7 @@ $gr-wrong: $error-red;
 
         h2 {
             margin: 0.2rem 0;
-            font-size: 1.4rem;
+            font-size: $fs-22;
             font-weight: 800;
             color: $main-text-color;
         }
@@ -401,7 +402,7 @@ $gr-wrong: $error-red;
 
     &__crumb {
         margin: 0;
-        font-size: 0.78rem;
+        font-size: $fs-12;
         color: $minor-text-color;
     }
 
@@ -419,7 +420,7 @@ $gr-wrong: $error-red;
         gap: 0.3rem;
         color: $gr-good;
         font-weight: 800;
-        font-size: 0.85rem;
+        font-size: $fs-14;
     }
 }
 
@@ -442,7 +443,7 @@ $gr-wrong: $error-red;
 
     &__label {
         position: absolute;
-        font-size: 0.66rem;
+        font-size: $fs-11;
         font-weight: 800;
         color: $main-text-color;
     }
@@ -465,7 +466,7 @@ $gr-wrong: $error-red;
 
     &__title {
         margin: 0;
-        font-size: 0.75rem;
+        font-size: $fs-12;
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.06em;
@@ -476,7 +477,7 @@ $gr-wrong: $error-red;
         display: inline-flex;
         align-items: center;
         gap: 0.3rem;
-        font-size: 0.78rem;
+        font-size: $fs-12;
         color: $minor-text-color;
     }
 }
@@ -502,7 +503,7 @@ $gr-wrong: $error-red;
 
     &__title {
         display: block;
-        font-size: 0.72rem;
+        font-size: $fs-12;
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.05em;
@@ -533,7 +534,7 @@ $gr-wrong: $error-red;
         background: none;
         color: $main-purple;
         font: inherit;
-        font-size: 0.85rem;
+        font-size: $fs-14;
         font-weight: 600;
         padding: 0.3rem 0.5rem 0.3rem 0.7rem;
         cursor: pointer;
@@ -547,7 +548,7 @@ $gr-wrong: $error-red;
         color: $minor-text-color;
         cursor: pointer;
         padding: 0.3rem 0.5rem;
-        font-size: 0.9rem;
+        font-size: $fs-14;
 
         &:hover {
             color: $gr-wrong;
@@ -582,7 +583,7 @@ $gr-wrong: $error-red;
     }
 
     &__eyebrow {
-        font-size: 0.7rem;
+        font-size: $fs-11;
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.05em;
@@ -642,7 +643,7 @@ $gr-wrong: $error-red;
     }
 
     &__label {
-        font-size: 0.7rem;
+        font-size: $fs-11;
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.04em;
@@ -650,7 +651,7 @@ $gr-wrong: $error-red;
     }
 
     &__mono {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-family: $font-mono;
         color: $main-purple;
     }
 
@@ -708,7 +709,7 @@ $gr-wrong: $error-red;
         background: rgba(var(--fl-primary-rgb), 0.12);
         color: $main-purple;
         font-weight: 800;
-        font-size: 0.8rem;
+        font-size: $fs-13;
     }
 
     &__body {
@@ -717,7 +718,7 @@ $gr-wrong: $error-red;
     }
 
     &__text {
-        font-size: 0.95rem;
+        font-size: $fs-15;
         line-height: 1.7;
         color: $main-text-color;
 
@@ -734,7 +735,7 @@ $gr-wrong: $error-red;
         gap: 0.3rem;
 
         li {
-            font-size: 0.9rem;
+            font-size: $fs-14;
             color: $minor-text-color;
             font-style: italic;
         }
@@ -752,7 +753,7 @@ $gr-wrong: $error-red;
 
 .gr-ex-list__title {
     margin: 0;
-    font-size: 1.15rem;
+    font-size: $fs-18;
     font-weight: 700;
     color: $main-text-color;
 }
@@ -786,7 +787,7 @@ $gr-wrong: $error-red;
     &__prompt {
         margin: 0;
         font-weight: 800;
-        font-size: 0.95rem;
+        font-size: $fs-15;
         color: $main-text-color;
     }
 
@@ -795,7 +796,7 @@ $gr-wrong: $error-red;
         align-items: center;
         gap: 0.25rem;
         flex-shrink: 0;
-        font-size: 0.72rem;
+        font-size: $fs-12;
         font-weight: 800;
         color: $gr-good;
         background: rgba($gr-good, 0.14);
@@ -842,7 +843,7 @@ $gr-wrong: $error-red;
     align-items: center;
     gap: 0.35rem;
     font-weight: 800;
-    font-size: 1rem;
+    font-size: $fs-16;
     padding: 0.3rem 0.75rem;
     border-radius: $radius-pill;
 
@@ -851,8 +852,8 @@ $gr-wrong: $error-red;
         background: rgba($gr-good, 0.14);
     }
     &.is-mid {
-        color: #b8791c;
-        background: rgba(#e0992f, 0.16);
+        color: $score-mid-strong;
+        background: rgba($score-mid, 0.16);
     }
     &.is-low {
         color: $gr-wrong;
@@ -862,7 +863,7 @@ $gr-wrong: $error-red;
 
 /* Fill-in-the-blank */
 .gr-sentence {
-    font-size: 1rem;
+    font-size: $fs-16;
     line-height: 2.2;
     color: $main-text-color;
 }
@@ -908,7 +909,7 @@ $gr-wrong: $error-red;
 .gr-answer {
     color: $gr-good;
     font-weight: 700;
-    font-size: 0.88rem;
+    font-size: $fs-14;
 
     &--block {
         display: block;
@@ -920,7 +921,7 @@ $gr-wrong: $error-red;
 .gr-open {
     &__q {
         margin: 0 0 $space-2;
-        font-size: 0.98rem;
+        font-size: $fs-16;
         font-weight: 600;
         color: $main-text-color;
         line-height: 1.6;
@@ -939,7 +940,7 @@ $gr-wrong: $error-red;
         background: $surface-2;
         color: $main-text-color;
         font: inherit;
-        font-size: 0.95rem;
+        font-size: $fs-15;
 
         &:focus {
             outline: none;
@@ -963,7 +964,7 @@ $gr-wrong: $error-red;
 /* Choose */
 .gr-q {
     margin: 0 0 $space-2;
-    font-size: 0.95rem;
+    font-size: $fs-15;
     color: $main-text-color;
     line-height: 1.6;
 }
@@ -981,7 +982,7 @@ $gr-wrong: $error-red;
     border-radius: $radius-pill;
     padding: 0.45rem 1rem;
     font: inherit;
-    font-size: 0.88rem;
+    font-size: $fs-14;
     cursor: pointer;
     transition: all 0.15s $ease;
 
@@ -1027,7 +1028,7 @@ $gr-wrong: $error-red;
         background: $surface-2;
         color: $main-text-color;
         font: inherit;
-        font-size: 0.95rem;
+        font-size: $fs-15;
 
         &:focus {
             outline: none;
@@ -1095,7 +1096,7 @@ $gr-wrong: $error-red;
 
     &__placeholder {
         color: $minor-text-color;
-        font-size: 0.85rem;
+        font-size: $fs-14;
         font-style: italic;
         padding: 0 0.35rem;
         pointer-events: none;
@@ -1112,7 +1113,7 @@ $gr-wrong: $error-red;
     color: $main-text-color;
     border-radius: $radius-pill;
     padding: 0.3rem 0.7rem;
-    font-size: 0.9rem;
+    font-size: $fs-14;
     font-weight: 600;
     cursor: grab;
     touch-action: none;
@@ -1148,7 +1149,7 @@ $gr-wrong: $error-red;
 
     &__grip {
         color: $minor-text-color;
-        font-size: 1rem !important;
+        font-size: $fs-16 !important;
     }
 }
 
@@ -1167,7 +1168,7 @@ $gr-wrong: $error-red;
 
     &__hint {
         display: block;
-        font-size: 0.78rem;
+        font-size: $fs-12;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.03em;
@@ -1183,7 +1184,7 @@ $gr-wrong: $error-red;
 
     &__empty {
         color: $minor-text-color;
-        font-size: 0.85rem;
+        font-size: $fs-14;
         font-style: italic;
     }
 }
@@ -1217,7 +1218,7 @@ $gr-wrong: $error-red;
 
     &__hint {
         color: $minor-text-color;
-        font-size: 0.85rem;
+        font-size: $fs-14;
         font-style: italic;
     }
 
@@ -1235,7 +1236,7 @@ $gr-wrong: $error-red;
     border-radius: $radius-sm;
     padding: 0.35rem 0.7rem;
     font: inherit;
-    font-size: 0.9rem;
+    font-size: $fs-14;
     cursor: pointer;
     transition: all 0.15s $ease;
 
@@ -1259,7 +1260,7 @@ $gr-wrong: $error-red;
     color: $main-purple;
     border-radius: $radius-pill;
     padding: 0.3rem 0.7rem;
-    font-size: 0.78rem;
+    font-size: $fs-12;
     font-weight: 700;
     cursor: pointer;
 
@@ -1282,7 +1283,7 @@ $gr-wrong: $error-red;
 
     &__answer {
         margin: 0;
-        font-size: 0.9rem;
+        font-size: $fs-14;
         line-height: 1.6;
         color: $main-text-color;
     }
@@ -1292,7 +1293,7 @@ $gr-wrong: $error-red;
         padding-left: 1.1rem;
 
         li {
-            font-size: 0.85rem;
+            font-size: $fs-14;
             color: $minor-text-color;
             font-style: italic;
         }
@@ -1300,14 +1301,14 @@ $gr-wrong: $error-red;
 
     &__tip {
         margin: $space-2 0 0;
-        font-size: 0.85rem;
+        font-size: $fs-14;
         color: $main-purple;
         font-weight: 600;
     }
 
     &__err {
         margin: $space-2 0 0;
-        font-size: 0.82rem;
+        font-size: $fs-13;
         color: $gr-wrong;
     }
 }
@@ -1322,7 +1323,7 @@ $gr-wrong: $error-red;
     }
 
     .gr-unit__title h2 {
-        font-size: 1.2rem;
+        font-size: $fs-20;
     }
 
     .gr-ex,

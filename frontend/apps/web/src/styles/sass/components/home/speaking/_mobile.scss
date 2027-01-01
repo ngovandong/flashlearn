@@ -1,0 +1,125 @@
+@use "../../../base/shared" as *;
+@use "shared" as *;
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+    .sc-wrapper {
+        padding: $space-4 $space-3 $space-7;
+    }
+
+    .sc-topbar {
+        gap: $space-3;
+    }
+
+    .sc-brand {
+        order: -1;
+        margin-right: 0;
+        width: 100%;
+    }
+
+    .sc-back {
+        order: 0;
+    }
+
+    .sc-tabs {
+        flex: 1;
+
+        button {
+            flex: 1;
+            justify-content: center;
+        }
+    }
+
+    .sc-grid-2,
+    .sc-metrics,
+    .sc-struggles__grid,
+    .sc-word-detail__grid,
+    .sc-history__cols,
+    .sc-modal__actions {
+        grid-template-columns: 1fr;
+    }
+
+    .sc-action-bar {
+        position: static;
+    }
+
+    .sc-action-group {
+        width: 100%;
+        justify-content: flex-start;
+
+        .sc-btn {
+            min-height: 44px;
+        }
+    }
+
+    .sc-line__bubble {
+        max-width: 88%;
+    }
+
+    .sc-segmented {
+        flex-direction: column;
+    }
+
+    // Give the topic tag the full row width and drop the action buttons onto
+    // their own line so nothing is squeezed or clipped on phones.
+    .sc-history-item--row {
+        flex-wrap: wrap;
+        row-gap: 0.5rem;
+    }
+
+    .sc-history-item__main {
+        flex: 1 1 60%;
+    }
+
+    .sc-history-item__tools {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .sc-course__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sc-course-line__bubble {
+        max-width: 88%;
+    }
+
+    .sc-course-roleplay-setup {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .sc-course-roleplay-setup__pick {
+        flex-wrap: wrap;
+
+        button {
+            min-height: 44px;
+        }
+    }
+
+    // Stack the dictation controls and let each button take a full row so nothing
+    // is squeezed on a phone; keep the tap targets comfortable.
+    .sc-course-dictation-bar__actions {
+        flex-direction: column;
+        align-items: stretch;
+
+        button {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    .sc-course-dictation-bar__loop {
+        justify-content: center;
+    }
+
+    .sc-dictation-diff__label {
+        min-width: 2.6rem;
+    }
+
+    // Give the typing area as much of the row as possible on phones.
+    .sc-course-line.is-dictation .sc-course-line__bubble {
+        max-width: 94%;
+    }
+}
+

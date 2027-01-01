@@ -5,7 +5,7 @@
 // the card in the middle, a sticky verdict/action bar at the bottom. Brand +
 // neutral colours use theme tokens; only correct/wrong diff colours stay static.
 
-$rv-good: #2e9e6b;
+$rv-good: $score-good;
 $rv-good-soft: rgba(46, 158, 107, 0.14);
 $rv-wrong: $error-red;
 $rv-wrong-soft: rgba(255, 120, 115, 0.16);
@@ -58,7 +58,7 @@ $rv-wrong-soft: rgba(255, 120, 115, 0.16);
 .revise-streak {
     flex-shrink: 0;
     font-weight: 800;
-    font-size: 1rem;
+    font-size: $fs-16;
     color: $orange;
     min-width: 52px;
     text-align: right;
@@ -89,7 +89,7 @@ $rv-wrong-soft: rgba(255, 120, 115, 0.16);
 
     &__kind {
         display: inline-block;
-        font-size: 0.72rem;
+        font-size: $fs-12;
         font-weight: 800;
         letter-spacing: 0.06em;
         text-transform: uppercase;
@@ -133,7 +133,7 @@ $rv-wrong-soft: rgba(255, 120, 115, 0.16);
 
         h2 {
             margin: 0;
-            font-size: 1.8rem;
+            font-size: $fs-28;
             font-weight: 800;
             color: $main-text-color;
             word-break: break-word;
@@ -150,7 +150,7 @@ $rv-wrong-soft: rgba(255, 120, 115, 0.16);
 
         h3 {
             margin: 0;
-            font-size: 1.35rem;
+            font-size: $fs-22;
             font-weight: 700;
             color: $main-text-color;
             line-height: 1.4;
@@ -160,17 +160,17 @@ $rv-wrong-soft: rgba(255, 120, 115, 0.16);
     &__ipa {
         margin: $space-1 0 0;
         color: $minor-text-color;
-        font-size: 0.95rem;
+        font-size: $fs-15;
     }
 
     &__hint {
         margin: $space-2 0 $space-4;
         color: $minor-text-color;
-        font-size: 0.95rem;
+        font-size: $fs-15;
     }
 
     &__sentence {
-        font-size: 1.25rem;
+        font-size: $fs-20;
         font-weight: 600;
         color: $main-text-color;
         line-height: 1.9;
@@ -184,7 +184,7 @@ $rv-wrong-soft: rgba(255, 120, 115, 0.16);
     &__reveal {
         margin: $space-4 0 0;
         color: $minor-text-color;
-        font-size: 0.95rem;
+        font-size: $fs-15;
 
         strong {
             color: $rv-good;
@@ -214,7 +214,7 @@ $rv-wrong-soft: rgba(255, 120, 115, 0.16);
 .revise-option {
     @include card;
     padding: $space-4;
-    font-size: 1rem;
+    font-size: $fs-16;
     font-weight: 600;
     color: $main-text-color;
     cursor: pointer;
@@ -255,7 +255,7 @@ $rv-wrong-soft: rgba(255, 120, 115, 0.16);
     min-width: 90px;
     margin: 0 0.25rem;
     padding: 0.25rem 0.5rem;
-    font-size: 1.1rem;
+    font-size: $fs-18;
     font-weight: 700;
     text-align: center;
     color: $main-text-color;
@@ -279,7 +279,7 @@ $rv-wrong-soft: rgba(255, 120, 115, 0.16);
     width: 100%;
     margin-top: $space-4;
     padding: $space-4;
-    font-size: 1.1rem;
+    font-size: $fs-18;
     color: $main-text-color;
     background: $surface-2;
     border: 2px solid $border-subtle;
@@ -307,7 +307,7 @@ $rv-wrong-soft: rgba(255, 120, 115, 0.16);
     gap: $space-2;
     margin: $space-2 auto;
     padding: $space-3 $space-6;
-    font-size: 1.05rem;
+    font-size: $fs-17;
     font-weight: 700;
     color: $on-primary;
     background: $brand-gradient;
@@ -339,7 +339,7 @@ $rv-wrong-soft: rgba(255, 120, 115, 0.16);
     transition: transform 0.15s $ease, box-shadow 0.15s $ease;
 
     svg {
-        font-size: 1.35rem;
+        font-size: $fs-22;
     }
 
     &:hover {
@@ -373,7 +373,7 @@ $rv-wrong-soft: rgba(255, 120, 115, 0.16);
         color: $on-primary;
         background: $brand-gradient;
         box-shadow: $shadow-purple, 0 0 0 10px rgba(var(--fl-primary-rgb), 0.1);
-        font-size: 0.82rem;
+        font-size: $fs-13;
         font-weight: 800;
         letter-spacing: 0.01em;
         transition: transform 0.18s $ease, box-shadow 0.18s $ease;
@@ -475,7 +475,7 @@ $rv-wrong-soft: rgba(255, 120, 115, 0.16);
         line-height: 1;
     }
     &__label {
-        font-size: 0.78rem;
+        font-size: $fs-12;
         text-transform: uppercase;
         letter-spacing: 0.05em;
         color: $minor-text-color;
@@ -522,7 +522,7 @@ $rv-wrong-soft: rgba(255, 120, 115, 0.16);
 
     &__verdict {
         font-weight: 800;
-        font-size: 1.05rem;
+        font-size: $fs-17;
         color: $main-text-color;
     }
 
@@ -531,7 +531,7 @@ $rv-wrong-soft: rgba(255, 120, 115, 0.16);
         margin: 0 auto;
         text-align: center;
         color: $minor-text-color;
-        font-size: 0.9rem;
+        font-size: $fs-14;
     }
 }
 
@@ -561,7 +561,7 @@ $rv-wrong-soft: rgba(255, 120, 115, 0.16);
     min-width: min(280px, 100%);
     min-height: 48px;
     padding: 0.7rem 2rem !important;
-    font-size: 1.05rem !important;
+    font-size: $fs-17 !important;
 }
 
 /* ---------- Empty + finish ---------- */
@@ -637,13 +637,13 @@ $rv-wrong-soft: rgba(255, 120, 115, 0.16);
         }
 
         &__word h2 {
-            font-size: 1.5rem;
+            font-size: $fs-24;
         }
         &__sentence {
-            font-size: 1.1rem;
+            font-size: $fs-18;
         }
         &__say h3 {
-            font-size: 1.15rem;
+            font-size: $fs-18;
         }
     }
 

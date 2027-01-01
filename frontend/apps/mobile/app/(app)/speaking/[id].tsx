@@ -13,6 +13,7 @@ import { FadeSlideIn } from "@/components/FadeSlideIn";
 import { PressableScale } from "@/components/PressableScale";
 import { MarkedText, type TextMark } from "@/components/MarkedText";
 import VocabModal, { type VocabSelection, type TermMatch } from "@/components/VocabModal";
+import { NotePanel } from "@/components/note/NotePanel";
 import { AppCard } from "@/components/ui/AppCard";
 import { FeatureTile } from "@/components/ui/FeatureTile";
 import { GradientButton } from "@/components/ui/GradientButton";
@@ -65,14 +66,19 @@ interface AnalysisResult {
   wordAnalysis?: WordAnalysis[];
 }
 
-const wordStatusColor = (status: string) =>
-  status === "correct" ? "#10b981" : status === "incorrect" ? "#ef4444" : "#f59e0b";
+// Speaker name used for the learner's own lines. Not persisted on the
+// conversation (matches the web app's assumption when reopening by URL) —
+// the generator defaults to "Me" unless the setup screen overrides it.
+const USER_SPEAKER = "Me";
+
+const wordStatusColor = (status: string, t: Tokens) =>
+  status === "correct" ? t.semantic.success : status === "incorrect" ? t.semantic.error : t.semantic.warning;
 
 /** Small rounded meta chip (level / tone). */
 function MetaChip({ label, t }: { label: string; t: Tokens }) {
   return (
     <View style={[styles.metaChip, { backgroundColor: t.primaryAlpha(0.12), borderRadius: t.radii.pill }]}>
-      <Text style={{ color: t.palette.primary, fontWeight: "800", fontSize: 12 }}>{label}</Text>
+      <Text style={{ color: t.palette.primary, fontWeight: "800", fontSize: t.type["12"] }}>{label}</Text>
     </View>
   );
 }
@@ -97,8 +103,10 @@ export default function SpeakingConversationScreen() {
   const [noteDraft, setNoteDraft] = useState("");
   const [savedWords, setSavedWords] = useState<Record<string, boolean>>({});
   const [snack, setSnack] = useState<string | null>(null);
+  const [fullPlaying, setFullPlaying] = useState(false);
   const recorder = useRef(new AudioRecorder());
   const audioCache = useRef(new Map<string, { audio_url?: string; audio?: string; mime_type?: string }>());
+  const cancelFullRef = useRef(false);
 
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: queryKeys.speaking.detail(id!),
@@ -121,6 +129,7 @@ export default function SpeakingConversationScreen() {
   // never stays "hot" and a stray recorder instance doesn't leak.
   useEffect(
     () => () => {
+      cancelFullRef.current = true;
       stopPlayback();
       if (recorder.current.isRecording) recorder.current.cancel().catch(() => {});
     },
@@ -146,7 +155,8 @@ export default function SpeakingConversationScreen() {
   const analyzeMutation = useMutation({
     mutationFn: async (payload: { targetText: string; audio: string; mimeType: string }) => {
       const res = await speakingApi.analyze({ ...payload, conversationId: id, kind: "single" });
-      return unwrap<AnalysisResult>(res);
+      const data = unwrap<{ result?: AnalysisResult }>(res);
+      return data.result ?? {};
     },
     onSuccess: (res) => {
       setAnalysis(res);
@@ -199,7 +209,6 @@ export default function SpeakingConversationScreen() {
 
   const lines = data?.lines ?? [];
   const current: SpeakingLine | undefined = lines[lineIndex];
-  const meRole = lines[0]?.role;
   const starred = !!(data as { starred?: boolean } | undefined)?.starred;
 
   const isHighlighted = (text: string) =>
@@ -237,10 +246,24 @@ export default function SpeakingConversationScreen() {
     }
   };
 
-  const lineMarks = (text: string): TextMark[] => [
-    ...highlights.map((h) => ({ text: h.text, color: t.neutral.text, tint: t.primaryAlpha(0.16) })),
-    ...termMatches.map((m) => ({ text: m.name || "", color: t.palette.primary, tint: t.primaryAlpha(0.1) })),
-  ];
+  const lineMarks = (text: string, onGradient = false): TextMark[] =>
+    onGradient
+      ? [
+          ...highlights.map((h) => ({
+            text: h.text,
+            color: t.palette.onPrimary,
+            tint: t.alpha(t.palette.onPrimary, 0.28),
+          })),
+          ...termMatches.map((m) => ({
+            text: m.name || "",
+            color: t.palette.onPrimary,
+            tint: t.alpha(t.palette.onPrimary, 0.45),
+          })),
+        ]
+      : [
+          ...highlights.map((h) => ({ text: h.text, color: t.neutral.text, tint: t.primaryAlpha(0.16) })),
+          ...termMatches.map((m) => ({ text: m.name || "", color: t.palette.primary, tint: t.primaryAlpha(0.1) })),
+        ];
 
   const selectLine = (index: number) => {
     setLineIndex(index);
@@ -273,6 +296,28 @@ export default function SpeakingConversationScreen() {
     }
   };
 
+  // Plays every line back-to-back, e.g. so the learner can hear the full
+  // conversation before practicing individual lines.
+  const playFull = async () => {
+    if (!lines.length || fullPlaying) return;
+    cancelFullRef.current = false;
+    setFullPlaying(true);
+    for (let i = 0; i < lines.length; i++) {
+      if (cancelFullRef.current) break;
+      setLineIndex(i);
+      await playLine(lines[i], `full-${i}`);
+    }
+    cancelFullRef.current = false;
+    setFullPlaying(false);
+  };
+
+  const stopFullPlaying = () => {
+    cancelFullRef.current = true;
+    stopPlayback();
+    setFullPlaying(false);
+    setPlayingKey(null);
+  };
+
   const playMyRecording = async () => {
     if (!lastRecordingUri) return;
     setPlayingMine(true);
@@ -294,15 +339,23 @@ export default function SpeakingConversationScreen() {
   };
 
   const stopAndAnalyze = async () => {
-    const recorded = await recorder.current.stop();
-    setRpRecording(false);
-    if (!recorded || !current?.text) return;
-    setLastRecordingUri(recorded.uri);
-    analyzeMutation.mutate({
-      targetText: current.text,
-      audio: recorded.base64,
-      mimeType: recorded.mimeType,
-    });
+    try {
+      const recorded = await recorder.current.stop();
+      if (!recorded || !current?.text) {
+        if (!recorded) setPlaybackError("The microphone didn't capture any sound. Please try again.");
+        return;
+      }
+      setLastRecordingUri(recorded.uri);
+      analyzeMutation.mutate({
+        targetText: current.text,
+        audio: recorded.base64,
+        mimeType: recorded.mimeType,
+      });
+    } catch (e) {
+      setPlaybackError(e instanceof Error ? e.message : "Could not save that recording.");
+    } finally {
+      setRpRecording(false);
+    }
   };
 
   if (isLoading) return <LoadingView />;
@@ -338,6 +391,23 @@ export default function SpeakingConversationScreen() {
             </View>
           </View>
           <View style={styles.actionRow}>
+            <PressableScale
+              onPress={fullPlaying ? stopFullPlaying : playFull}
+              style={[
+                styles.playFullBtn,
+                { backgroundColor: t.primaryAlpha(0.12), borderRadius: t.radii.pill },
+              ]}
+            >
+              <MaterialIcons
+                name={fullPlaying ? "stop" : "play-arrow"}
+                size={18}
+                color={t.palette.primary}
+              />
+              <Text style={{ color: t.palette.primary, fontWeight: "800" }}>
+                {fullPlaying ? "Stop" : "Play conversation"}
+              </Text>
+            </PressableScale>
+            <View style={{ flex: 1 }} />
             <PressableScale
               onPress={() => starMutation.mutate(!starred)}
               hitSlop={8}
@@ -385,15 +455,15 @@ export default function SpeakingConversationScreen() {
       </View>
 
       {playbackError ? (
-        <View style={[styles.errorBox, { backgroundColor: t.alpha("#ef4444", 0.12), borderRadius: t.radii.md }]}>
-          <MaterialIcons name="error-outline" size={18} color="#ef4444" />
-          <Text style={{ color: "#ef4444", flex: 1 }}>{playbackError}</Text>
+        <View style={[styles.errorBox, { backgroundColor: t.alpha(t.semantic.error, 0.12), borderRadius: t.radii.md }]}>
+          <MaterialIcons name="error-outline" size={18} color={t.semantic.error} />
+          <Text style={{ color: t.semantic.error, flex: 1 }}>{playbackError}</Text>
         </View>
       ) : null}
 
       <View style={styles.transcript}>
         {lines.map((line, i) => {
-          const isMe = line.role === meRole;
+          const isMe = line.speaker === USER_SPEAKER;
           const active = i === lineIndex;
           const key = `${i}`;
           const playing = playingKey === key;
@@ -410,7 +480,7 @@ export default function SpeakingConversationScreen() {
                     marginHorizontal: 6,
                   }}
                 >
-                  {(line.role ?? (isMe ? "Me" : "Coach")).toUpperCase()}
+                  {(line.speaker || (isMe ? "Me" : "Coach")).toUpperCase()}
                 </Text>
 
                 {isMe ? (
@@ -426,19 +496,19 @@ export default function SpeakingConversationScreen() {
                     <GradientSurface style={[styles.bubble, { borderRadius: t.radii.lg }]}>
                       <MarkedText
                         text={line.text || ""}
-                        marks={lineMarks(line.text || "")}
+                        marks={lineMarks(line.text || "", true)}
                         onWordPress={(w) => openVocab(w, line.text)}
-                        style={styles.meText}
+                        style={[styles.meText, { color: t.palette.onPrimary }]}
                       />
                       <View style={styles.bubbleTools}>
                         <PressableScale
                           onPress={() => playLine(line, key)}
-                          style={[styles.toolBtn, { backgroundColor: "rgba(255,255,255,0.22)" }]}
+                          style={[styles.toolBtn, { backgroundColor: t.alpha(t.palette.onPrimary, 0.22) }]}
                         >
                           {playing ? (
-                            <ActivityIndicator size="small" color="#ffffff" />
+                            <ActivityIndicator size="small" color={t.palette.onPrimary} />
                           ) : (
-                            <MaterialIcons name="volume-up" size={18} color="#ffffff" />
+                            <MaterialIcons name="volume-up" size={18} color={t.palette.onPrimary} />
                           )}
                         </PressableScale>
                       </View>
@@ -464,7 +534,7 @@ export default function SpeakingConversationScreen() {
                       text={line.text || ""}
                       marks={lineMarks(line.text || "")}
                       onWordPress={(w) => openVocab(w, line.text)}
-                      style={{ color: t.neutral.text, fontSize: 15, lineHeight: 22 }}
+                      style={{ color: t.neutral.text, fontSize: t.type["15"], lineHeight: 22 }}
                     />
                     <View style={styles.bubbleTools}>
                       <PressableScale
@@ -528,7 +598,7 @@ export default function SpeakingConversationScreen() {
               style={[styles.recordBtn, { borderColor: t.palette.primary, borderRadius: t.radii.pill }]}
             >
               <MaterialIcons name="mic" size={20} color={t.palette.primary} />
-              <Text style={{ color: t.palette.primary, fontWeight: "800", fontSize: 16 }}>Record</Text>
+              <Text style={{ color: t.palette.primary, fontWeight: "800", fontSize: t.type["16"] }}>Record</Text>
             </PressableScale>
           )}
           {analyzeMutation.isPending && !rpRecording ? (
@@ -538,7 +608,7 @@ export default function SpeakingConversationScreen() {
           ) : null}
           {analyzeMutation.isError ? (
             <View style={styles.analyzeError}>
-              <Text variant="bodySmall" style={{ color: "#ef4444", textAlign: "center" }}>
+              <Text variant="bodySmall" style={{ color: t.semantic.error, textAlign: "center" }}>
                 Pronunciation analysis failed.
               </Text>
               <PressableScale
@@ -565,7 +635,7 @@ export default function SpeakingConversationScreen() {
                   style={[styles.pillBtnSm, { backgroundColor: t.neutral.surface2, borderRadius: t.radii.pill }]}
                 >
                   <MaterialIcons name={playingMine ? "pause" : "mic"} size={14} color={t.neutral.text} />
-                  <Text style={{ color: t.neutral.text, fontWeight: "700", fontSize: 12 }}>
+                  <Text style={{ color: t.neutral.text, fontWeight: "700", fontSize: t.type["12"] }}>
                     {playingMine ? "Playing…" : "My recording"}
                   </Text>
                 </PressableScale>
@@ -599,14 +669,14 @@ export default function SpeakingConversationScreen() {
 
             {analysis.accentAnalysis ? (
               <View style={[styles.calloutWarn, { backgroundColor: t.alpha("#f59e0b", 0.12), borderRadius: t.radii.md }]}>
-                <MaterialIcons name="warning-amber" size={16} color="#f59e0b" />
+                <MaterialIcons name="warning-amber" size={16} color={t.semantic.warning} />
                 <Text style={{ color: t.neutral.text, flex: 1 }}>{analysis.accentAnalysis}</Text>
               </View>
             ) : null}
 
             {(analysis.keyStruggles ?? []).length > 0 ? (
               <View style={{ marginTop: 14 }}>
-                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12 }}>
+                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"] }}>
                   KEY VOCAL CHALLENGES
                 </Text>
                 {(analysis.keyStruggles ?? []).map((s, i) => (
@@ -625,12 +695,12 @@ export default function SpeakingConversationScreen() {
 
             {wordAnalysis.length > 0 ? (
               <View style={{ marginTop: 14 }}>
-                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12 }}>
+                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"] }}>
                   INTERACTIVE SENTENCE MAP
                 </Text>
                 <View style={styles.wordWrap}>
                   {wordAnalysis.map((w, i) => {
-                    const color = wordStatusColor(w.status);
+                    const color = wordStatusColor(w.status, t);
                     const isActive = selectedWord?.word === w.word;
                     return (
                       <PressableScale
@@ -669,19 +739,19 @@ export default function SpeakingConversationScreen() {
                     style={[styles.pillBtnSm, { backgroundColor: t.palette.primary, borderRadius: t.radii.pill }]}
                   >
                     <MaterialIcons name="add" size={14} color={t.palette.onPrimary} />
-                    <Text style={{ color: t.palette.onPrimary, fontWeight: "700", fontSize: 12 }}>
+                    <Text style={{ color: t.palette.onPrimary, fontWeight: "700", fontSize: t.type["12"] }}>
                       {savedWords[selectedWord.word] ? "Saved" : "Save"}
                     </Text>
                   </PressableScale>
                 </View>
                 <View style={styles.wordDetailGrid}>
                   <View style={{ flex: 1 }}>
-                    <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 11 }}>TARGET IPA</Text>
-                    <Text style={{ color: "#10b981", fontWeight: "700" }}>{selectedWord.ipaTarget || "/--/"}</Text>
+                    <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["11"] }}>TARGET IPA</Text>
+                    <Text style={{ color: t.semantic.success, fontWeight: "700" }}>{selectedWord.ipaTarget || "/--/"}</Text>
                   </View>
                   <View style={{ flex: 1 }}>
-                    <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 11 }}>DETECTED IPA</Text>
-                    <Text style={{ color: "#ef4444", fontWeight: "700" }}>
+                    <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["11"] }}>DETECTED IPA</Text>
+                    <Text style={{ color: t.semantic.error, fontWeight: "700" }}>
                       {selectedWord.ipaSpoken || selectedWord.userPronunciation || "/--/"}
                     </Text>
                   </View>
@@ -761,6 +831,13 @@ export default function SpeakingConversationScreen() {
         }}
       />
 
+      <NotePanel
+        targetType="speaking_session"
+        targetKey={id}
+        title={data?.topic}
+        targetUrl={`/speaking/${id}`}
+      />
+
       <Snackbar visible={!!snack} onDismiss={() => setSnack(null)} duration={3000}>
         {snack}
       </Snackbar>
@@ -774,7 +851,14 @@ const styles = StyleSheet.create({
   heroRow: { flexDirection: "row", alignItems: "center", gap: 14 },
   metaRow: { flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 8 },
   metaChip: { paddingHorizontal: 10, paddingVertical: 4 },
-  actionRow: { flexDirection: "row", justifyContent: "flex-end", gap: 10, marginTop: 12 },
+  actionRow: { flexDirection: "row", alignItems: "center", gap: 10, marginTop: 12 },
+  playFullBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    height: 40,
+    paddingHorizontal: 14,
+  },
   iconBtn: { width: 40, height: 40, alignItems: "center", justifyContent: "center" },
   progressHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   tip: { flexDirection: "row", alignItems: "center", gap: 8, padding: 12 },
@@ -782,7 +866,7 @@ const styles = StyleSheet.create({
   transcript: { gap: 14 },
   bubbleWrap: { maxWidth: "88%", overflow: "hidden" },
   bubble: { padding: 14 },
-  meText: { color: "#ffffff", fontSize: 15, lineHeight: 22, fontWeight: "600" },
+  meText: { fontSize: 15, lineHeight: 22, fontWeight: "600" },
   bubbleTools: { flexDirection: "row", gap: 8, marginTop: 10 },
   toolBtn: { width: 34, height: 34, borderRadius: 17, alignItems: "center", justifyContent: "center" },
   practiceRow: { flexDirection: "row", gap: 10, marginTop: 14 },

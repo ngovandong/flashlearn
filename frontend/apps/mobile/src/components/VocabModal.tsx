@@ -74,7 +74,7 @@ export default function VocabModal({
         >
           <View style={styles.head}>
             <View style={{ flex: 1 }}>
-              <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: 12 }}>
+              <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: t.type["12"] }}>
                 VOCABULARY COACH
               </Text>
               <Text variant="titleMedium" style={{ color: t.neutral.text, fontWeight: "800", marginTop: 2 }}>
@@ -83,7 +83,7 @@ export default function VocabModal({
               {termMatch ? (
                 <View style={[styles.chip, { backgroundColor: t.primaryAlpha(0.12), borderRadius: t.radii.pill }]}>
                   <MaterialIcons name="bookmark-added" size={13} color={t.palette.primary} />
-                  <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: 12 }}>In your deck</Text>
+                  <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: t.type["12"] }}>In your deck</Text>
                 </View>
               ) : null}
             </View>
@@ -112,7 +112,7 @@ export default function VocabModal({
               <>
                 {(selected.fields ?? []).map((f) => (
                   <View key={f.label} style={{ marginTop: 10 }}>
-                    <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12 }}>
+                    <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"] }}>
                       {f.label.toUpperCase()}
                     </Text>
                     <Text style={{ color: t.neutral.text, marginTop: 2 }}>{f.value || "—"}</Text>
@@ -129,7 +129,7 @@ export default function VocabModal({
 
                 {showHighlightControls ? (
                   <>
-                    <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12, marginTop: 16 }}>
+                    <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"], marginTop: 16 }}>
                       HIGHLIGHT
                     </Text>
                     <TextInput

@@ -73,6 +73,12 @@ export const TOURS = [
         body: "Open Grammar to study Essential Grammar in Use — read each rule, then practise with auto-graded exercises and track your progress per unit.",
       },
       {
+        id: "home.revise",
+        selector: '[data-tour="revise"]',
+        title: "Mixed revise",
+        body: "Open Revise for a mixed round of things you slipped up on — words, grammar, listening, and speaking — so you can patch the weak spots.",
+      },
+      {
         id: "home.assistant",
         selector: '[data-tour="assistant"]',
         title: "Meet Dragon, your buddy",
@@ -142,25 +148,25 @@ export const TOURS = [
     steps: [
       {
         id: "learn.flip",
-        selector: ".flip-card",
+        selector: '[data-tour="learn-flip"]',
         title: "Flip the card",
         body: "Read the term, then tap the card to reveal its meaning. Try to recall it before flipping!",
       },
       {
         id: "learn.navigate",
-        selector: ".navigate-btns",
+        selector: '[data-tour="learn-navigate"]',
         title: "Move between cards",
         body: "Use the arrows to go back and forward — you can also swipe or use the left/right arrow keys. Tap the shuffle button in the middle to study the deck in random order.",
       },
       {
         id: "learn.ai",
-        selector: ".definition-card",
+        selector: '[data-tour="learn-ai"]',
         title: "Definitions & AI",
         body: "See the definition here, and tap “Fill with AI” to auto-enrich a term with examples, synonyms, and more.",
       },
       {
         id: "learn.extras",
-        selector: ".learn-right-col",
+        selector: '[data-tour="learn-extras"]',
         title: "Build out the word",
         body: "Add synonyms, antonyms, word forms, and example sentences to deepen your understanding.",
       },
@@ -172,14 +178,14 @@ export const TOURS = [
     match: (p) => /^\/deck\/[^/]+\/revise$/.test(p),
     steps: [
       {
-        id: "revise.answer",
-        selector: ".learn-container",
+        id: "deck-revise.answer",
+        selector: '[data-tour="revise-quiz"]',
         title: "Answer to revise",
         body: "Pick the correct option or type the word. Dragon reads the answer aloud so you learn the sound too.",
       },
       {
-        id: "revise.progress",
-        selector: ".center-header",
+        id: "deck-revise.progress",
+        selector: '[data-tour="revise-round"]',
         title: "Track your round",
         body: "Your position in the round shows here. Finish every question to complete the revision.",
       },
@@ -192,13 +198,13 @@ export const TOURS = [
     steps: [
       {
         id: "quick.timer",
-        selector: ".left-header",
+        selector: '[data-tour="quick-timer"]',
         title: "Beat the timer",
         body: "Each question is timed — the bar turns orange then red as time runs out. Answer fast to keep your streak!",
       },
       {
         id: "quick.answer",
-        selector: ".learn-container",
+        selector: '[data-tour="revise-quiz"]',
         title: "Answer quickly",
         body: "Choose the right answer to score a point. One wrong answer or a timeout ends the run.",
       },
@@ -306,13 +312,19 @@ export const TOURS = [
         id: "lt.helpers",
         selector: '[data-tour="lt-helpers"]',
         title: "Translate & take notes",
-        body: "Translate the sentence into your language (tap Edit to fix it), or jot a personal note. After you check a sentence, tap any word in the answer to hear its UK/US pronunciation and see the IPA.",
+        body: "Translate the sentence into your language (tap Edit to fix it), or jot a note about this one sentence. After you check a sentence, tap any word in the answer to hear its UK/US pronunciation and see the IPA.",
       },
       {
         id: "lt.reveal",
         selector: '[data-tour="lt-progress"]',
         title: "Track every sentence",
         body: "Each dot is a sentence — green, amber or red shows how you did. Your progress saves automatically, so you can stop and finish a long exercise later. Tap a dot to jump around, or use Restart all to start over.",
+      },
+      {
+        id: "lt.notes",
+        selector: '[data-tour="note-panel"]',
+        title: "Keep your own notes",
+        body: "Below the sentence helpers is a notebook for the whole exercise — a good place for the words and spellings that keep catching you out. Formatting and checklists are supported, you can paste in an image, and it saves as you type.",
       },
     ],
   },
@@ -323,19 +335,19 @@ export const TOURS = [
     steps: [
       {
         id: "nt.modes",
-        selector: ".modes-row",
+        selector: '[data-tour="nt-modes"]',
         title: "Pick a difficulty",
         body: "Choose what to practice — single digits, the tricky teens-vs-tens, big numbers, or phone/tax/ID sequences.",
       },
       {
         id: "nt.settings",
-        selector: ".flex-row-settings",
+        selector: '[data-tour="nt-settings"]',
         title: "Tune your round",
         body: "Set how many questions you want and choose a voice accent. You can also adjust speed and pitch below.",
       },
       {
         id: "nt.start",
-        selector: ".start-test-btn",
+        selector: '[data-tour="nt-start"]',
         title: "Start practising",
         body: "Hit Start practice — Dragon will read a number aloud and you type what you hear. Good luck!",
       },
@@ -369,6 +381,12 @@ export const TOURS = [
         selector: '[data-tour="sc-course-dictation"]',
         title: "Listen & type",
         body: "Turn this on to hide the script and type each line as you hear it. Play the dialogue (optionally on repeat), then Check to see the words you missed and your accuracy — your result is saved for later revision.",
+      },
+      {
+        id: "course.notes",
+        selector: '[data-tour="note-panel"]',
+        title: "Keep your own notes",
+        body: "Every lesson has its own notebook below the transcript. Write down the rules, phrases and mistakes you want to remember — bold, colours, bullet lists, checkboxes and pasted images all work, and it saves as you type.",
       },
     ],
   },
@@ -405,7 +423,7 @@ export const TOURS = [
         id: "sc.actions",
         selector: '[data-tour="sc-actions"]',
         title: "Listen & role-play",
-        body: "Play the whole dialogue, or start Live role play to record your lines and get a pronunciation score.",
+        body: "Play the whole dialogue, or pick a character to Live role-play — the other speakers play, then it stops on your line so you can record. Pick the other name to practise their lines instead.",
       },
       {
         id: "sc.vocab",
@@ -424,6 +442,12 @@ export const TOURS = [
         selector: '[data-tour="sc-course-tab"]',
         title: "Follow a guided course",
         body: "Open Course to work through structured dialogues organized by level. Listen, study the transcript, then pass each lesson with a Live Role-play scored by Dragon.",
+      },
+      {
+        id: "sc.notes",
+        selector: '[data-tour="note-panel"]',
+        title: "Keep your own notes",
+        body: "Each conversation gets its own notebook under the lines. Jot the phrases you want to reuse or the sounds you keep missing — formatting and checklists are supported, and it saves as you type.",
       },
     ],
   },
@@ -468,6 +492,12 @@ export const TOURS = [
         title: "Review your history",
         body: "Switch to History to revisit past sessions, star favorites, or restart a topic to write an even better version.",
       },
+      {
+        id: "wc.notes",
+        selector: '[data-tour="note-panel"]',
+        title: "Keep your own notes",
+        body: "Every session has a notebook at the bottom for the corrections worth remembering. Bold, colours, bullet lists, checkboxes and pasted images all work, and it saves as you type.",
+      },
     ],
   },
   {
@@ -505,6 +535,12 @@ export const TOURS = [
         title: "Practise with instant feedback",
         body: "Fill blanks, choose, rewrite, match or reorder, then tap Check to grade instantly. Got one wrong? Tap “Why?” and Dragon explains it.",
       },
+      {
+        id: "grammar.notes",
+        selector: '[data-tour="note-panel"]',
+        title: "Keep your own notes",
+        body: "Between the rule and the practice there is a notebook for this unit — write the rule in your own words, list the exceptions you keep forgetting, or paste in an example. It saves as you type.",
+      },
     ],
   },
   {
@@ -535,11 +571,11 @@ export const TOURS = [
         id: "settings.appearance",
         selector: '[data-tour="settings-appearance"]',
         title: "Make it yours",
-        body: "Switch between light and dark mode and pick a color theme — the whole app re-themes instantly.",
+        body: "Pick a whole design, switch between light and dark, choose a surface and a color theme — the whole app re-themes instantly.",
       },
       {
         id: "settings.save",
-        selector: ".settings-footer",
+        selector: '[data-tour="settings-save"]',
         title: "Save your changes",
         body: "Adjust notifications above, then hit Save to keep your preferences.",
       },
@@ -552,7 +588,7 @@ export const TOURS = [
     steps: [
       {
         id: "cd.form",
-        selector: ".create-deck__tab",
+        selector: '[data-tour="cd-form"]',
         title: "Describe your deck",
         body: "Give your deck a name and description, optionally a cover image, then continue to add terms.",
       },

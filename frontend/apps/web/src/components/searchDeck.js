@@ -1,7 +1,6 @@
 import { styled } from "@mui/material/styles";
 import InputBase from "@mui/material/InputBase";
 import SearchIcon from "@mui/icons-material/Search";
-import { COLORS } from "@constants/colors";
 import { CircularProgress, List, ListItemText } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { deckService } from "@api-services/deckService";
@@ -12,14 +11,14 @@ import { Link } from "react-router-dom";
 const Search = styled("div")(({ theme }) => ({
   position: "relative",
   borderRadius: theme.shape.borderRadius,
-  backgroundColor: COLORS.APP_BACKGROUND,
+  backgroundColor: "var(--fl-bg)",
   marginLeft: 0,
-  marginRight: "1rem",
+  marginRight: 0,
   width: "100%",
   [theme.breakpoints.up("sm")]: {
-    marginLeft: theme.spacing(1),
-    marginRight: "1.5rem",
-    width: "auto",
+    marginLeft: 0,
+    marginRight: 0,
+    width: "100%",
   },
 }));
 
@@ -31,49 +30,55 @@ const SearchIconWrapper = styled("div")(({ theme }) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  color: COLORS.MINOR_TEXT,
+  color: "var(--fl-text-minor)",
 }));
 
-const StyledInputBase = styled(InputBase)(({ theme, isfocus }) => ({
+const StyledInputBase = styled(InputBase)(({ theme }) => ({
   color: "inherit",
+  width: "100%",
   "& .MuiInputBase-input": {
     padding: theme.spacing(1, 1, 1, 0),
     // vertical padding + font size from searchIcon
     paddingLeft: `calc(1em + ${theme.spacing(4)})`,
-    transition: theme.transitions.create("width"),
     width: "100%",
+    maxWidth: "100%",
+    minWidth: 0,
     "::placeholder": {
-      color: COLORS.MINOR_TEXT,
+      color: "var(--fl-text-minor)",
     },
     "&:focus": {
-      border: `0.5px solid ${COLORS.MINOR_TEXT}`,
+      border: "0.5px solid var(--fl-text-minor)",
       borderRadius: theme.shape.borderRadius,
-    },
-    [theme.breakpoints.up("sm")]: {
-      width: isfocus === "true" ? "28ch" : "18ch",
     },
   },
 }));
 
 const ItemContainer = styled(List)({
-  backgroundColor: "white",
-  boxShadow: "0 0.125rem 0.5rem 0 #30354514",
+  backgroundColor: "var(--fl-surface)",
+  backdropFilter: "var(--fl-glass-backdrop, none)",
+  WebkitBackdropFilter: "var(--fl-glass-backdrop, none)",
+  boxShadow: "var(--fl-shadow)",
+  border: "1px solid var(--fl-border)",
   borderRadius: "4px",
   padding: "0.5rem",
   position: "absolute",
-  top: "46px",
-  width: "30ch",
+  top: "calc(100% + 0.5rem)",
+  right: 0,
+  // At least as wide as the old fixed 30ch dropdown, even when the navbar
+  // search box itself is narrow; never wider than the viewport.
+  width: "max(30ch, 100%)",
+  maxWidth: "calc(100vw - 1rem)",
   overflow: "auto",
   maxHeight: "16rem",
   "&::-webkit-scrollbar": {
     width: "0.5rem",
   },
   "&::-webkit-scrollbar-track": {
-    backgroundColor: "#f1f1f1",
+    backgroundColor: "var(--fl-surface-2)",
     borderRadius: "0.5rem",
   },
   "&::-webkit-scrollbar-thumb": {
-    backgroundColor: COLORS.PRIMARY,
+    backgroundColor: "var(--fl-primary)",
     borderRadius: "0.5rem",
   },
   "&.loading": {
@@ -89,18 +94,18 @@ const Item = styled(Link)({
   display: "block",
   padding: ".25rem .5rem",
   textDecoration: "none",
-  backgroundColor: "#fff",
+  backgroundColor: "transparent",
   marginTop: "2px",
   marginBottom: "2px",
   borderRadius: "4px",
   "&:hover": {
-    backgroundColor: "#f0f0f0",
+    backgroundColor: "var(--fl-surface-2)",
     cursor: "pointer",
   },
 });
 
 const ItemText = styled(ListItemText)({
-  color: "#333",
+  color: "var(--fl-text)",
 });
 
 function ItemList({ items, loading, setIsFocus }) {
@@ -183,7 +188,6 @@ function SearchDeckInput() {
           onChange={handleSearchChange}
           value={searchValue}
           onFocus={() => setIsFocus(true)}
-          isfocus={isFocus.toString()}
         />
         {isFocus && (
           <ItemList

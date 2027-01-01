@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ScrollView, StyleSheet, View, Pressable } from "react-native";
+import { Alert, ScrollView, StyleSheet, View, Pressable } from "react-native";
 import {
   Button,
   SegmentedButtons,
@@ -12,6 +12,7 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   CATEGORY_ORDER,
+  DESIGN_META,
   PALETTE_CATEGORIES,
   type Palette,
   type ThemeMode,
@@ -19,9 +20,11 @@ import {
 } from "@flashlearn/core";
 import { userSettingsApi, type UserSettings } from "@/api/services";
 import { useAppTheme } from "@/theme/ThemeProvider";
-import { useAppDispatch } from "@/store/hooks";
-import { logoutUser } from "@/store/authSlice";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { logoutUser, selectUser } from "@/store/authSlice";
 import { AppCard } from "@/components/ui/AppCard";
+import { AppButton } from "@/components/ui/AppButton";
+import { GradientButton } from "@/components/ui/GradientButton";
 import { GradientSurface } from "@/components/ui/GradientSurface";
 import { useFloatingTabBarHeight } from "@/components/ui/FloatingTabBar";
 import { useTokens, type Tokens } from "@/theme/tokens";
@@ -80,8 +83,11 @@ function PaletteSwatch({
 export default function SettingsScreen() {
   const t = useTokens();
   const tabBarHeight = useFloatingTabBarHeight();
-  const { mode, palette, surface, setMode, setPalette, setSurface } = useAppTheme();
+  const { mode, palette, surface, design, designMeta, setMode, setPalette, setSurface, setDesign } =
+    useAppTheme();
   const dispatch = useAppDispatch();
+  const currentUser = useAppSelector(selectUser);
+  const isAdmin = !!currentUser?.is_superuser;
   const queryClient = useQueryClient();
   const assistant = useAssistantPrefs();
   const assistantSnoozed =
@@ -150,6 +156,50 @@ export default function SettingsScreen() {
     persistTheme({ theme_palette: id });
   };
 
+  const handleDesign = (id: string) => {
+    setDesign(id);
+    persistTheme({ theme_design: id });
+  };
+
+  // Admin-only: push the appearance selected above to every user. The server
+  // queues a background job (202), so this resolves as soon as the job is
+  // queued rather than waiting for the whole user base to be updated.
+  const overrideMutation = useMutation({
+    mutationFn: () =>
+      userSettingsApi.overrideThemeForAllUsers({
+        theme_design: design,
+        theme_mode: mode,
+        theme_palette: palette,
+        theme_surface: surface,
+      }),
+    onSuccess: (res) =>
+      setSnack(
+        res.total_users
+          ? `Applying this theme to all ${res.total_users} users in the background…`
+          : "Applying this theme to all users in the background…"
+      ),
+    onError: () => setSnack("Couldn't apply theme to all users"),
+  });
+
+  const confirmApplyToAll = () => {
+    const hidesPaletteOrSurface = !designMeta.supports.palettes || !designMeta.supports.surfaces;
+    Alert.alert(
+      "Apply this theme to all users?",
+      "This overwrites the design, color mode, palette, and surface of every user with the appearance selected above. It runs in the background — users will pick up the new theme the next time they open the app." +
+        (hidesPaletteOrSurface
+          ? " This also replaces each user's saved Classic color theme and surface style with yours."
+          : ""),
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Apply to all users",
+          style: "destructive",
+          onPress: () => overrideMutation.mutate(),
+        },
+      ]
+    );
+  };
+
   const handleLogout = () => {
     queryClient.clear();
     dispatch(logoutUser());
@@ -166,6 +216,16 @@ export default function SettingsScreen() {
           <Text variant="titleMedium" style={[styles.cardTitle, { color: t.neutral.text }]}>
             Appearance
           </Text>
+          <Text variant="bodySmall" style={{ color: t.neutral.textMinor }}>
+            Design
+          </Text>
+          <SegmentedButtons
+            value={design}
+            onValueChange={(v) => handleDesign(v)}
+            style={{ marginTop: 6, marginBottom: 14 }}
+            buttons={DESIGN_META.map((d) => ({ value: d.id, label: d.name }))}
+          />
+
           <SegmentedButtons
             value={mode}
             onValueChange={(v) => handleMode(v as ThemeMode)}
@@ -176,6 +236,8 @@ export default function SettingsScreen() {
             ]}
           />
 
+          {designMeta.supports.surfaces ? (
+            <>
           <Text variant="bodySmall" style={{ color: t.neutral.textMinor, marginTop: 14 }}>
             Surface style
           </Text>
@@ -188,7 +250,11 @@ export default function SettingsScreen() {
               { value: "glass", label: "Liquid Glass", icon: "blur" },
             ]}
           />
+            </>
+          ) : null}
 
+          {designMeta.supports.palettes ? (
+            <>
           <Text variant="bodySmall" style={{ color: t.neutral.textMinor, marginTop: 14 }}>
             Color theme
           </Text>
@@ -214,6 +280,32 @@ export default function SettingsScreen() {
               </View>
             </View>
           ))}
+            </>
+          ) : null}
+
+          {isAdmin ? (
+            <View>
+              <Text variant="bodySmall" style={{ color: t.neutral.textMinor, marginTop: 14 }}>
+                Admin override
+              </Text>
+              <Text
+                variant="bodySmall"
+                style={{ color: t.neutral.textMuted, marginTop: 2, marginBottom: 10 }}
+              >
+                Apply the appearance selected above to every user. This runs in the background, so
+                it can reach a large user base without timing out. Users can change their own
+                appearance afterwards.
+              </Text>
+              <AppButton
+                label={
+                  overrideMutation.isPending ? "Queuing…" : "Apply this theme to all users"
+                }
+                icon="group"
+                disabled={overrideMutation.isPending}
+                onPress={confirmApplyToAll}
+              />
+            </View>
+          ) : null}
         </AppCard>
 
         <AppCard padding={16} style={styles.card}>
@@ -236,15 +328,13 @@ export default function SettingsScreen() {
             disabled={!dailyReminder}
             style={{ marginTop: 12 }}
           />
-          <Button
-            mode="contained"
+          <GradientButton
+            label="Save settings"
             loading={mutation.isPending}
             disabled={settingsLoading}
             onPress={save}
             style={styles.save}
-          >
-            Save settings
-          </Button>
+          />
         </AppCard>
 
         <AppCard padding={16} style={styles.card}>
@@ -292,9 +382,7 @@ export default function SettingsScreen() {
           <Text variant="titleMedium" style={[styles.cardTitle, { color: t.neutral.text }]}>
             Account
           </Text>
-          <Button mode="outlined" icon="logout" onPress={handleLogout}>
-            Log out
-          </Button>
+          <AppButton label="Log out" icon="logout" onPress={handleLogout} />
         </AppCard>
       </ScrollView>
 

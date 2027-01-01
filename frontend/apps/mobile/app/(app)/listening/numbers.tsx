@@ -238,7 +238,7 @@ export default function NumberListeningScreen() {
                         <Text style={{ color: active ? t.palette.onPrimary : t.neutral.text, fontWeight: "700" }}>
                           {m.label}
                         </Text>
-                        <Text style={{ color: active ? t.palette.onPrimary : t.neutral.textMinor, fontSize: 12 }}>
+                        <Text style={{ color: active ? t.palette.onPrimary : t.neutral.textMinor, fontSize: t.type["12"] }}>
                           {m.range}
                         </Text>
                       </PressableScale>
@@ -369,7 +369,7 @@ export default function NumberListeningScreen() {
                 padding={12}
                 style={{
                   marginBottom: 8,
-                  borderColor: item.correct ? "#22c55e" : "#ef4444",
+                  borderColor: item.correct ? t.semantic.success : t.semantic.error,
                   borderWidth: 1,
                 }}
               >
@@ -379,7 +379,7 @@ export default function NumberListeningScreen() {
                   </PressableScale>
                   <View style={{ flex: 1 }}>
                     <Text style={{ color: t.neutral.text, fontWeight: "800" }}>{item.number}</Text>
-                    <Text style={{ color: t.neutral.textMinor, fontSize: 12 }}>{spellNumber(item.number)}</Text>
+                    <Text style={{ color: t.neutral.textMinor, fontSize: t.type["12"] }}>{spellNumber(item.number)}</Text>
                   </View>
                   <Text style={{ color: t.neutral.textMinor }}>
                     {item.userInput || "Skipped"}
@@ -387,7 +387,7 @@ export default function NumberListeningScreen() {
                   <MaterialIcons
                     name={item.correct ? "check-circle" : "cancel"}
                     size={20}
-                    color={item.correct ? "#22c55e" : "#ef4444"}
+                    color={item.correct ? t.semantic.success : t.semantic.error}
                   />
                 </View>
               </AppCard>
@@ -412,10 +412,15 @@ export default function NumberListeningScreen() {
           </View>
 
           <GradientSurface style={[styles.hero, { borderRadius: t.radii.lg, marginTop: 12 }]}>
-            <PressableScale onPress={() => playVoice()} style={styles.playBtn}>
-              <MaterialIcons name={isPlaying ? "graphic-eq" : "volume-up"} size={26} color={t.palette.primary} />
+            <PressableScale
+              onPress={() => playVoice()}
+              style={[styles.playBtn, { backgroundColor: t.neutral.surface }]}
+            >
+              <MaterialIcons name={isPlaying ? "graphic-eq" : "volume-up"} size={26} color={t.neutral.text} />
             </PressableScale>
-            <Text style={styles.heroSub}>{isPlaying ? "Speaking…" : "Tap to listen"}</Text>
+            <Text style={[styles.heroSub, { color: t.alpha(t.palette.onPrimary, 0.9) }]}>
+              {isPlaying ? "Speaking…" : "Tap to listen"}
+            </Text>
           </GradientSurface>
         </FadeSlideIn>
 
@@ -436,16 +441,16 @@ export default function NumberListeningScreen() {
               <View
                 style={[
                   styles.feedback,
-                  { backgroundColor: isCorrect ? t.alpha("#22c55e", 0.12) : t.alpha("#ef4444", 0.12) },
+                  { backgroundColor: isCorrect ? t.alpha(t.semantic.success, 0.12) : t.alpha(t.semantic.error, 0.12) },
                 ]}
               >
                 <View style={styles.rowCenter}>
                   <MaterialIcons
                     name={isCorrect ? "check-circle" : "cancel"}
                     size={20}
-                    color={isCorrect ? "#22c55e" : "#ef4444"}
+                    color={isCorrect ? t.semantic.success : t.semantic.error}
                   />
-                  <Text style={{ color: isCorrect ? "#22c55e" : "#ef4444", fontWeight: "800" }}>
+                  <Text style={{ color: isCorrect ? t.semantic.success : t.semantic.error, fontWeight: "800" }}>
                     {isCorrect ? "Correct!" : "Incorrect"}
                   </Text>
                 </View>
@@ -503,11 +508,10 @@ const styles = StyleSheet.create({
     width: 64,
     height: 64,
     borderRadius: 32,
-    backgroundColor: "#ffffff",
     alignItems: "center",
     justifyContent: "center",
   },
-  heroSub: { color: "rgba(255,255,255,0.9)", marginTop: 10, fontWeight: "700" },
+  heroSub: { marginTop: 10, fontWeight: "700" },
   feedback: { marginTop: 14, padding: 12, borderRadius: 12 },
   rowCenter: { flexDirection: "row", alignItems: "center", gap: 8 },
   row: { flexDirection: "row", gap: 10, marginTop: 14, alignItems: "center" },

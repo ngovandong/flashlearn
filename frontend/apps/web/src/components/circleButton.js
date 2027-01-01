@@ -18,7 +18,7 @@ const CircleButton = ({
     >
       <span
         style={{
-          color: active ? "var(--fl-primary)" : "#586380",
+          color: active ? "var(--fl-primary)" : "var(--fl-text-minor)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",

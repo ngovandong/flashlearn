@@ -4,6 +4,7 @@
   "private": true,
   "main": "expo-router/entry",
   "scripts": {
+    "postinstall": "node -e \"const fs=require('fs'); if(!fs.existsSync('node_modules')) fs.symlinkSync('../../node_modules', 'node_modules', 'junction');\"",
     "start": "expo start",
     "android": "expo run:android",
     "ios": "expo run:ios",
@@ -13,6 +14,7 @@
     "doctor": "expo-doctor"
   },
   "dependencies": {
+    "@10play/tentap-editor": "^1.0.1",
     "@expo/metro-runtime": "~57.0.5",
     "@expo/vector-icons": "^15.0.2",
     "@flashlearn/api": "*",
@@ -34,6 +36,7 @@
     "expo-crypto": "~57.0.0",
     "expo-dev-client": "~57.0.6",
     "expo-file-system": "~57.0.0",
+    "expo-font": "~57.0.0",
     "expo-gl": "~57.0.1",
     "expo-haptics": "~57.0.0",
     "expo-image-picker": "~57.0.7",
@@ -54,6 +57,7 @@
     "react-native-screens": "4.25.2",
     "react-native-svg": "15.15.4",
     "react-native-web": "^0.21.2",
+    "react-native-webview": "^14.0.1",
     "react-native-worklets": "0.10.0",
     "react-redux": "^9.3.0",
     "three": "^0.185.1"

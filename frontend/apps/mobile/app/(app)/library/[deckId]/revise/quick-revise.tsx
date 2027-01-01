@@ -67,7 +67,7 @@ export default function QuickReviseScreen() {
   };
 
   const timerRatio = initialTimer > 0 ? timer / initialTimer : 0;
-  const timerColor = timer < 3 ? "#ef4444" : timer < 5 ? "#f59e0b" : t.palette.primary;
+  const timerColor = timer < 3 ? t.semantic.error : timer < 5 ? t.semantic.warning : t.palette.primary;
 
   const q = question
     ? {
@@ -90,7 +90,7 @@ export default function QuickReviseScreen() {
   return (
     <View style={[styles.flex, { backgroundColor: t.neutral.bg }]}>
       <View style={styles.top}>
-        <Stat icon="local-fire-department" value={String(score)} color="#f97316" />
+        <Stat icon="local-fire-department" value={String(score)} color={t.feature("local-fire-department").fg} />
         <Stat icon="timer" value={`${timer}s`} color={timerColor} />
         <Stat icon="tag" value={`Q${index}`} color={t.neutral.textMinor} />
       </View>
@@ -100,8 +100,8 @@ export default function QuickReviseScreen() {
 
       <Portal>
         <Modal visible={!!gameOver} onDismiss={() => router.back()} contentContainerStyle={[styles.modal, { backgroundColor: t.neutral.surface, borderRadius: t.radii.xl }]}>
-          <View style={[styles.modalIcon, { backgroundColor: t.alpha("#ef4444", 0.14), borderRadius: t.radii.pill }]}>
-            <MaterialIcons name="sports-esports" size={30} color="#ef4444" />
+          <View style={[styles.modalIcon, { backgroundColor: t.alpha(t.semantic.error, 0.14), borderRadius: t.radii.pill }]}>
+            <MaterialIcons name="sports-esports" size={30} color={t.semantic.error} />
           </View>
           <Text variant="titleLarge" style={{ color: t.neutral.text, fontWeight: "800", marginTop: 12 }}>
             Game over
@@ -119,8 +119,8 @@ export default function QuickReviseScreen() {
         </Modal>
 
         <Modal visible={finished} onDismiss={() => router.back()} contentContainerStyle={[styles.modal, { backgroundColor: t.neutral.surface, borderRadius: t.radii.xl }]}>
-          <View style={[styles.modalIcon, { backgroundColor: t.alpha("#10b981", 0.14), borderRadius: t.radii.pill }]}>
-            <MaterialIcons name="emoji-events" size={30} color="#10b981" />
+          <View style={[styles.modalIcon, { backgroundColor: t.alpha(t.semantic.success, 0.14), borderRadius: t.radii.pill }]}>
+            <MaterialIcons name="emoji-events" size={30} color={t.semantic.success} />
           </View>
           <Text variant="titleLarge" style={{ color: t.neutral.text, fontWeight: "800", marginTop: 12 }}>
             Well done!

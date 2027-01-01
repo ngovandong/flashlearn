@@ -12,6 +12,10 @@ export const THEME_STORAGE_KEY = "fl-theme";
 export const SETTING_MODE_KEY = "theme_mode";
 export const SETTING_PALETTE_KEY = "theme_palette";
 export const SETTING_SURFACE_KEY = "theme_surface";
+export const SETTING_DESIGN_KEY = "theme_design";
+
+/** Default design system id. Unknown ids fall back to this. */
+export const DEFAULT_DESIGN = "classic";
 
 export type ThemeMode = "light" | "dark" | "system";
 
@@ -95,9 +99,41 @@ export interface Palette extends RawPalette {
   onPrimary: string;
   accent: string;
   accentStrong: string;
+  /** Hover fill for `accent` buttons (keeps `onAccent` readable). */
+  accentHover: string;
+  /** Readable text colour on an `accent` fill (white/black by luminance). */
+  onAccent: string;
+  /** Colour for accent-coloured *text* (may differ from the `accent` fill). */
+  accentText: string;
   accent2: string;
   accent2Strong: string;
+  /** Hover fill for `accent2` buttons (keeps `onAccent2` readable). */
+  accent2Hover: string;
+  /** Readable text colour on an `accent2` fill. */
+  onAccent2: string;
+  /** Colour for accent2-coloured *text*. */
+  accent2Text: string;
+  /** Gradient behind course-cover artwork. */
+  coverGradient: [string, string];
+  /** Icon/text colour on `coverGradient`. */
+  onCover: string;
   logoRotate: number;
+}
+
+/** Mode-aware semantic *text* colours (fills stay static; text needs contrast). */
+export interface SemanticTextColors {
+  error: string;
+  success: string;
+  warning: string;
+}
+
+export const SEMANTIC_TEXT: Record<"light" | "dark", SemanticTextColors> = {
+  light: { error: "#d32f2f", success: "#1b7f4f", warning: "#a15c00" },
+  dark: { error: "#ff7873", success: "#59e8b5", warning: "#ffb74d" },
+};
+
+export function getSemanticText(mode: "light" | "dark"): SemanticTextColors {
+  return SEMANTIC_TEXT[mode];
 }
 
 /* ---------------------------------------------------------------- color utils */
@@ -322,8 +358,16 @@ function buildPalette(raw: RawPalette): Palette {
     onPrimary: readableOn(primary),
     accent,
     accentStrong: darken(accent, 0.12),
+    accentHover: darken(accent, 0.12),
+    onAccent: readableOn(accent),
+    accentText: accent,
     accent2,
     accent2Strong: darken(accent2, 0.12),
+    accent2Hover: darken(accent2, 0.12),
+    onAccent2: readableOn(accent2),
+    accent2Text: accent2,
+    coverGradient: gradient,
+    onCover: "rgba(255, 255, 255, 0.85)",
     logoRotate: normalizeAngle(hsl.h - LOGO_BASE_HUE),
   };
 }

@@ -15,6 +15,9 @@ import { initSentry, Sentry } from "@/config/sentry";
 initSentry();
 
 function RootLayout() {
+  // Design fonts (Inter / Newsreader, Rubik / Space Grotesk) are embedded at
+  // build time by the expo-font config plugin in app.json, so startup never
+  // blocks on (or gets stuck behind) a runtime font load.
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <ReduxProvider store={store}>

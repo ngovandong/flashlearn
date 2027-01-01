@@ -8,6 +8,7 @@ import {
   View,
 } from "react-native";
 import { Avatar, IconButton, Text, TextInput, useTheme } from "react-native-paper";
+import { useTokens } from "@/theme/tokens";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { mapReminderRoute, REMINDER_META } from "@flashlearn/core";
@@ -39,6 +40,7 @@ const toHistory = (messages: Message[]) =>
 
 export function ChatPanel({ onClose }: { onClose?: () => void }) {
   const theme = useTheme();
+  const t = useTokens();
   const router = useRouter();
   const user = useAppSelector(selectUser);
   const { data: reminders } = useReminders();
@@ -159,7 +161,7 @@ export function ChatPanel({ onClose }: { onClose?: () => void }) {
                     <Avatar.Text
                       size={26}
                       label={initial}
-                      labelStyle={{ fontSize: 12 }}
+                      labelStyle={{ fontSize: t.type["12"] }}
                       style={{ backgroundColor: theme.colors.primary }}
                     />
                   ))}

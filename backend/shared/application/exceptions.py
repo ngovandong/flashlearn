@@ -28,3 +28,8 @@ class ConflictError(DomainError):
 class ValidationError(DomainError):
     default_code = "validation_error"
     default_status = 400
+
+
+class ServiceUnavailableError(DomainError):
+    default_code = "service_unavailable"
+    default_status = 503

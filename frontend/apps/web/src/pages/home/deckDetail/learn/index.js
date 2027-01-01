@@ -1,9 +1,19 @@
-import { Button, Chip, IconButton } from "@mui/material";
+import {
+  Button,
+  Chip,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  IconButton,
+} from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import AddIcon from "@mui/icons-material/Add";
 import StarIcon from "@mui/icons-material/Star";
 import StarBorderIcon from "@mui/icons-material/StarBorder";
 import AutoFixHighIcon from "@mui/icons-material/AutoFixHigh";
+import EditNoteIcon from "@mui/icons-material/EditNote";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineRounded";
 import CircleButton from "@components/circleButton";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
@@ -22,6 +32,11 @@ import { speak } from "@api-services/voiceService";
 import { deckService } from "@api-services/deckService";
 import { LEARNING_TERM_PAGE_SIZE } from "@constants/pageSize";
 import { highlightMainWord } from "@utils/exampleText";
+import TermEditorDrawer from "../editDeck/termEditorDrawer";
+
+const ROUND_DIALOG_SLOT_PROPS = {
+  paper: { sx: { borderRadius: "1rem", minWidth: { sm: "24rem" } } },
+};
 
 // Fisher–Yates shuffle over [0, n) — produces a random visiting order of the
 // deck's absolute term indices.
@@ -63,8 +78,14 @@ function LearnPage()
     isFlipped: false,
     latest_id: "",
   });
+  // Lets a deck editor fix a mistake (wrong meaning, image, etc.) or remove a
+  // bad term without leaving the study flow.
+  const [editingTerm, setEditingTerm] = useState(null);
+  const [pendingDelete, setPendingDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   const totalTerms = deck?.number_of_term ?? 0;
+  const canEditTerms = deck?.my_permission === "O" || deck?.my_permission === "E";
   const absoluteIndex =
     order && order.length > 0 ? order[currentState.position] : null;
 
@@ -338,6 +359,58 @@ function LearnPage()
     }
   };
 
+  // Re-fetch the page holding the current card from the server, so edits made
+  // in the editor drawer (which doesn't return the saved term) show up right away.
+  const reloadCurrentPage = async () =>
+  {
+    if (absoluteIndex == null) return;
+    const page = Math.floor(absoluteIndex / LEARNING_TERM_PAGE_SIZE) + 1;
+    try {
+      const res = await learningService.getLearningTerms(deckID, page);
+      if (!res.error) {
+        setTermsByPage((pre) => ({ ...pre, [page]: res.data.results }));
+      }
+    } catch (error) {
+      // Ignore — the card just keeps showing the pre-edit data.
+    }
+  };
+
+  const handleDeleteTerm = async () =>
+  {
+    if (!currentTerm) return;
+    setDeleting(true);
+    try {
+      const res = await termService.bulkDelete(deckID, [currentTerm.id]);
+      if (res.error) {
+        toast.error(getFirstError(res.error));
+        return;
+      }
+      setPendingDelete(false);
+      toast.success("Term deleted");
+      const newTotal = Math.max(0, totalTerms - 1);
+      if (newTotal === 0) {
+        navigate(-1);
+        return;
+      }
+      // The absolute indices shift after a delete — simplest correct fix is to
+      // drop every cached page and rebuild a fresh sequential order.
+      setTermsByPage({});
+      lastTermRef.current = null;
+      setIsShuffled(false);
+      setOrder(Array.from({ length: newTotal }, (_, i) => i));
+      setDeck((pre) => (pre ? { ...pre, number_of_term: newTotal } : pre));
+      setCurrentState((pre) => ({
+        ...pre,
+        position: Math.min(pre.position, newTotal - 1),
+        isFlipped: false,
+      }));
+    } catch (error) {
+      toast.error("Failed to delete term");
+    } finally {
+      setDeleting(false);
+    }
+  };
+
   useEffect(() =>
   {
     // A fresh mount / deep-link resumes sequentially from the resolved index.
@@ -431,6 +504,24 @@ function LearnPage()
           }`}</span> */}
         </div>
         <div className="right-header">
+          {canEditTerms && (
+            <>
+              <IconButton
+                component="label"
+                title="Edit this term"
+                onClick={() => setEditingTerm(currentTerm)}
+              >
+                <EditNoteIcon />
+              </IconButton>
+              <IconButton
+                component="label"
+                title="Delete this term"
+                onClick={() => setPendingDelete(true)}
+              >
+                <DeleteOutlineIcon />
+              </IconButton>
+            </>
+          )}
           <div className="close-btn">
             <IconButton component="label" onClick={() => navigate(-1)}>
               <CloseIcon />
@@ -452,7 +543,7 @@ function LearnPage()
                 }}
               ></div>
             </div>
-            <div style={{ textAlign: "center", marginBottom: "0.25rem", color: "#666", fontSize: "0.85rem" }}>
+            <div style={{ textAlign: "center", marginBottom: "0.25rem", color: "var(--fl-text-minor)", fontSize: "0.85rem" }}>
               Card {currentState.position + 1} of {totalTerms}
               {isShuffled && " · Shuffled"}
             </div>
@@ -460,6 +551,7 @@ function LearnPage()
             {/* Flip Card */}
             <div
               className={`flip-card${currentState.isFlipped ? " flipped" : ""}`}
+              data-tour="learn-flip"
               onClick={handleClick}
             >
               <div className="flip-card-inner">
@@ -508,7 +600,7 @@ function LearnPage()
                   <LastPageIcon />
                 </IconButton>
               </div>
-              <div className="navigate-btns">
+              <div className="navigate-btns" data-tour="learn-navigate">
                 <CircleButton
                   size={60}
                   onClick={handleBack}
@@ -546,7 +638,7 @@ function LearnPage()
               </div>
             </div>
 
-            <div className="definition-card">
+            <div className="definition-card" data-tour="learn-ai">
               <div className="definition-header">
                 <h3>Definition</h3>
                 <div className="word-meta">
@@ -584,7 +676,7 @@ function LearnPage()
           </div>
 
           {/* --- Right Column --- */}
-          <div className="learn-right-col">
+          <div className="learn-right-col" data-tour="learn-extras">
             {/* Study Progress */}
             <div className="info-card">
               <h3>Study progress</h3>
@@ -778,6 +870,50 @@ function LearnPage()
           </div>
         </div>
       </div>
+
+      <TermEditorDrawer
+        open={editingTerm != null}
+        deckID={deckID}
+        term={editingTerm}
+        onClose={() => setEditingTerm(null)}
+        onSaved={(message) => {
+          toast.success(message);
+          setEditingTerm(null);
+          reloadCurrentPage();
+        }}
+        onError={(message) => toast.error(message)}
+      />
+
+      <Dialog
+        open={pendingDelete}
+        onClose={() => setPendingDelete(false)}
+        slotProps={ROUND_DIALOG_SLOT_PROPS}
+      >
+        <DialogTitle>Delete "{currentTerm?.name}"?</DialogTitle>
+        <DialogContent>
+          This can't be undone — the learning progress saved for this term goes
+          with it.
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setPendingDelete(false)} color="inherit" disabled={deleting}>
+            Cancel
+          </Button>
+          <Button
+            variant="contained"
+            sx={{
+              borderRadius: "999px",
+              paddingInline: "1.5rem",
+              textTransform: "none",
+              backgroundColor: "var(--fl-error)",
+            }}
+            onClick={handleDeleteTerm}
+            disabled={deleting}
+          >
+            {deleting ? "Deleting…" : "Delete"}
+          </Button>
+        </DialogActions>
+      </Dialog>
+
       <LocalLoadingWrapper open={isLoading} />
     </div>
   ) : (

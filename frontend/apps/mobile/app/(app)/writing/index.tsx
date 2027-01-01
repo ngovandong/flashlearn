@@ -41,9 +41,6 @@ const MODE_CARDS = [
     desc: "Write a full piece and get an IELTS-style band score.",
   },
 ];
-const SUCCESS_GREEN = "#2e7d32";
-const WARN_ORANGE = "#ed6c02";
-const ERROR_RED = "#d32f2f";
 
 const BAND_LABELS: Record<string, string> = {
   taskResponse: "Task Response",
@@ -59,7 +56,7 @@ interface Correction {
   issue?: string;
 }
 
-interface WritingFeedback {
+export interface WritingFeedback {
   overallBand?: number;
   bands?: Record<string, number>;
   summary?: string;
@@ -206,8 +203,8 @@ export default function WritingScreen() {
   const draftMarks: TextMark[] = [
     ...(feedback?.corrections ?? []).map((c) => ({
       text: c.text || "",
-      color: t.mode === "dark" ? "#f87171" : ERROR_RED,
-      tint: t.alpha(ERROR_RED, 0.14),
+      color: t.semanticText.error,
+      tint: t.alpha(t.semantic.error, 0.14),
       onPress: () => setActiveCorrection(c),
     })),
     ...highlights.map((h) => ({ text: h.text, color: t.neutral.text, tint: t.primaryAlpha(0.16) })),
@@ -349,12 +346,12 @@ export default function WritingScreen() {
             style={{ marginTop: 14 }}
           />
           {submitDraftMutation.isError ? (
-            <Text variant="bodySmall" style={{ color: ERROR_RED, marginTop: 8, textAlign: "center" }}>
+            <Text variant="bodySmall" style={{ color: t.semanticText.error, marginTop: 8, textAlign: "center" }}>
               Could not assess your writing. Please try again.
             </Text>
           ) : null}
           {startChatMutation.isError ? (
-            <Text variant="bodySmall" style={{ color: ERROR_RED, marginTop: 8, textAlign: "center" }}>
+            <Text variant="bodySmall" style={{ color: t.semanticText.error, marginTop: 8, textAlign: "center" }}>
               Could not start the chat. Please try again.
             </Text>
           ) : null}
@@ -413,7 +410,7 @@ export default function WritingScreen() {
   );
 }
 
-function FeedbackReport({
+export function FeedbackReport({
   feedback,
   draft,
   draftMarks,
@@ -449,11 +446,11 @@ function FeedbackReport({
           {activeCorrection ? (
             <View style={[styles.correctionBox, { backgroundColor: t.neutral.surface2, borderRadius: t.radii.md }]}>
               <Text>
-                <Text style={{ color: ERROR_RED, textDecorationLine: "line-through" }}>
+                <Text style={{ color: t.semanticText.error, textDecorationLine: "line-through" }}>
                   {activeCorrection.text}
                 </Text>
                 <Text style={{ color: t.neutral.textMinor }}>{"  →  "}</Text>
-                <Text style={{ color: SUCCESS_GREEN, fontWeight: "700" }}>{activeCorrection.suggestion}</Text>
+                <Text style={{ color: t.semanticText.success, fontWeight: "700" }}>{activeCorrection.suggestion}</Text>
               </Text>
               {activeCorrection.issue ? (
                 <Text style={{ color: t.neutral.textMinor, marginTop: 4 }}>{activeCorrection.issue}</Text>
@@ -505,7 +502,7 @@ function FeedbackReport({
 
       {strengths.length > 0 ? (
         <>
-          <Text variant="labelLarge" style={{ color: SUCCESS_GREEN, marginTop: 12 }}>
+          <Text variant="labelLarge" style={{ color: t.semanticText.success, marginTop: 12 }}>
             Strengths
           </Text>
           {strengths.map((s, i) => (
@@ -518,7 +515,7 @@ function FeedbackReport({
 
       {improvements.length > 0 ? (
         <>
-          <Text variant="labelLarge" style={{ color: WARN_ORANGE, marginTop: 12 }}>
+          <Text variant="labelLarge" style={{ color: t.semanticText.warning, marginTop: 12 }}>
             To improve
           </Text>
           {improvements.map((s, i) => (
@@ -538,11 +535,11 @@ function FeedbackReport({
           {corrections.map((c, i) => (
             <View key={i} style={styles.correction}>
               <Text variant="bodyMedium">
-                <Text style={{ color: t.mode === "dark" ? "#f87171" : ERROR_RED, textDecorationLine: "line-through" }}>
+                <Text style={{ color: t.semanticText.error, textDecorationLine: "line-through" }}>
                   {c.text}
                 </Text>
                 <Text style={{ color: t.neutral.textMinor }}>{"  →  "}</Text>
-                <Text style={{ color: SUCCESS_GREEN, fontWeight: "600" }}>{c.suggestion}</Text>
+                <Text style={{ color: t.semanticText.success, fontWeight: "600" }}>{c.suggestion}</Text>
               </Text>
               {c.issue ? (
                 <Text variant="bodySmall" style={{ color: t.neutral.textMinor, marginTop: 2 }}>
