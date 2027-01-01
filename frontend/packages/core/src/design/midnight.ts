@@ -31,6 +31,8 @@ function paletteFor(mode: "light" | "dark"): Palette {
       accentStrong: "#e0227f",
       accent2: "#fd9fcb",
       accent2Strong: "#f97bb8",
+      onAccent: "#ffffff",
+      onAccent2: "#101012",
       logoRotate: 0,
     };
   }
@@ -49,6 +51,8 @@ function paletteFor(mode: "light" | "dark"): Palette {
     accentStrong: "#d6336c",
     accent2: "#e64468",
     accent2Strong: "#c93354",
+    onAccent: "#ffffff",
+    onAccent2: "#ffffff",
     logoRotate: 0,
   };
 }

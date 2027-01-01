@@ -80,7 +80,7 @@
 
 @mixin purple_btn {
     background-color: $main-purple;
-    color: white;
+    color: $on-primary;
     padding: 0.75rem 1.25rem;
     font-weight: var(--fl-btn-weight, 600);
     border: none;
@@ -103,6 +103,7 @@
 @mixin yellow_btn {
     @include purple_btn;
     background-color: $yellow;
+    color: $on-accent-2;
 
     &:hover {
         background-color: $yellow-hover;
@@ -113,6 +114,7 @@
 @mixin blue_btn {
     @include purple_btn;
     background-color: $blue;
+    color: $on-accent;
 
     &:hover {
         background-color: $blue-hover;

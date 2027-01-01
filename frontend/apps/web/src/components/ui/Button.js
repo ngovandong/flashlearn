@@ -13,21 +13,34 @@ const VARIANT_SX = {
     backgroundColor: "var(--fl-primary)",
     color: "var(--fl-on-primary)",
     "&:hover": { backgroundColor: "var(--fl-primary-dark)" },
+    "&.Mui-disabled": {
+      backgroundColor: "var(--fl-primary-soft)",
+      color: "var(--fl-text-muted)",
+    },
   },
   secondary: {
     backgroundColor: "var(--fl-surface)",
     color: "var(--fl-text)",
     border: "1px solid var(--fl-border-strong)",
     "&:hover": { backgroundColor: "var(--fl-surface-2)" },
+    "&.Mui-disabled": {
+      color: "var(--fl-text-muted)",
+      borderColor: "var(--fl-border)",
+    },
   },
   ghost: {
     color: "var(--fl-text-minor)",
     "&:hover": { backgroundColor: "var(--fl-surface-2)", color: "var(--fl-text)" },
+    "&.Mui-disabled": { color: "var(--fl-text-muted)" },
   },
   danger: {
     backgroundColor: "var(--fl-error)",
     color: "#ffffff",
     "&:hover": { filter: "brightness(0.95)" },
+    "&.Mui-disabled": {
+      backgroundColor: "var(--fl-primary-soft)",
+      color: "var(--fl-text-muted)",
+    },
   },
 };
 

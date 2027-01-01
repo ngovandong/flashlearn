@@ -143,6 +143,8 @@ export function computeVars(mode, paletteId, surface, designId) {
       "--fl-accent-2": palette.accent2,
       "--fl-accent-2-rgb": rgbTriplet(palette.accent2),
       "--fl-accent-2-strong": palette.accent2Strong,
+      "--fl-on-accent": palette.onAccent,
+      "--fl-on-accent-2": palette.onAccent2,
 
       // Logo hue rotation so the brand mark matches the active palette.
       "--fl-logo-rotate": `${palette.logoRotate}deg`,

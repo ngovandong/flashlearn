@@ -405,7 +405,7 @@
         border-radius: 50%;
         background-color: $main-purple;
         border: none;
-        color: white;
+        color: $on-primary;
         cursor: pointer;
         display: flex;
         align-items: center;
@@ -618,7 +618,7 @@
 
         &.check-btn {
           background-color: $main-purple;
-          color: white;
+          color: $on-primary;
 
           &:hover {
             background-color: $dark-purple;
@@ -627,7 +627,7 @@
 
         &.next-btn {
           background-color: $main-purple;
-          color: white;
+          color: $on-primary;
           box-shadow: 0 4px 12px rgba(var(--fl-primary-rgb), 0.15);
           font-size: $fs-16;
 
@@ -843,7 +843,7 @@
 
           &:hover {
             background-color: $main-purple;
-            color: white;
+            color: $on-primary;
           }
         }
 
@@ -916,7 +916,7 @@
 
         &.primary {
           background-color: $main-purple;
-          color: white;
+          color: $on-primary;
           box-shadow: 0 4px 12px rgba(var(--fl-primary-rgb), 0.15);
 
           &:hover {

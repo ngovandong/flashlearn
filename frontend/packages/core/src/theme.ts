@@ -99,8 +99,12 @@ export interface Palette extends RawPalette {
   onPrimary: string;
   accent: string;
   accentStrong: string;
+  /** Readable text colour on an `accent` fill (white/black by luminance). */
+  onAccent: string;
   accent2: string;
   accent2Strong: string;
+  /** Readable text colour on an `accent2` fill. */
+  onAccent2: string;
   logoRotate: number;
 }
 
@@ -326,8 +330,10 @@ function buildPalette(raw: RawPalette): Palette {
     onPrimary: readableOn(primary),
     accent,
     accentStrong: darken(accent, 0.12),
+    onAccent: readableOn(accent),
     accent2,
     accent2Strong: darken(accent2, 0.12),
+    onAccent2: readableOn(accent2),
     logoRotate: normalizeAngle(hsl.h - LOGO_BASE_HUE),
   };
 }
