@@ -73,7 +73,7 @@ export function FillQuestion({ question, onAnswer, disabled }: Props) {
       {submitted && result ? (
         <Text
           style={{
-            color: result.isCorrect ? t.semantic.success : theme.colors.error,
+            color: result.isCorrect ? t.semanticText.success : t.semanticText.error,
             textAlign: "center",
           }}
         >
@@ -83,7 +83,7 @@ export function FillQuestion({ question, onAnswer, disabled }: Props) {
       {diff ? (
         <Text variant="bodySmall" style={{ color: theme.colors.onSurfaceVariant }}>
           {diff.correct.map((seg, i) => (
-            <Text key={i} style={{ color: seg.match ? theme.colors.onSurface : theme.colors.error }}>
+            <Text key={i} style={{ color: seg.match ? theme.colors.onSurface : t.semanticText.error }}>
               {seg.text}
             </Text>
           ))}

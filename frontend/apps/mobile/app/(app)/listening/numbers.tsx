@@ -412,10 +412,15 @@ export default function NumberListeningScreen() {
           </View>
 
           <GradientSurface style={[styles.hero, { borderRadius: t.radii.lg, marginTop: 12 }]}>
-            <PressableScale onPress={() => playVoice()} style={styles.playBtn}>
-              <MaterialIcons name={isPlaying ? "graphic-eq" : "volume-up"} size={26} color={t.palette.primary} />
+            <PressableScale
+              onPress={() => playVoice()}
+              style={[styles.playBtn, { backgroundColor: t.neutral.surface }]}
+            >
+              <MaterialIcons name={isPlaying ? "graphic-eq" : "volume-up"} size={26} color={t.neutral.text} />
             </PressableScale>
-            <Text style={styles.heroSub}>{isPlaying ? "Speaking…" : "Tap to listen"}</Text>
+            <Text style={[styles.heroSub, { color: t.alpha(t.palette.onPrimary, 0.9) }]}>
+              {isPlaying ? "Speaking…" : "Tap to listen"}
+            </Text>
           </GradientSurface>
         </FadeSlideIn>
 
@@ -503,11 +508,10 @@ const styles = StyleSheet.create({
     width: 64,
     height: 64,
     borderRadius: 32,
-    backgroundColor: "#ffffff",
     alignItems: "center",
     justifyContent: "center",
   },
-  heroSub: { color: "rgba(255,255,255,0.9)", marginTop: 10, fontWeight: "700" },
+  heroSub: { marginTop: 10, fontWeight: "700" },
   feedback: { marginTop: 14, padding: 12, borderRadius: 12 },
   rowCenter: { flexDirection: "row", alignItems: "center", gap: 8 },
   row: { flexDirection: "row", gap: 10, marginTop: 14, alignItems: "center" },

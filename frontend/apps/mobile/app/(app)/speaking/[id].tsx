@@ -246,10 +246,24 @@ export default function SpeakingConversationScreen() {
     }
   };
 
-  const lineMarks = (text: string): TextMark[] => [
-    ...highlights.map((h) => ({ text: h.text, color: t.neutral.text, tint: t.primaryAlpha(0.16) })),
-    ...termMatches.map((m) => ({ text: m.name || "", color: t.palette.primary, tint: t.primaryAlpha(0.1) })),
-  ];
+  const lineMarks = (text: string, onGradient = false): TextMark[] =>
+    onGradient
+      ? [
+          ...highlights.map((h) => ({
+            text: h.text,
+            color: t.palette.onPrimary,
+            tint: t.alpha(t.palette.onPrimary, 0.28),
+          })),
+          ...termMatches.map((m) => ({
+            text: m.name || "",
+            color: t.palette.onPrimary,
+            tint: t.alpha(t.palette.onPrimary, 0.45),
+          })),
+        ]
+      : [
+          ...highlights.map((h) => ({ text: h.text, color: t.neutral.text, tint: t.primaryAlpha(0.16) })),
+          ...termMatches.map((m) => ({ text: m.name || "", color: t.palette.primary, tint: t.primaryAlpha(0.1) })),
+        ];
 
   const selectLine = (index: number) => {
     setLineIndex(index);
@@ -482,19 +496,19 @@ export default function SpeakingConversationScreen() {
                     <GradientSurface style={[styles.bubble, { borderRadius: t.radii.lg }]}>
                       <MarkedText
                         text={line.text || ""}
-                        marks={lineMarks(line.text || "")}
+                        marks={lineMarks(line.text || "", true)}
                         onWordPress={(w) => openVocab(w, line.text)}
-                        style={styles.meText}
+                        style={[styles.meText, { color: t.palette.onPrimary }]}
                       />
                       <View style={styles.bubbleTools}>
                         <PressableScale
                           onPress={() => playLine(line, key)}
-                          style={[styles.toolBtn, { backgroundColor: "rgba(255,255,255,0.22)" }]}
+                          style={[styles.toolBtn, { backgroundColor: t.alpha(t.palette.onPrimary, 0.22) }]}
                         >
                           {playing ? (
-                            <ActivityIndicator size="small" color="#ffffff" />
+                            <ActivityIndicator size="small" color={t.palette.onPrimary} />
                           ) : (
-                            <MaterialIcons name="volume-up" size={18} color="#ffffff" />
+                            <MaterialIcons name="volume-up" size={18} color={t.palette.onPrimary} />
                           )}
                         </PressableScale>
                       </View>
@@ -852,7 +866,7 @@ const styles = StyleSheet.create({
   transcript: { gap: 14 },
   bubbleWrap: { maxWidth: "88%", overflow: "hidden" },
   bubble: { padding: 14 },
-  meText: { color: "#ffffff", fontSize: 15, lineHeight: 22, fontWeight: "600" },
+  meText: { fontSize: 15, lineHeight: 22, fontWeight: "600" },
   bubbleTools: { flexDirection: "row", gap: 8, marginTop: 10 },
   toolBtn: { width: 34, height: 34, borderRadius: 17, alignItems: "center", justifyContent: "center" },
   practiceRow: { flexDirection: "row", gap: 10, marginTop: 14 },

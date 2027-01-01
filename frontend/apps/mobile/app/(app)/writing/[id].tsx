@@ -73,9 +73,9 @@ function FeedbackSheet({ message, onClose, t }: { message: WritingMessage | null
                 {fb.mistakes!.map((m, i) => (
                   <View key={i} style={[styles.mistake, { borderColor: t.neutral.border }]}>
                     <Text>
-                      <Text style={{ color: t.semantic.error, textDecorationLine: "line-through" }}>{m.text}</Text>
+                      <Text style={{ color: t.semanticText.error, textDecorationLine: "line-through" }}>{m.text}</Text>
                       <Text style={{ color: t.neutral.textMinor }}>{"  →  "}</Text>
-                      <Text style={{ color: t.semantic.success, fontWeight: "700" }}>{m.correction}</Text>
+                      <Text style={{ color: t.semanticText.success, fontWeight: "700" }}>{m.correction}</Text>
                     </Text>
                     {m.issue ? <Text style={{ color: t.neutral.textMinor, marginTop: 4 }}>{m.issue}</Text> : null}
                   </View>
@@ -228,7 +228,7 @@ export default function WritingSessionScreen() {
     const marks: TextMark[] = [
       ...((feedback?.corrections as { text?: string }[] | undefined) ?? []).map((c) => ({
         text: c.text || "",
-        color: t.semantic.error,
+        color: t.semanticText.error,
         tint: t.alpha(t.semantic.error, 0.14),
       })),
       ...highlights.map((h) => ({ text: h.text, color: t.neutral.text, tint: t.primaryAlpha(0.16) })),
@@ -283,11 +283,12 @@ export default function WritingSessionScreen() {
 
   const messages = data.messages ?? [];
   const canSend = input.trim().length > 0 && !sendMutation.isPending;
-  const marks: TextMark[] = highlights.map((h) => ({
-    text: h.text,
-    color: t.neutral.text,
-    tint: t.primaryAlpha(0.16),
-  }));
+  const marksFor = (onGradient: boolean): TextMark[] =>
+    highlights.map((h) =>
+      onGradient
+        ? { text: h.text, color: t.palette.onPrimary, tint: t.alpha(t.palette.onPrimary, 0.28) }
+        : { text: h.text, color: t.neutral.text, tint: t.primaryAlpha(0.16) }
+    );
 
   const renderBubble = ({ item }: { item: WritingMessage }) => {
     const isMe = item.role === "user";
@@ -300,9 +301,9 @@ export default function WritingSessionScreen() {
             <GradientSurface style={[styles.bubble, styles.meBubble, { borderRadius: t.radii.lg }]}>
               <MarkedText
                 text={item.text || ""}
-                marks={marks}
+                marks={marksFor(true)}
                 onWordPress={(w) => openVocab(w, item.text)}
-                style={styles.meText}
+                style={[styles.meText, { color: t.palette.onPrimary }]}
               />
             </GradientSurface>
           </PressableScale>
@@ -330,7 +331,7 @@ export default function WritingSessionScreen() {
         >
           <MarkedText
             text={item.text || ""}
-            marks={marks}
+            marks={marksFor(false)}
             onWordPress={(w) => openVocab(w, item.text)}
             style={{ color: t.neutral.text, fontSize: t.type["15"], lineHeight: 22 }}
           />
@@ -413,7 +414,7 @@ export default function WritingSessionScreen() {
       {sendMutation.isError ? (
         <View style={[styles.errorBox, { backgroundColor: t.alpha(t.semantic.error, 0.12) }]}>
           <MaterialIcons name="error-outline" size={16} color={t.semantic.error} />
-          <Text style={{ color: t.semantic.error, flex: 1 }}>Could not send your message.</Text>
+          <Text style={{ color: t.semanticText.error, flex: 1 }}>Could not send your message.</Text>
           <PressableScale onPress={() => canSend && sendMutation.mutate(input)}>
             <Text style={{ color: t.palette.primary, fontWeight: "700" }}>Retry</Text>
           </PressableScale>
@@ -481,7 +482,7 @@ const styles = StyleSheet.create({
   bubble: { padding: 14, maxWidth: "88%" },
   meBubble: { overflow: "hidden" },
   coachBubble: { borderWidth: 1 },
-  meText: { color: "#ffffff", fontSize: 15, lineHeight: 22, fontWeight: "600" },
+  meText: { fontSize: 15, lineHeight: 22, fontWeight: "600" },
   listenBtn: { width: 28, height: 28, borderRadius: 14, alignItems: "center", justifyContent: "center", marginTop: 8 },
   errorBox: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 16, paddingVertical: 10 },
   inputBar: {

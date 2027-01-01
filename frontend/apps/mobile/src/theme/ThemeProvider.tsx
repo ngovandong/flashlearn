@@ -1,5 +1,6 @@
 import React, {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useMemo,
@@ -75,26 +76,26 @@ export function AppThemeProvider({ children }: { children: React.ReactNode }) {
     })();
   }, []);
 
-  const setMode = (next: ThemeMode) => {
+  const setMode = useCallback((next: ThemeMode) => {
     setModeState(next);
     AsyncStorage.setItem(MODE_KEY, next).catch(() => {});
-  };
+  }, []);
 
-  const setPalette = (next: string) => {
+  const setPalette = useCallback((next: string) => {
     setPaletteState(next);
     AsyncStorage.setItem(PALETTE_KEY, next).catch(() => {});
-  };
+  }, []);
 
-  const setSurface = (next: ThemeSurface) => {
+  const setSurface = useCallback((next: ThemeSurface) => {
     setSurfaceState(next);
     AsyncStorage.setItem(SURFACE_KEY, next).catch(() => {});
-  };
+  }, []);
 
-  const setDesign = (next: string) => {
+  const setDesign = useCallback((next: string) => {
     const resolved = resolveDesign(next);
     setDesignState(resolved);
     AsyncStorage.setItem(DESIGN_KEY, resolved).catch(() => {});
-  };
+  }, []);
 
   const resolvedMode = resolveMode(mode, system === "dark");
 
@@ -120,7 +121,7 @@ export function AppThemeProvider({ children }: { children: React.ReactNode }) {
       setSurface,
       setDesign,
     }),
-    [mode, palette, surface, design, resolvedMode]
+    [mode, palette, surface, design, resolvedMode, setMode, setPalette, setSurface, setDesign]
   );
 
   return (

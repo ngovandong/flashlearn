@@ -408,7 +408,7 @@ export default function SpeakingScreen() {
             {generateMutation.isPending ? "Assembling dialogue…" : "Generate conversation"}
           </Button>
           {generateMutation.isError ? (
-            <Text variant="bodySmall" style={{ color: t.semantic.error, marginTop: 8, textAlign: "center" }}>
+            <Text variant="bodySmall" style={{ color: t.semanticText.error, marginTop: 8, textAlign: "center" }}>
               Could not generate a conversation. Please try again.
             </Text>
           ) : null}

@@ -230,12 +230,14 @@ function StageFigure({
   active,
   dim,
   primary,
+  onPrimary,
 }: {
   name?: string;
   images?: Record<string, string>;
   active: boolean;
   dim: boolean;
   primary: string;
+  onPrimary: string;
 }) {
   const [failed, setFailed] = useState(false);
   const stored = images && Object.keys(images).length > 0;
@@ -267,7 +269,10 @@ function StageFigure({
         )}
       </View>
       <View style={[styles.figureName, active && { backgroundColor: primary }]}>
-        <Text numberOfLines={1} style={styles.figureNameText}>
+        <Text
+          numberOfLines={1}
+          style={[styles.figureNameText, active ? { color: onPrimary } : undefined]}
+        >
           {name}
         </Text>
       </View>
@@ -890,6 +895,7 @@ export default function CourseLessonScreen() {
                   active={activeSpeaker === c.name}
                   dim={!!activeSpeaker && activeSpeaker !== c.name}
                   primary={t.palette.primary}
+                  onPrimary={t.palette.onPrimary}
                 />
               ))}
             </View>

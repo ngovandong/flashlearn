@@ -77,5 +77,5 @@ const styles = StyleSheet.create({
     minHeight: 44,
     paddingHorizontal: 20,
   },
-  label: { color: "#ffffff", fontWeight: "800", fontSize: 16 },
+  label: { fontWeight: "800", fontSize: 16 },
 });

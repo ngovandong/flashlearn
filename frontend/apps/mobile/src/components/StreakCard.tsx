@@ -17,14 +17,14 @@ export function StreakCard() {
       style={[styles.card, { borderRadius: t.radii.lg }, t.shadowStrong]}
     >
       <View style={styles.row}>
-        <View style={styles.iconWrap}>
-          <MaterialIcons name="local-fire-department" size={28} color="#ffffff" />
+        <View style={[styles.iconWrap, { backgroundColor: t.alpha(t.palette.onPrimary, 0.22) }]}>
+          <MaterialIcons name="local-fire-department" size={28} color={t.palette.onPrimary} />
         </View>
         <View style={styles.text}>
-          <Text variant="headlineSmall" style={styles.streak}>
+          <Text variant="headlineSmall" style={[styles.streak, { color: t.palette.onPrimary }]}>
             {isLoading ? "…" : `${streak}-day streak`}
           </Text>
-          <Text variant="bodyMedium" style={styles.sub}>
+          <Text variant="bodyMedium" style={[styles.sub, { color: t.alpha(t.palette.onPrimary, 0.9) }]}>
             {studiedToday
               ? "You've studied today — keep it going!"
               : "Study something today to extend your streak."}
@@ -44,9 +44,8 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(255, 255, 255, 0.22)",
   },
   text: { flex: 1 },
-  streak: { color: "#ffffff", fontWeight: "800" },
-  sub: { color: "rgba(255, 255, 255, 0.9)", marginTop: 2 },
+  streak: { fontWeight: "800" },
+  sub: { marginTop: 2 },
 });

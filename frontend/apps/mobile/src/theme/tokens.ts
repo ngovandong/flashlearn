@@ -1,6 +1,14 @@
 import { useMemo } from "react";
 import { Easing, Platform, type EasingFunction, type ViewStyle } from "react-native";
-import { hexToRgb, resolveTheme, rgbTriplet, type Neutral, type Palette } from "@flashlearn/core";
+import {
+  getSemanticText,
+  hexToRgb,
+  resolveTheme,
+  rgbTriplet,
+  type Neutral,
+  type Palette,
+  type SemanticTextColors,
+} from "@flashlearn/core";
 import { useAppTheme } from "@/theme/ThemeProvider";
 
 /**
@@ -115,6 +123,8 @@ export interface Tokens {
   shadowStrong: ViewStyle;
   /** Static semantic feedback colours (correct/wrong/warning never re-theme). */
   semantic: { error: string; success: string; warning: string };
+  /** Mode-aware semantic text colours with AA contrast on surfaces. */
+  semanticText: SemanticTextColors;
   /** rgba() helper for the current palette primary. */
   primaryAlpha: (a: number) => string;
   /** Resolve a colorful tile pairing for a feature icon key. */
@@ -228,6 +238,7 @@ export function useTokens(): Tokens {
       shadow: makeShadow(resolvedMode, false, theme.native.elevation),
       shadowStrong: makeShadow(resolvedMode, true, theme.native.elevation),
       semantic: { error: "#e5484d", success: "#2e9e6b", warning: "#e0992f" },
+      semanticText: getSemanticText(resolvedMode),
       primaryAlpha: (a: number) => `rgba(${primaryRgb}, ${a})`,
       feature,
       alpha,

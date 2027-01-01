@@ -6,7 +6,6 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import { Slot } from "expo-router";
-import { useFonts } from "expo-font";
 import { store } from "@/store";
 import { queryClient } from "@/query/queryClient";
 import { AppThemeProvider } from "@/theme/ThemeProvider";
@@ -16,24 +15,9 @@ import { initSentry, Sentry } from "@/config/sentry";
 initSentry();
 
 function RootLayout() {
-  // Self-hosted open font substitutes for design faces (Inter / Newsreader
-  // for Midnight; Rubik / Space Grotesk for Sentry).
-  // Registered under their family names; designs opt in via fontFamily tokens.
-  const [fontsLoaded] = useFonts({
-    Inter: require("../assets/fonts/Inter-Regular.ttf"),
-    "Inter-Medium": require("../assets/fonts/Inter-Medium.ttf"),
-    "Inter-SemiBold": require("../assets/fonts/Inter-SemiBold.ttf"),
-    "Inter-Bold": require("../assets/fonts/Inter-Bold.ttf"),
-    Newsreader: require("../assets/fonts/Newsreader-Regular.ttf"),
-    "Newsreader-Medium": require("../assets/fonts/Newsreader-Medium.ttf"),
-    Rubik: require("../assets/fonts/Rubik-Regular.ttf"),
-    "Rubik-Medium": require("../assets/fonts/Rubik-Medium.ttf"),
-    "Rubik-SemiBold": require("../assets/fonts/Rubik-SemiBold.ttf"),
-    "Rubik-Bold": require("../assets/fonts/Rubik-Bold.ttf"),
-    SpaceGrotesk: require("../assets/fonts/SpaceGrotesk-Medium.ttf"),
-    "SpaceGrotesk-Bold": require("../assets/fonts/SpaceGrotesk-Bold.ttf"),
-  });
-  if (!fontsLoaded) return null;
+  // Design fonts (Inter / Newsreader, Rubik / Space Grotesk) are embedded at
+  // build time by the expo-font config plugin in app.json, so startup never
+  // blocks on (or gets stuck behind) a runtime font load.
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <ReduxProvider store={store}>

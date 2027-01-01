@@ -182,9 +182,13 @@ export default function SettingsScreen() {
   });
 
   const confirmApplyToAll = () => {
+    const hidesPaletteOrSurface = !designMeta.supports.palettes || !designMeta.supports.surfaces;
     Alert.alert(
       "Apply this theme to all users?",
-      "This overwrites the design, color mode, palette, and surface of every user with the appearance selected above. It runs in the background — users will pick up the new theme the next time they open the app.",
+      "This overwrites the design, color mode, palette, and surface of every user with the appearance selected above. It runs in the background — users will pick up the new theme the next time they open the app." +
+        (hidesPaletteOrSurface
+          ? " This also replaces each user's saved Classic color theme and surface style with yours."
+          : ""),
       [
         { text: "Cancel", style: "cancel" },
         {
@@ -296,7 +300,6 @@ export default function SettingsScreen() {
                 label={
                   overrideMutation.isPending ? "Queuing…" : "Apply this theme to all users"
                 }
-                variant="secondary"
                 icon="group"
                 disabled={overrideMutation.isPending}
                 onPress={confirmApplyToAll}
@@ -379,7 +382,7 @@ export default function SettingsScreen() {
           <Text variant="titleMedium" style={[styles.cardTitle, { color: t.neutral.text }]}>
             Account
           </Text>
-          <AppButton label="Log out" variant="secondary" icon="logout" onPress={handleLogout} />
+          <AppButton label="Log out" icon="logout" onPress={handleLogout} />
         </AppCard>
       </ScrollView>
 
