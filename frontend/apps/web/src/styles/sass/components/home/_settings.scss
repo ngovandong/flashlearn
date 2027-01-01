@@ -297,6 +297,38 @@
                 box-shadow: 0 0 0 1px $main-purple inset;
             }
         }
+
+        .admin-theme-override {
+            &__btn {
+                font: inherit;
+                padding: 0.75rem 1.25rem;
+                border-radius: $radius-md;
+                border: 1px solid $border-color;
+                background-color: $surface;
+                color: $main-text-color;
+                font-weight: 600;
+                font-size: $fs-13;
+                cursor: pointer;
+                transition:
+                    border-color 0.18s $ease,
+                    color 0.18s $ease,
+                    background-color 0.18s $ease;
+
+                &:hover:not(:disabled) {
+                    border-color: $hover-purple;
+                    color: $main-purple;
+                }
+
+                &:disabled {
+                    opacity: 0.6;
+                    cursor: default;
+                }
+
+                @media (max-width: 600px) {
+                    width: 100%;
+                }
+            }
+        }
     }
 
     .settings-footer {

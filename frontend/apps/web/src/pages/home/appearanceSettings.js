@@ -1,9 +1,23 @@
-import React from "react";
+import React, { useState } from "react";
+import {
+  Alert,
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
+  Snackbar,
+} from "@mui/material";
 import LightModeOutlinedIcon from "@mui/icons-material/LightModeOutlined";
 import DarkModeOutlinedIcon from "@mui/icons-material/DarkModeOutlined";
 import SettingsBrightnessOutlinedIcon from "@mui/icons-material/SettingsBrightnessOutlined";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
+import { useSelector } from "react-redux";
 import { useAppTheme } from "@app/themeContext";
+import { selectUser } from "@app/store/authSlice";
+import { userSettingService } from "@api-services/userSettingService";
+import { getFirstError } from "@utils/errorHandler";
 import { CATEGORY_ORDER, DESIGN_META, PALETTE_CATEGORIES, SURFACE_META } from "@constants/themes";
 
 const MODE_OPTIONS = [
@@ -61,6 +75,37 @@ function PaletteSwatch({ palette, selected, onSelect }) {
 function AppearanceSettings() {
   const { mode, palette, surface, design, designMeta, setMode, setPalette, setSurface, setDesign } =
     useAppTheme();
+  const currentUser = useSelector(selectUser);
+  const isAdmin = !!currentUser?.is_superuser;
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [applying, setApplying] = useState(false);
+  const [banner, setBanner] = useState(null);
+
+  // Admin-only: push the appearance selected above to every user. The server
+  // queues a background job (202), so this resolves as soon as the job is
+  // queued rather than waiting for the whole user base to be updated.
+  const handleApplyToAllUsers = async () => {
+    setConfirmOpen(false);
+    setApplying(true);
+    const res = await userSettingService.applyThemeToAllUsers({
+      theme_design: design,
+      theme_mode: mode,
+      theme_palette: palette,
+      theme_surface: surface,
+    });
+    setApplying(false);
+    if (!res.error) {
+      const total = res.data?.total_users;
+      setBanner({
+        severity: "success",
+        message: total
+          ? `Applying this theme to all ${total} users in the background. It may take a moment to reach everyone.`
+          : "Applying this theme to all users in the background.",
+      });
+    } else {
+      setBanner({ severity: "error", message: getFirstError(res.error) });
+    }
+  };
 
   return (
     <div className="settings-card appearance-card" data-tour="settings-appearance">
@@ -159,6 +204,59 @@ function AppearanceSettings() {
           </div>
         </>
       ) : null}
+
+      {isAdmin ? (
+        <>
+          <hr className="settings-divider" />
+
+          <div className="settings-field admin-theme-override">
+            <label>Admin override</label>
+            <small className="appearance-hint">
+              Apply the appearance selected above to every user. This runs in the background, so
+              it can reach a large user base without timing out. Users can change their own
+              appearance afterwards.
+            </small>
+            <button
+              type="button"
+              className="admin-theme-override__btn"
+              onClick={() => setConfirmOpen(true)}
+              disabled={applying}
+            >
+              {applying ? "Queuing…" : "Apply this theme to all users"}
+            </button>
+          </div>
+        </>
+      ) : null}
+
+      <Dialog open={confirmOpen} onClose={() => setConfirmOpen(false)}>
+        <DialogTitle>Apply this theme to all users?</DialogTitle>
+        <DialogContent>
+          <DialogContentText>
+            This overwrites the design, color mode, palette, and surface of every user with the
+            appearance you have selected above. It runs in the background — users will pick up the
+            new theme the next time they load the app.
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setConfirmOpen(false)}>Cancel</Button>
+          <Button onClick={handleApplyToAllUsers} autoFocus>
+            Apply to all users
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      <Snackbar
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+        open={banner != null}
+        autoHideDuration={6000}
+        onClose={() => setBanner(null)}
+      >
+        {banner ? (
+          <Alert onClose={() => setBanner(null)} severity={banner.severity}>
+            {banner.message}
+          </Alert>
+        ) : undefined}
+      </Snackbar>
     </div>
   );
 }

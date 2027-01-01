@@ -13,6 +13,11 @@ class UserSettingService extends BaseService {
     return this.request.patch(this.action("my_settings"), data);
   };
 
+  // Admin-only: queue a background job applying this appearance to every user.
+  applyThemeToAllUsers = (theme) => {
+    return this.request.post(this.action("apply_theme_to_all_users"), theme);
+  };
+
   getLearningStreak = () => {
     return this.request.get(this.action("learning_streak"));
   };

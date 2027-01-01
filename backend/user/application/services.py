@@ -3,8 +3,9 @@ from typing import Any
 
 from django.db import transaction
 
-from backend.shared.application.exceptions import ValidationError
+from backend.shared.application.exceptions import PermissionDeniedError, ValidationError
 from backend.shared.infrastructure.cache import default_cache
+from backend.tasks.user import apply_theme_to_all_users as apply_theme_to_all_users_task
 from backend.tasks.user import setup_new_user as setup_new_user_task
 from backend.user.infrastructure.repository import UserRepository
 from backend.utils.dispatch import dispatch
@@ -65,6 +66,48 @@ class UserService:
 
     def update_settings(self, user, settings_dict):
         return {s.key: s.value for s in self._user_repo.update_settings(user, settings_dict)}
+
+    # The only setting keys an admin theme override may push to every user.
+    THEME_SETTING_KEYS = ("theme_design", "theme_mode", "theme_palette", "theme_surface")
+
+    def _normalize_theme_override(self, theme_settings):
+        if not isinstance(theme_settings, dict):
+            raise ValidationError("Theme settings must be an object.")
+        normalized = {}
+        for key in self.THEME_SETTING_KEYS:
+            if key not in theme_settings:
+                continue
+            value = theme_settings[key]
+            if not isinstance(value, str) or not value.strip() or len(value) > 64:
+                raise ValidationError(f"Invalid value for {key}.")
+            normalized[key] = value.strip()
+        if not normalized:
+            raise ValidationError("Provide at least one theme setting to apply.")
+        return normalized
+
+    def request_theme_override_for_all_users(self, admin_user, theme_settings):
+        """Admin-only: queue a background job applying a theme to all users.
+
+        Returns ``queued`` immediately (HTTP 202 at the view) so pushing the
+        theme to a large user base never blocks on request timeout. Users
+        keep ownership of the result afterwards — nothing locks them out of
+        changing their own appearance later.
+        """
+        if not getattr(admin_user, "is_superuser", False):
+            raise PermissionDeniedError("Only admins can apply a theme to all users.")
+        normalized = self._normalize_theme_override(theme_settings)
+        total_users = self._user_repo.count_users()
+        dispatch(apply_theme_to_all_users_task, normalized)
+        return {
+            "status": "queued",
+            "total_users": total_users,
+            "applied_keys": sorted(normalized),
+        }
+
+    def apply_theme_to_all_users(self, theme_settings):
+        """The background work itself: write the theme to every user's settings."""
+        normalized = self._normalize_theme_override(theme_settings)
+        return self._user_repo.apply_settings_to_all_users(normalized)
 
     def change_password(self, user, old_password, new_password):
         if not user.check_password(old_password):

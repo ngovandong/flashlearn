@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ScrollView, StyleSheet, View, Pressable } from "react-native";
+import { Alert, ScrollView, StyleSheet, View, Pressable } from "react-native";
 import {
   Button,
   SegmentedButtons,
@@ -20,8 +20,8 @@ import {
 } from "@flashlearn/core";
 import { userSettingsApi, type UserSettings } from "@/api/services";
 import { useAppTheme } from "@/theme/ThemeProvider";
-import { useAppDispatch } from "@/store/hooks";
-import { logoutUser } from "@/store/authSlice";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { logoutUser, selectUser } from "@/store/authSlice";
 import { AppCard } from "@/components/ui/AppCard";
 import { AppButton } from "@/components/ui/AppButton";
 import { GradientButton } from "@/components/ui/GradientButton";
@@ -86,6 +86,8 @@ export default function SettingsScreen() {
   const { mode, palette, surface, design, designMeta, setMode, setPalette, setSurface, setDesign } =
     useAppTheme();
   const dispatch = useAppDispatch();
+  const currentUser = useAppSelector(selectUser);
+  const isAdmin = !!currentUser?.is_superuser;
   const queryClient = useQueryClient();
   const assistant = useAssistantPrefs();
   const assistantSnoozed =
@@ -157,6 +159,41 @@ export default function SettingsScreen() {
   const handleDesign = (id: string) => {
     setDesign(id);
     persistTheme({ theme_design: id });
+  };
+
+  // Admin-only: push the appearance selected above to every user. The server
+  // queues a background job (202), so this resolves as soon as the job is
+  // queued rather than waiting for the whole user base to be updated.
+  const overrideMutation = useMutation({
+    mutationFn: () =>
+      userSettingsApi.overrideThemeForAllUsers({
+        theme_design: design,
+        theme_mode: mode,
+        theme_palette: palette,
+        theme_surface: surface,
+      }),
+    onSuccess: (res) =>
+      setSnack(
+        res.total_users
+          ? `Applying this theme to all ${res.total_users} users in the background…`
+          : "Applying this theme to all users in the background…"
+      ),
+    onError: () => setSnack("Couldn't apply theme to all users"),
+  });
+
+  const confirmApplyToAll = () => {
+    Alert.alert(
+      "Apply this theme to all users?",
+      "This overwrites the design, color mode, palette, and surface of every user with the appearance selected above. It runs in the background — users will pick up the new theme the next time they open the app.",
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Apply to all users",
+          style: "destructive",
+          onPress: () => overrideMutation.mutate(),
+        },
+      ]
+    );
   };
 
   const handleLogout = () => {
@@ -240,6 +277,31 @@ export default function SettingsScreen() {
             </View>
           ))}
             </>
+          ) : null}
+
+          {isAdmin ? (
+            <View>
+              <Text variant="bodySmall" style={{ color: t.neutral.textMinor, marginTop: 14 }}>
+                Admin override
+              </Text>
+              <Text
+                variant="bodySmall"
+                style={{ color: t.neutral.textMuted, marginTop: 2, marginBottom: 10 }}
+              >
+                Apply the appearance selected above to every user. This runs in the background, so
+                it can reach a large user base without timing out. Users can change their own
+                appearance afterwards.
+              </Text>
+              <AppButton
+                label={
+                  overrideMutation.isPending ? "Queuing…" : "Apply this theme to all users"
+                }
+                variant="secondary"
+                icon="group"
+                disabled={overrideMutation.isPending}
+                onPress={confirmApplyToAll}
+              />
+            </View>
           ) : null}
         </AppCard>
 

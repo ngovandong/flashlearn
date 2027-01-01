@@ -88,6 +88,19 @@ export interface UserSettings {
   [key: string]: unknown;
 }
 
+export interface ThemeOverridePayload {
+  theme_design?: string;
+  theme_mode?: string;
+  theme_palette?: string;
+  theme_surface?: string;
+}
+
+export interface ThemeOverrideResult {
+  status: string;
+  total_users: number;
+  applied_keys: string[];
+}
+
 export function createUserSettingsApi(client: AxiosInstance) {
   return {
     async getSettings(): Promise<UserSettings> {
@@ -98,6 +111,18 @@ export function createUserSettingsApi(client: AxiosInstance) {
     async updateSettings(data: Partial<UserSettings>): Promise<UserSettings> {
       return unwrapResponse<UserSettings>(
         await client.patch<UserSettings>("users/my_settings/", data)
+      );
+    },
+    /**
+     * Admin-only: queue a background job applying this appearance to every
+     * user. Resolves as soon as the job is queued (202) — the mass write
+     * itself happens on the server worker.
+     */
+    async overrideThemeForAllUsers(
+      theme: ThemeOverridePayload
+    ): Promise<ThemeOverrideResult> {
+      return unwrapResponse<ThemeOverrideResult>(
+        await client.post<ThemeOverrideResult>("users/apply_theme_to_all_users/", theme)
       );
     },
     async getLearningStreak(): Promise<LearningStreak> {

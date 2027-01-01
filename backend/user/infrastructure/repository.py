@@ -1,6 +1,7 @@
 import logging
 
 from django.db import transaction
+from django.utils import timezone
 
 from backend.constants import DEFAULT_USER_SETTINGS
 from backend.models import Deck, User, UserSetting
@@ -95,3 +96,48 @@ class UserRepository:
         for key, value in settings_dict.items():
             UserSetting.objects.update_or_create(user=user, key=key, defaults={"value": value})
         return UserSetting.objects.filter(user=user)
+
+    @staticmethod
+    def count_users():
+        return User.objects.count()
+
+    @staticmethod
+    def apply_settings_to_all_users(settings_dict, batch_size=500):
+        """Write the same settings values for every user, in keyset batches.
+
+        Runs in a background task (see ``UserService.request_theme_override...``)
+        so a large user base never hits a request timeout. Each batch updates
+        existing rows with one ``UPDATE`` per key and bulk-creates the rows
+        users are missing, all inside a single transaction. Returns the
+        number of users processed. Safe to re-run: writes are idempotent.
+        """
+        total = 0
+        last_id = None
+        while True:
+            batch_qs = User.objects.order_by("pk").values_list("pk", flat=True)
+            if last_id is not None:
+                batch_qs = batch_qs.filter(pk__gt=last_id)
+            batch_ids = list(batch_qs[:batch_size])
+            if not batch_ids:
+                break
+            last_id = batch_ids[-1]
+            total += len(batch_ids)
+            with transaction.atomic():
+                now = timezone.now()
+                for key, value in settings_dict.items():
+                    UserSetting.objects.filter(user_id__in=batch_ids, key=key).update(
+                        value=value,
+                        updated_at=now,
+                    )
+                    existing_ids = set(
+                        UserSetting.objects.filter(user_id__in=batch_ids, key=key).values_list("user_id", flat=True)
+                    )
+                    missing = [
+                        UserSetting(user_id=user_id, key=key, value=value, created_at=now, updated_at=now)
+                        for user_id in batch_ids
+                        if user_id not in existing_ids
+                    ]
+                    if missing:
+                        UserSetting.objects.bulk_create(missing)
+        logger.info("Applied settings %s to %s users", list(settings_dict), total)
+        return total

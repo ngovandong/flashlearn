@@ -31,3 +31,18 @@ def setup_new_user(
         send_welcome_email_task(user.name, user.email)
 
     logger.info("Setup complete for user %s", user.email)
+
+
+def apply_theme_to_all_users(theme_settings: dict) -> None:
+    """
+    Admin theme override: write ``theme_settings`` (theme_design / theme_mode /
+    theme_palette / theme_surface) into every user's settings, in batches.
+
+    Dispatched by ``UserService.request_theme_override_for_all_users`` so the
+    mass write runs on the RQ worker instead of timing out the admin's
+    request when the user base is large.
+    """
+    from ..services import user_service
+
+    updated = user_service.apply_theme_to_all_users(theme_settings)
+    logger.info("Theme override %s applied to %s users", theme_settings, updated)
