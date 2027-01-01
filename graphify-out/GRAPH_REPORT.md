@@ -1,16 +1,16 @@
 # Graph Report - flashlearn  (2027-01-01)
 
 ## Corpus Check
-- 823 files · ~328,375 words
+- 823 files · ~328,462 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 4060 nodes · 4710 edges · 801 communities (542 shown, 259 thin omitted)
-- Extraction: 88% EXTRACTED · 12% INFERRED · 0% AMBIGUOUS · INFERRED: 563 edges (avg confidence: 0.5)
+- 3877 nodes · 4669 edges · 801 communities (549 shown, 252 thin omitted)
+- Extraction: 83% EXTRACTED · 17% INFERRED · 0% AMBIGUOUS · INFERRED: 790 edges (avg confidence: 0.5)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `15ce9713`
+- Built from commit: `0bbccdf4`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -43,7 +43,6 @@
 - [[_COMMUNITY_Community 27|Community 27]]
 - [[_COMMUNITY_Community 28|Community 28]]
 - [[_COMMUNITY_Community 29|Community 29]]
-- [[_COMMUNITY_Community 30|Community 30]]
 - [[_COMMUNITY_Community 31|Community 31]]
 - [[_COMMUNITY_Community 32|Community 32]]
 - [[_COMMUNITY_Community 33|Community 33]]
@@ -98,7 +97,6 @@
 - [[_COMMUNITY_Community 83|Community 83]]
 - [[_COMMUNITY_Community 84|Community 84]]
 - [[_COMMUNITY_Community 85|Community 85]]
-- [[_COMMUNITY_Community 87|Community 87]]
 - [[_COMMUNITY_Community 88|Community 88]]
 - [[_COMMUNITY_Community 90|Community 90]]
 - [[_COMMUNITY_Community 91|Community 91]]
@@ -108,7 +106,6 @@
 - [[_COMMUNITY_Community 95|Community 95]]
 - [[_COMMUNITY_Community 96|Community 96]]
 - [[_COMMUNITY_Community 97|Community 97]]
-- [[_COMMUNITY_Community 98|Community 98]]
 - [[_COMMUNITY_Community 99|Community 99]]
 - [[_COMMUNITY_Community 100|Community 100]]
 - [[_COMMUNITY_Community 102|Community 102]]
@@ -154,7 +151,6 @@
 - [[_COMMUNITY_Community 155|Community 155]]
 - [[_COMMUNITY_Community 156|Community 156]]
 - [[_COMMUNITY_Community 158|Community 158]]
-- [[_COMMUNITY_Community 161|Community 161]]
 - [[_COMMUNITY_Community 162|Community 162]]
 - [[_COMMUNITY_Community 166|Community 166]]
 - [[_COMMUNITY_Community 167|Community 167]]
@@ -184,11 +180,9 @@
 - [[_COMMUNITY_Community 201|Community 201]]
 - [[_COMMUNITY_Community 205|Community 205]]
 - [[_COMMUNITY_Community 207|Community 207]]
-- [[_COMMUNITY_Community 209|Community 209]]
 - [[_COMMUNITY_Community 212|Community 212]]
 - [[_COMMUNITY_Community 215|Community 215]]
 - [[_COMMUNITY_Community 219|Community 219]]
-- [[_COMMUNITY_Community 221|Community 221]]
 - [[_COMMUNITY_Community 222|Community 222]]
 - [[_COMMUNITY_Community 223|Community 223]]
 - [[_COMMUNITY_Community 224|Community 224]]
@@ -198,12 +192,9 @@
 - [[_COMMUNITY_Community 228|Community 228]]
 - [[_COMMUNITY_Community 229|Community 229]]
 - [[_COMMUNITY_Community 230|Community 230]]
-- [[_COMMUNITY_Community 238|Community 238]]
 - [[_COMMUNITY_Community 240|Community 240]]
 - [[_COMMUNITY_Community 241|Community 241]]
 - [[_COMMUNITY_Community 242|Community 242]]
-- [[_COMMUNITY_Community 245|Community 245]]
-- [[_COMMUNITY_Community 247|Community 247]]
 - [[_COMMUNITY_Community 248|Community 248]]
 - [[_COMMUNITY_Community 249|Community 249]]
 - [[_COMMUNITY_Community 250|Community 250]]
@@ -216,13 +207,6 @@
 - [[_COMMUNITY_Community 262|Community 262]]
 - [[_COMMUNITY_Community 263|Community 263]]
 - [[_COMMUNITY_Community 265|Community 265]]
-- [[_COMMUNITY_Community 278|Community 278]]
-- [[_COMMUNITY_Community 279|Community 279]]
-- [[_COMMUNITY_Community 298|Community 298]]
-- [[_COMMUNITY_Community 320|Community 320]]
-- [[_COMMUNITY_Community 366|Community 366]]
-- [[_COMMUNITY_Community 399|Community 399]]
-- [[_COMMUNITY_Community 401|Community 401]]
 - [[_COMMUNITY_Community 403|Community 403]]
 - [[_COMMUNITY_Community 404|Community 404]]
 - [[_COMMUNITY_Community 405|Community 405]]
@@ -279,12 +263,6 @@
 - [[_COMMUNITY_Community 457|Community 457]]
 - [[_COMMUNITY_Community 459|Community 459]]
 - [[_COMMUNITY_Community 462|Community 462]]
-- [[_COMMUNITY_Community 472|Community 472]]
-- [[_COMMUNITY_Community 473|Community 473]]
-- [[_COMMUNITY_Community 489|Community 489]]
-- [[_COMMUNITY_Community 512|Community 512]]
-- [[_COMMUNITY_Community 526|Community 526]]
-- [[_COMMUNITY_Community 531|Community 531]]
 - [[_COMMUNITY_Community 546|Community 546]]
 - [[_COMMUNITY_Community 551|Community 551]]
 - [[_COMMUNITY_Community 552|Community 552]]
@@ -394,9 +372,9 @@
 - [[_COMMUNITY_Community 745|Community 745]]
 - [[_COMMUNITY_Community 746|Community 746]]
 - [[_COMMUNITY_Community 747|Community 747]]
-- [[_COMMUNITY_Community 748|Community 748]]
 - [[_COMMUNITY_Community 749|Community 749]]
 - [[_COMMUNITY_Community 750|Community 750]]
+- [[_COMMUNITY_Community 751|Community 751]]
 - [[_COMMUNITY_Community 752|Community 752]]
 - [[_COMMUNITY_Community 753|Community 753]]
 - [[_COMMUNITY_Community 754|Community 754]]
@@ -422,16 +400,19 @@
 - [[_COMMUNITY_Community 774|Community 774]]
 - [[_COMMUNITY_Community 775|Community 775]]
 - [[_COMMUNITY_Community 776|Community 776]]
-- [[_COMMUNITY_Community 777|Community 777]]
 - [[_COMMUNITY_Community 778|Community 778]]
 - [[_COMMUNITY_Community 779|Community 779]]
 - [[_COMMUNITY_Community 780|Community 780]]
+- [[_COMMUNITY_Community 781|Community 781]]
+- [[_COMMUNITY_Community 782|Community 782]]
+- [[_COMMUNITY_Community 783|Community 783]]
 - [[_COMMUNITY_Community 784|Community 784]]
 - [[_COMMUNITY_Community 785|Community 785]]
 - [[_COMMUNITY_Community 786|Community 786]]
 - [[_COMMUNITY_Community 787|Community 787]]
 - [[_COMMUNITY_Community 788|Community 788]]
 - [[_COMMUNITY_Community 789|Community 789]]
+- [[_COMMUNITY_Community 790|Community 790]]
 - [[_COMMUNITY_Community 791|Community 791]]
 - [[_COMMUNITY_Community 792|Community 792]]
 - [[_COMMUNITY_Community 793|Community 793]]
@@ -439,24 +420,25 @@
 - [[_COMMUNITY_Community 795|Community 795]]
 - [[_COMMUNITY_Community 796|Community 796]]
 - [[_COMMUNITY_Community 797|Community 797]]
-- [[_COMMUNITY_Community 801|Community 801]]
-- [[_COMMUNITY_Community 802|Community 802]]
-- [[_COMMUNITY_Community 803|Community 803]]
-- [[_COMMUNITY_Community 805|Community 805]]
+- [[_COMMUNITY_Community 798|Community 798]]
+- [[_COMMUNITY_Community 799|Community 799]]
+- [[_COMMUNITY_Community 800|Community 800]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `User` - 60 edges
-2. `AiProviderError` - 42 edges
-3. `CourseService` - 36 edges
-4. `Composition root — wire concrete infrastructure into application services.` - 34 edges
-5. `CourseRepository` - 29 edges
-6. `TermService` - 27 edges
-7. `RetryingHttpProvider` - 26 edges
-8. `UserService` - 25 edges
-9. `ListeningService` - 25 edges
-10. `Service layer entry point — prefer composition singletons for new code.` - 24 edges
+1. `ValidationError` - 103 edges
+2. `NotFoundError` - 76 edges
+3. `User` - 60 edges
+4. `AiProviderError` - 42 edges
+5. `CourseService` - 38 edges
+6. `Composition root — wire concrete infrastructure into application services.` - 37 edges
+7. `TermService` - 31 edges
+8. `CourseRepository` - 29 edges
+9. `ListeningService` - 27 edges
+10. `PermissionDeniedError` - 27 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `CustomTokenAuthentication` --uses--> `UserRepository`  [INFERRED]
+  core/authentication.py → backend/user/infrastructure/repository.py
 - `SQLAlchemyTableMixin` --uses--> `Meta`  [INFERRED]
   backend/shared/infrastructure/sqlalchemy/tables.py → base/models/custom_model.py
 - `SQLAlchemyTableMixin` --uses--> `Keep pre-Django 5 UUID columns compatible with MariaDB 10.7+.`  [INFERRED]
@@ -465,21 +447,23 @@
   backend/shared/infrastructure/sqlalchemy/tables.py → base/models/custom_model.py
 - `SQLAlchemyTableMixin` --uses--> `Return the first_name plus the last_name, with a space in between.`  [INFERRED]
   backend/shared/infrastructure/sqlalchemy/tables.py → base/models/custom_model.py
-- `Grammar feature orchestration service.  Coordinates the book/section/unit/exerci` --uses--> `GrammarRepository`  [INFERRED]
-  backend/grammar/application/grammar_service.py → backend/grammar/infrastructure/repository.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (801 total, 259 thin omitted)
+## Communities (801 total, 252 thin omitted)
+
+### Community 0 - "Community 0"
+Cohesion: 0.06
+Nodes (33): CourseService, Course orchestration service.  Coordinates the course catalog/content (:class:`C, Per-line generated clips for a lesson: ``[{voice, text, audio, mime_type}]``., Score a role-play sentence-by-sentence and update lesson progress.          ``se, Add, update or remove a per-user noted highlight on a lesson., Persist a listen-and-type attempt so it can be replayed on revisit.          The, Delete the given courses' content before a fresh re-crawl. User         role-pla, Delete a single course (cascading its sections + lessons).          User role-pl (+25 more)
 
 ### Community 1 - "Community 1"
 Cohesion: 0.08
-Nodes (41): AiResponseCache, make_hash(), Meta, Persistent cache of AI provider responses keyed by ``(context, request_hash)``., remember(), Course, CourseLesson, CourseSection (+33 more)
+Nodes (40): AiResponseCache, make_hash(), Meta, Persistent cache of AI provider responses keyed by ``(context, request_hash)``., remember(), Course, CourseLesson, CourseSection (+32 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.15
-Nodes (11): ABC, CursorPagination, build(), DeckSearchQuery, TermSearchQuery, LatestlCursorPagination, Generate Oxford-style fields for a term without persisting them., Numbered, searchable, sortable page of a deck's terms — powers the deck editor. (+3 more)
+Cohesion: 0.13
+Nodes (15): ABC, CursorPagination, PageNumberPagination, DeckPageNumberPagination, Numbered pages for the deck editor, so a 600-term deck is browsable by page., TermPageNumberPagination, EditableTerm, TermSearchQuery (+7 more)
 
 ### Community 3 - "Community 3"
 Cohesion: 0.12
@@ -487,31 +471,27 @@ Nodes (17): POST ``payload`` and return the decoded JSON body, retrying transien
 
 ### Community 4 - "Community 4"
 Cohesion: 0.09
-Nodes (17): SpeakingRepository, AI operations for the Speaking Coach feature.      ``ai`` handles text/JSON gene, SpeakingCoachService, _clean_active_voice(), _clean_playable_voice(), Speaking Coach orchestration service.  Coordinates the AI coach (:class:`Speakin, Run pronunciation analysis and return the raw camelCase result only.          Un, Synthesize one line (cache-first) with the selected tutor voice. (+9 more)
+Nodes (15): SpeakingRepository, _clean_active_voice(), _clean_playable_voice(), Speaking Coach orchestration service.  Coordinates the AI coach (:class:`Speakin, Run pronunciation analysis and return the raw camelCase result only.          Un, Synthesize one line (cache-first) with the selected tutor voice., Upload base64 audio bytes to the audio store; return the URL (or "")., Delete cached TTS clips nothing references any more.          The :class:`Speaki (+7 more)
 
 ### Community 6 - "Community 6"
-Cohesion: 0.08
-Nodes (10): Command, BaseCommand, Command, Command, Command, Command, Command, Command (+2 more)
+Cohesion: 0.11
+Nodes (8): Command, BaseCommand, Command, Command, Command, Command, Run the scheduler tick loop without installing signal handlers.      scheduler.r, _scheduler_loop()
 
 ### Community 7 - "Community 7"
 Cohesion: 0.15
 Nodes (6): clone_deck(), clone_deck_as(), _decks_with_term_count(), get_latest_decks(), get_my_decks(), get_my_others_deck()
 
-### Community 8 - "Community 8"
-Cohesion: 0.05
-Nodes (18): APITestCase, GoogleOAuthClient, BodyLogoutContractTest, BodyRefreshRotationContractTest, EmailLoginBodyContractTest, GoogleAudienceValidationTest, GoogleInitBodyContractTest, Contract tests for the endpoints the native (Expo) app depends on.  The mobile c (+10 more)
-
 ### Community 9 - "Community 9"
-Cohesion: 0.16
-Nodes (4): _EmptyRoles, FakeDeck, FakeUser, TermServiceUnitTest
+Cohesion: 0.09
+Nodes (5): _EmptyRoles, FakeDeck, FakeTermRepository, FakeUser, TermServiceUnitTest
 
 ### Community 10 - "Community 10"
 Cohesion: 0.08
 Nodes (13): SimpleTestCase, ImageServiceTest, _make_jpeg_bytes(), test_optimize_large_image_reduces_size(), _doc(), ImageTest, _para(), PlainTextTest (+5 more)
 
 ### Community 11 - "Community 11"
-Cohesion: 0.15
-Nodes (6): owned_terms(), remember_response(), WritingRepository, Writing Coach orchestration service.  Coordinates the AI coach (:class:`WritingC, The user's own terms that appear in a session's text.          Accepts either an, _session_texts()
+Cohesion: 0.09
+Nodes (8): owned_terms(), remember_response(), WritingRepository, Writing Coach orchestration service.  Coordinates the AI coach (:class:`WritingC, The user's own terms that appear in a session's text.          Accepts either an, Append the learner's message (with feedback) plus the tutor's reply., _session_texts(), WritingService
 
 ### Community 12 - "Community 12"
 Cohesion: 0.08
@@ -519,15 +499,15 @@ Nodes (25): add_user_to_deck(), clone_deck(), CreateDeck, deck_detail(), deck_li
 
 ### Community 13 - "Community 13"
 Cohesion: 0.09
-Nodes (20): ListeningExerciseSerializer, ListeningExerciseSummarySerializer, ListeningTopicDetailSerializer, ListeningTopicSummarySerializer, ListeningViewSet, _progress_payload(), _public_sentence(), Add, update or remove a per-user noted word/phrase on an exercise. (+12 more)
+Nodes (21): ListeningExerciseSerializer, ListeningExerciseSummarySerializer, ListeningTopicDetailSerializer, ListeningTopicSummarySerializer, ListeningViewSet, Meta, _progress_payload(), _public_sentence() (+13 more)
 
 ### Community 14 - "Community 14"
 Cohesion: 0.09
 Nodes (17): benchmark_strategies(), BingImageSearchStrategy, BSCrawler, _fetch_batch(), _fetch_from_providers(), get_preview_images(), GetImagesUrlView, GoogleImageSearchStrategy (+9 more)
 
 ### Community 15 - "Community 15"
-Cohesion: 0.04
-Nodes (48): dependencies, @10play/tentap-editor, axios, expo, expo-audio, expo-auth-session, expo-blur, expo-build-properties (+40 more)
+Cohesion: 0.07
+Nodes (12): allDictationFilled(), beginRolePlay(), checkDictation(), diffLine(), enterDictation(), evaluateDictation(), finishRolePlay(), hydrateDictation() (+4 more)
 
 ### Community 16 - "Community 16"
 Cohesion: 0.09
@@ -538,8 +518,8 @@ Cohesion: 0.08
 Nodes (11): AiTextPort, AudioStoragePort, CachePort, ImageStoragePort, OAuthPort, Provider-agnostic text-to-speech port.      Implementations talk to a concrete T, Provider-agnostic machine-translation port.      Implementations return the tran, Provider-agnostic text/JSON generation port.      Implementations talk to a conc (+3 more)
 
 ### Community 18 - "Community 18"
-Cohesion: 0.17
-Nodes (9): Command, humanize_block(), _lesson_key(), make_session(), Import the freeCodeCamp English-for-Developers courses into our Course models., Ordered list of lessons to import: each dialogue with its follow-up tasks., Ordered ``[(block_slug, [challenges])]`` preserving curriculum order., A pooled session that retries transient errors (incl. connection resets).      f (+1 more)
+Cohesion: 0.13
+Nodes (12): AssetMirror, character_folder(), Command, humanize_block(), _lesson_key(), make_session(), Import the freeCodeCamp English-for-Developers courses into our Course models., Mirrors freeCodeCamp character/background art into our Cloudinary once.      Thr (+4 more)
 
 ### Community 19 - "Community 19"
 Cohesion: 0.11
@@ -552,6 +532,10 @@ Nodes (13): add_to_default_deck(), AddDefault, AddTerms, create_term(), CreateTe
 ### Community 21 - "Community 21"
 Cohesion: 0.12
 Nodes (17): AbstractBaseUser, Char32UUIDField, CustomAbstractUser, DateTimeModel, DateTimeUUIDModel, Meta, Keep pre-Django 5 UUID columns compatible with MariaDB 10.7+., An abstract base class implementing a fully featured User model with     admin-c (+9 more)
+
+### Community 22 - "Community 22"
+Cohesion: 0.12
+Nodes (14): active_account(), apply_theme_to_all_users(), clear_refresh_cookie(), google_login(), init(), login(), logout(), Run all async setup for a newly created user: settings, default deck,     and th (+6 more)
 
 ### Community 23 - "Community 23"
 Cohesion: 0.16
@@ -577,13 +561,9 @@ Nodes (17): ai_feature_scope, determine_request_type(), estimate_cost_usd(), ext
 Cohesion: 0.16
 Nodes (14): _clean_exercises(), _clean_explanation(), _clean_items(), dedupe_unit_slugs(), GrammarIngestService, merge_payloads(), Grammar PDF ingestion service.  Turns a grammar ebook (PDF) into the structured, Group AI-produced units into ordered sections with clean slugs/keys. (+6 more)
 
-### Community 30 - "Community 30"
-Cohesion: 0.12
-Nodes (4): ReminderRepository, A shuffled list (≤ :data:`MAX_REMINDERS`) of actionable reminders.          Each, ``(course, lesson_id)`` for the next lesson to study, or ``None``.          Pick, ReminderService
-
 ### Community 31 - "Community 31"
-Cohesion: 0.10
-Nodes (26): buildPalette(), CATEGORY_ORDER, clamp(), clamp01(), harmonize(), hexToRgb(), Hsl, hslToHex() (+18 more)
+Cohesion: 0.22
+Nodes (13): buildPalette(), clamp(), clamp01(), darken(), harmonize(), hexToRgb(), hslToHex(), lighten() (+5 more)
 
 ### Community 32 - "Community 32"
 Cohesion: 0.14
@@ -606,8 +586,8 @@ Cohesion: 0.13
 Nodes (3): initGiven(), initOrder(), reset()
 
 ### Community 37 - "Community 37"
-Cohesion: 0.08
-Nodes (21): AudioClipLine, avatarColor(), backgroundUrl(), CourseLesson, CourseLessonScreen(), DictationSavedLine, diffLine(), DiffToken (+13 more)
+Cohesion: 0.13
+Nodes (4): isHighlighted(), openVocab(), playFull(), playLine()
 
 ### Community 38 - "Community 38"
 Cohesion: 0.18
@@ -615,7 +595,7 @@ Nodes (12): _apply_to_name(), _chunks(), _as_str(), _as_str_list(), _normalize()
 
 ### Community 41 - "Community 41"
 Cohesion: 0.12
-Nodes (5): Composition root — wire concrete infrastructure into application services., LearningContextApi, Public API for user-related operations from other contexts., TermContextApi, UserContextApi
+Nodes (4): LearningContextApi, Public API for user-related operations from other contexts., TermContextApi, UserContextApi
 
 ### Community 42 - "Community 42"
 Cohesion: 0.12
@@ -650,8 +630,8 @@ Cohesion: 0.15
 Nodes (3): CreateLp, DeckIdP, PriorityBody
 
 ### Community 54 - "Community 54"
-Cohesion: 0.19
-Nodes (17): classicDesign, DESIGN_MAP, DESIGN_META, DESIGNS, DesignDefinition, DesignMeta, DesignPreview, DesignSupport (+9 more)
+Cohesion: 0.08
+Nodes (20): _clean_lines(), ListeningService, _looks_hosted(), Listening (dictation) orchestration service.  Coordinates the dictation catalog/, Persist a listen-and-type attempt and update completion state.          The fron, Auto-save the per-sentence answers checked so far.          Unlike :meth:`submit, Clear the saved per-sentence answers so the exercise starts fresh., Add, update or remove a per-user noted highlight on an exercise. (+12 more)
 
 ### Community 55 - "Community 55"
 Cohesion: 0.17
@@ -674,8 +654,8 @@ Cohesion: 0.27
 Nodes (6): bulkAiFill(), bulkClearImages(), bulkFindImages(), handleSaved(), refreshTerms(), runBulkEnrichment()
 
 ### Community 63 - "Community 63"
-Cohesion: 0.07
-Nodes (26): backgroundColor, backgroundImage, foregroundImage, adaptiveIcon, package, permissions, projectId, typedRoutes (+18 more)
+Cohesion: 0.29
+Nodes (5): handleDesign(), handleMode(), handlePalette(), handleSurface(), persistTheme()
 
 ### Community 64 - "Community 64"
 Cohesion: 0.24
@@ -694,8 +674,8 @@ Cohesion: 0.31
 Nodes (4): getDoneSteps(), isStepDone(), markStepDone(), remainingSteps()
 
 ### Community 68 - "Community 68"
-Cohesion: 0.14
-Nodes (13): FeedbackSheet(), MessageFeedback, Mistake, styles, BAND_LABELS, Correction, FALLBACK_TOPICS, FeedbackReport() (+5 more)
+Cohesion: 0.28
+Nodes (3): isSequenceValue(), playVoice(), spellNumber()
 
 ### Community 69 - "Community 69"
 Cohesion: 0.31
@@ -718,8 +698,8 @@ Cohesion: 0.39
 Nodes (6): isPlayableTerm(), nonEmptyString(), nonEmptyStringArray(), termHasExample(), termHasImage(), termHasSynAnt()
 
 ### Community 75 - "Community 75"
-Cohesion: 0.39
-Nodes (5): isElementVisible(), isRendered(), isStepVisible(), measureRect(), queryVisibleElement()
+Cohesion: 0.13
+Nodes (25): Exception, ConflictError, DomainError, PermissionDeniedError, Base class for domain/application errors., ServiceUnavailableError, ValidationError, TermRepository (+17 more)
 
 ### Community 77 - "Community 77"
 Cohesion: 0.36
@@ -744,10 +724,6 @@ Nodes (4): get_learning_progress(), LearningStreak, ProgressBreakdown, utc_naive
 ### Community 85 - "Community 85"
 Cohesion: 0.57
 Nodes (6): arrayBufferToBase64(), blobsToWav(), blobToWav(), decodeToMono16k(), encodeWav(), wavResult()
-
-### Community 87 - "Community 87"
-Cohesion: 0.12
-Nodes (9): Course orchestration service.  Coordinates the course catalog/content (:class:`C, Per-line generated clips for a lesson: ``[{voice, text, audio, mime_type}]``., Delete a single course (cascading its sections + lessons).          User role-pl, Mirror a source image into our Cloudinary, returning the hosted URL.          Fa, ``(voice, text_hash)`` pairs for every course dialogue line still in the, Every imported course (used by the audio-generation command)., Distinct course levels for the catalog's level filter., Courses with the user's passed/total lesson counts.          ``courses`` may be (+1 more)
 
 ### Community 90 - "Community 90"
 Cohesion: 0.33
@@ -774,12 +750,12 @@ Cohesion: 0.47
 Nodes (3): ensureNativeConfigured(), loadNativeModule(), signInWithNativePopup()
 
 ### Community 106 - "Community 106"
-Cohesion: 0.22
-Nodes (4): BasicConnectivityTest, Test that the admin login page loads successfully., TestCase, ApplySettingsToAllUsersRepositoryTest
+Cohesion: 0.33
+Nodes (3): BasicConnectivityTest, Test that the admin login page loads successfully., TestCase
 
 ### Community 107 - "Community 107"
-Cohesion: 0.10
-Nodes (17): _exercise_progress_payload(), GrammarCatalogSerializer, GrammarExercisePublicSerializer, GrammarUnitDetailSerializer, GrammarViewSet, _public_item(), AI "explain" option: explain a rule, or why an answer is wrong.          Body: a, The book with sections → units and the user's progress counts. (+9 more)
+Cohesion: 0.47
+Nodes (5): dispatch(), enqueue(), _has_active_worker(), Always enqueue func on the RQ queue; never run it inline.      Unlike ``dispatch, Enqueue func if an RQ worker is running on queue_name, otherwise call it directl
 
 ### Community 108 - "Community 108"
 Cohesion: 0.53
@@ -858,16 +834,16 @@ Cohesion: 0.83
 Nodes (3): generateFillQuestions(), generateQuestions(), generateQuizQuestions()
 
 ### Community 149 - "Community 149"
-Cohesion: 0.14
-Nodes (16): COVER_GRADIENT, DARK_NEUTRAL, LIGHT_NEUTRAL, midnightDesign, paletteFor(), TYPE, TYPE_PX, COVER_GRADIENT (+8 more)
+Cohesion: 0.83
+Nodes (3): getDesign(), resolveDesign(), resolveTheme()
+
+### Community 155 - "Community 155"
+Cohesion: 0.83
+Nodes (3): contrast(), luminance(), parseColor()
 
 ### Community 158 - "Community 158"
 Cohesion: 0.83
 Nodes (3): read(), readNoteCollapsed(), writeNoteCollapsed()
-
-### Community 161 - "Community 161"
-Cohesion: 0.21
-Nodes (15): getDesign(), resolveDesign(), resolveTheme(), getSemanticText(), resolveSurface(), applyTheme(), buildMuiTheme(), computeVars() (+7 more)
 
 ### Community 168 - "Community 168"
 Cohesion: 0.83
@@ -893,113 +869,65 @@ Nodes (3): _build_url(), get_connection(), get_engine()
 Cohesion: 0.83
 Nodes (3): clear_db_env(), database_url_from_env_builds_from_db_vars(), database_url_from_env_uses_database_url_when_set()
 
-### Community 209 - "Community 209"
-Cohesion: 0.15
-Nodes (8): links, userMenuItemSx, Item, ItemContainer, ItemText, Search, SearchIconWrapper, StyledInputBase
-
-### Community 221 - "Community 221"
-Cohesion: 0.19
-Nodes (8): DeckRef, ReviseTermRow, TermRepository, _coerce_bool(), _coerce_list(), _extract_ai_fields(), Pull AI-generated/override fields out of a request payload, coercing types., Filtered + sorted terms for the deck editor. The view paginates the queryset.
-
-### Community 238 - "Community 238"
-Cohesion: 0.19
-Nodes (12): DIGIT_WORDS, GameState, HistoryItem, isSequenceValue(), Mode, MODES, NumberListeningScreen(), NumValue (+4 more)
-
-### Community 245 - "Community 245"
-Cohesion: 0.17
-Nodes (8): AnalysisResult, KeyStruggle, SCORES, styles, WordAnalysis, GradientButton(), Props, styles
-
-### Community 247 - "Community 247"
-Cohesion: 0.23
-Nodes (8): formatSnooze(), SettingsScreen(), styles, useAppTheme(), useServerThemeSync(), AppButton(), Props, styles
-
-### Community 279 - "Community 279"
-Cohesion: 0.17
-Nodes (8): ACCENTS, FALLBACK_TOPICS, LEVELS, styles, TONES, TURNS, Voice, VoicesResponse
-
-### Community 366 - "Community 366"
-Cohesion: 0.18
-Nodes (10): jest, moduleNameMapper, preset, testPathIgnorePatterns, transformIgnorePatterns, main, ^@/(.*)$, name (+2 more)
-
-### Community 399 - "Community 399"
-Cohesion: 0.27
-Nodes (6): buildNavigationTheme(), buildPaperTheme(), NavigationTheme, AppThemeProvider(), ThemeContext, ThemeContextValue
-
-### Community 473 - "Community 473"
-Cohesion: 0.83
-Nodes (3): contrast(), luminance(), parseColor()
-
-### Community 489 - "Community 489"
-Cohesion: 0.22
-Nodes (5): Delete the given topics' content before a fresh re-crawl. User progress, Upload an SVG cover to Cloudinary and store its URL on the topic., Every imported topic (used by the audio-collection command)., Topics with the user's completed/total exercise counts., ListeningRepository
-
-### Community 512 - "Community 512"
-Cohesion: 0.22
-Nodes (4): Clear the saved per-sentence answers so the exercise starts fresh., Add, update or remove a per-user noted highlight on an exercise., Persist a per-user, per-sentence translation and/or note., One exercise with the user's progress and its topic neighbours (prev/next).
-
-### Community 526 - "Community 526"
-Cohesion: 0.22
-Nodes (9): devDependencies, @babel/core, expo-doctor, jest, jest-expo, @react-native/jest-preset, @types/jest, @types/react (+1 more)
-
-### Community 531 - "Community 531"
-Cohesion: 0.22
-Nodes (9): scripts, android, doctor, ios, postinstall, start, test, typecheck (+1 more)
-
 ### Community 727 - "Community 727"
-Cohesion: 0.13
-Nodes (16): _assessment(), audio_clip_public_id(), _int(), is_elevenlabs_voice(), _join_ipa(), _map_azure_analysis(), _normalize_analysis(), _normalize_conversation() (+8 more)
+Cohesion: 0.10
+Nodes (14): _exercise_broken_items(), GrammarService, _normalize_item_text(), Grammar feature orchestration service.  Coordinates the book/section/unit/exerci, Grade a submitted attempt server-side, persist it and roll up the unit., Reset a user's practice results for one unit (highlights are kept).          Ret, Upsert a whole book from a structured dict; returns import counts.          The, Wipe all grammar content before a fresh import. User progress survives         ( (+6 more)
 
 ### Community 728 - "Community 728"
 Cohesion: 0.10
-Nodes (5): _clip_keys(), delete_conversations(), get_clip(), hash_text(), _prune_orphan_clips()
+Nodes (17): _exercise_progress_payload(), GrammarCatalogSerializer, GrammarExercisePublicSerializer, GrammarUnitDetailSerializer, GrammarViewSet, _public_item(), AI "explain" option: explain a rule, or why an answer is wrong.          Body: a, The book with sections → units and the user's progress counts. (+9 more)
 
 ### Community 729 - "Community 729"
-Cohesion: 0.10
-Nodes (10): clear_refresh_cookie(), Mint a fresh token pair for the browser extension.          The SPA keeps its re, Admin-only: queue the admin's current theme for every user.          Responds 20, Store the refresh token in an HttpOnly cookie so JS (incl. XSS) can't read     i, One token pair for a fresh session. Returns (refresh_token, body) where     body, URL fragment params for the OAuth redirect — access + user only. The     refresh, session_payload(), set_refresh_cookie() (+2 more)
+Cohesion: 0.13
+Nodes (7): DeckRef, ReviseTermRow, _coerce_bool(), _coerce_list(), _extract_ai_fields(), _meaning_of(), TermService
 
 ### Community 730 - "Community 730"
-Cohesion: 0.11
-Nodes (10): GrammarCoachService, AI operations for the Grammar feature (the new AI Assistant option)., Explain a grammar rule, or why a learner's answer was wrong.          Any subset, Rewrite one unit's explanation + exercises for the web.          Given a unit di, Write one exercise-only practice lesson reviewing ``topics``.          Returns `, Convert raw extracted text from consecutive PDF pages into units.          Retur, Reconstruct readable units from noisy OCR of consecutive pages.          Unlike, Attach the unit's answer-key answers to its reconstructed items.          ``exer (+2 more)
+Cohesion: 0.10
+Nodes (4): AuthService, clone_starter_decks_for_user(), create_default_deck_for_user(), UserService
 
 ### Community 731 - "Community 731"
+Cohesion: 0.08
+Nodes (4): DeckRepository, A deck the user can study with at least ``min_terms`` terms.          Prefers ``, Drop a user's existing analyses for ``conversation`` (``None`` group included)., DeckService
+
+### Community 732 - "Community 732"
 Cohesion: 0.10
-Nodes (6): clip_hash(), get_exercise(), get_progress(), record_attempt(), set_highlight(), upsert_exercise()
+Nodes (5): _clip_keys(), delete_conversations(), get_clip(), hash_text(), _prune_orphan_clips()
 
 ### Community 733 - "Community 733"
 Cohesion: 0.12
-Nodes (11): _env_float(), _get_redis(), _InProcessGate, Cross-process serialization + rate limiting for AI provider calls.  The original, Load the Lua scripts once; returns False if Redis is unavailable., Take the single in-flight slot; returns the lock token (None = timed out)., Consume one RPM token, sleeping (and refreshing the lock) until allowed., Read ``AI_GATE_<NAME>_<LABEL>`` then ``AI_GATE_<NAME>`` then ``default``. (+3 more)
+Nodes (11): CompetitionScore, Meta, A player's best score for one competition mini-game on one deck.      Competitio, Deck, default_background_path(), UserLearningProgress, Meta, UserDeckRole (+3 more)
 
 ### Community 734 - "Community 734"
-Cohesion: 0.16
-Nodes (13): CourseViewSet, Save a listen-and-type (dictation) attempt so it replays on revisit.          Bo, Add, update or remove a per-user noted word/phrase on a lesson., Structured English courses: catalog, content and Live Role-play scoring.      Th, Distinct course levels for the catalog's level filter: ``{"levels": [...]}``., Per-line generated character clips: ``{"lines": [{voice, text, audio, mime_type}, Score a Live Role-play recording sentence-by-sentence and update progress., PageNumberPagination (+5 more)
-
-### Community 735 - "Community 735"
-Cohesion: 0.11
-Nodes (7): CourseService, Delete the given courses' content before a fresh re-crawl. User         role-pla, Reusable character art + scene backgrounds from existing courses.          Retur, Upload a cover image for the course ``slug`` to Cloudinary and store its URL., Upload a generated SVG cover for the course ``slug`` and store its URL., Audition each provider on ``text`` with a sample male + female voice.          R, The ordered course queryset (optionally filtered by ``level``), for the
+Cohesion: 0.17
+Nodes (15): DeckAccessPolicy, TermAccessPolicy, Save a listen-and-type (dictation) attempt so it replays on revisit.          Bo, Add, update or remove a per-user noted word/phrase on a lesson., Structured English courses: catalog, content and Live Role-play scoring.      Th, Distinct course levels for the catalog's level filter: ``{"levels": [...]}``., Per-line generated character clips: ``{"lines": [{voice, text, audio, mime_type}, Score a Live Role-play recording sentence-by-sentence and update progress. (+7 more)
 
 ### Community 736 - "Community 736"
-Cohesion: 0.14
-Nodes (8): GrammarService, Grade a submitted attempt server-side, persist it and roll up the unit., Reset a user's practice results for one unit (highlights are kept).          Ret, Upsert a whole book from a structured dict; returns import counts.          The, Wipe all grammar content before a fresh import. User progress survives         (, Rebuild ``book``'s sections from ``plan`` and move units into them.          ``p, Every imported book with the user's unit-completion summary.          Powers the, GrammarRepository
+Cohesion: 0.10
+Nodes (6): clip_hash(), get_exercise(), get_progress(), record_attempt(), set_highlight(), upsert_exercise()
 
 ### Community 737 - "Community 737"
-Cohesion: 0.22
-Nodes (11): Any, ConflictError, DomainError, NotFoundError, PermissionDeniedError, Base class for domain/application errors., ServiceUnavailableError, ValidationError (+3 more)
+Cohesion: 0.16
+Nodes (8): Composition root — wire concrete infrastructure into application services., CompetitionRepository, ReminderRepository, CompetitionService, Writing Coach application service.  All AI prompts, rules and JSON schemas for t, A shuffled list (≤ :data:`MAX_REMINDERS`) of actionable reminders.          Each, ``(course, lesson_id)`` for the next lesson to study, or ``None``.          Pick, ReminderService
 
 ### Community 738 - "Community 738"
+Cohesion: 0.12
+Nodes (11): _env_float(), _get_redis(), _InProcessGate, Cross-process serialization + rate limiting for AI provider calls.  The original, Load the Lua scripts once; returns False if Redis is unavailable., Take the single in-flight slot; returns the lock token (None = timed out)., Consume one RPM token, sleeping (and refreshing the lock) until allowed., Read ``AI_GATE_<NAME>_<LABEL>`` then ``AI_GATE_<NAME>`` then ``default``. (+3 more)
+
+### Community 739 - "Community 739"
+Cohesion: 0.11
+Nodes (10): GrammarCoachService, AI operations for the Grammar feature (the new AI Assistant option)., Explain a grammar rule, or why a learner's answer was wrong.          Any subset, Rewrite one unit's explanation + exercises for the web.          Given a unit di, Write one exercise-only practice lesson reviewing ``topics``.          Returns `, Convert raw extracted text from consecutive PDF pages into units.          Retur, Reconstruct readable units from noisy OCR of consecutive pages.          Unlike, Attach the unit's answer-key answers to its reconstructed items.          ``exer (+2 more)
+
+### Community 740 - "Community 740"
 Cohesion: 0.15
 Nodes (12): AzureTextToSpeechProvider, Azure AI Speech — Text-to-Speech (REST synthesis API).  Synthesizes speech from, Azure Speech text-to-speech over the REST synthesis API., Synthesize ``text`` in ``voice``; return ``{"audio": base64, "mime_type"}``., _voice_lang(), AiProviderError, _loads_object(), Shared HTTP/retry plumbing for AI providers.  Concrete providers (Gemini, DeepSe (+4 more)
 
-### Community 739 - "Community 739"
-Cohesion: 0.22
+### Community 741 - "Community 741"
+Cohesion: 0.24
 Nodes (13): DeckDetailSerializer, DeckSerializer, Meta, MyDeckSerializer, CreateLearningProgressSerializer, LearningStreakSerializer, Meta, ProgressSerializer (+5 more)
 
-### Community 740 - "Community 740"
-Cohesion: 0.10
-Nodes (18): AssistantService, _band(), _clean_actions(), _format_history(), _normalize_draft_feedback(), _normalize_message_feedback(), _normalize_support(), The conversational brain for the Dragon floating assistant.      Stateless: ever (+10 more)
-
-### Community 741 - "Community 741"
-Cohesion: 0.32
-Nodes (3): AssetMirror, character_folder(), Mirrors freeCodeCamp character/background art into our Cloudinary once.      Thr
+### Community 742 - "Community 742"
+Cohesion: 0.14
+Nodes (10): _band(), _normalize_draft_feedback(), _normalize_message_feedback(), _normalize_support(), AI operations for the Writing Coach feature.      Depends only on a text/JSON-ca, Correction feedback for one learner chat message., Vocabulary, phrases, grammar and structure hints for a free-form topic., Assess a submitted draft against IELTS Writing bands with corrections. (+2 more)
 
 ### Community 743 - "Community 743"
 Cohesion: 0.18
@@ -1010,164 +938,164 @@ Cohesion: 0.18
 Nodes (10): Command, extract_js_object(), make_session(), Import DailyDictation listen-and-type exercises into our Listening models.  Each, Extract a balanced ``{...}`` object literal that follows ``marker`` in ``text``., Ordered, de-duplicated ``{slug}.{id}`` references for a topic (single page)., Parse one exercise's ``window.appGlobals`` into an upsert payload., Fetch a page, retrying rate-limits (429) and transient errors.          DailyDic (+2 more)
 
 ### Community 745 - "Community 745"
-Cohesion: 0.17
-Nodes (9): NoteService, Study-notes use cases.  A note is identified by what it is attached to — ``(user, The user's note for a target, or ``None``., Write the note for a target; returns the note, or ``None`` if emptied., Host an image for a note and return its URL.          Accepts either pasted/pick, _read_image(), _validate_target(), NoteRepository (+1 more)
-
-### Community 746 - "Community 746"
-Cohesion: 0.12
-Nodes (3): Write the same settings values for every user, in keyset batches.          Runs, Clone preset starter decks for a new user.          ``deck_specs`` is an iterabl, UserRepository
-
-### Community 747 - "Community 747"
 Cohesion: 0.15
 Nodes (7): _assessment_header(), AzureSpeechProvider, _content_type(), Azure AI Speech — Pronunciation Assessment (REST short-audio API).  Unlike the t, Azure Speech pronunciation assessment over the REST short-audio API., Return Azure's detailed pronunciation-assessment JSON for one utterance., AzureSpeechContentTypeTest
 
-### Community 748 - "Community 748"
-Cohesion: 0.16
-Nodes (7): CompetitionScore, Meta, A player's best score for one competition mini-game on one deck.      Competitio, Deck, default_background_path(), Meta, Term
-
-### Community 749 - "Community 749"
+### Community 746 - "Community 746"
 Cohesion: 0.17
 Nodes (10): FailoverAiProvider, Failover across multiple AI providers.  Tries each provider in order; if one fai, _build(), build_named_provider(), build_tts_provider(), get_ai_provider(), _provider_chain(), Service layer entry point — prefer composition singletons for new code. (+2 more)
 
-### Community 754 - "Community 754"
+### Community 747 - "Community 747"
+Cohesion: 0.13
+Nodes (3): bulk_delete(), create(), delete()
+
+### Community 749 - "Community 749"
+Cohesion: 0.13
+Nodes (3): FlexibleViewSet, LearningViewSet, RoleViewSet
+
+### Community 750 - "Community 750"
 Cohesion: 0.16
-Nodes (7): Build (and validate) the chosen TTS provider via the injected factory., Assign each character a voice, then synthesize every line via ``provider``., Synthesize audio for a single lesson (by id) via ``provider``.          Characte, Synthesize + cache every distinct ``(voice, line text)`` across ``lessons``., Upload base64 audio bytes to the audio store; return the URL (or "")., Classify every character's gender and stamp a ``provider`` voice onto         ev, Stamp the mapped voice onto one lesson's characters/lines; save if changed.
+Nodes (6): is_elevenlabs_voice(), _normalize_conversation(), AI operations for the Speaking Coach feature.      ``ai`` handles text/JSON gene, Add friendly coaching text (struggles, mouth tips, summary) in place.          A, Generate tutor speech for ``text``, routing to the voice's provider.          El, SpeakingCoachService
 
-### Community 755 - "Community 755"
+### Community 751 - "Community 751"
 Cohesion: 0.24
-Nodes (4): ReviseRepository, Reseed cards from recent mistakes, then return an ordered batch.          Return, Grade one answer, update the card and return the outcome.          ``given`` is, ReviseService
+Nodes (8): NoteService, Study-notes use cases.  A note is identified by what it is attached to — ``(user, The user's note for a target, or ``None``., Write the note for a target; returns the note, or ``None`` if emptied., Host an image for a note and return its URL.          Accepts either pasted/pick, _read_image(), _validate_target(), NoteRepository
 
-### Community 756 - "Community 756"
-Cohesion: 0.19
-Nodes (7): EnqueueTest, Admin theme override: POST /api/users/apply_theme_to_all_users/ (202 + RQ task)., dispatch(), enqueue(), _has_active_worker(), Always enqueue func on the RQ queue; never run it inline.      Unlike ``dispatch, Enqueue func if an RQ worker is running on queue_name, otherwise call it directl
+### Community 752 - "Community 752"
+Cohesion: 0.27
+Nodes (12): _assessment(), audio_clip_public_id(), _int(), _join_ipa(), _map_azure_analysis(), _normalize_analysis(), Deterministic Cloudinary id for a cached clip, so re-uploads overwrite the     s, Human-readable label for a voice id from either provider. (+4 more)
 
-### Community 757 - "Community 757"
-Cohesion: 0.17
-Nodes (8): Meta, Serializers for the Revise session.  A card is rendered *answer-free*: the clien, Mixed "Revise" session: past mistakes across every feature, hardest first., Build a fresh session (answer-free cards ready to play).          Body (optional, Grade one answer and update the card.          Body: ``{card_id, given?, audio?,, ReviseCard, ReviseCardSerializer, ReviseViewSet
-
-### Community 758 - "Community 758"
+### Community 753 - "Community 753"
 Cohesion: 0.21
 Nodes (4): DeckAccessPolicyTest, _Role, _Roles, _User
 
-### Community 760 - "Community 760"
-Cohesion: 0.17
-Nodes (13): can_edit(), can_view(), DeckAccessPolicy, get_user_role(), is_member(), Deck access rules — domain policy, independent of Django ORM., TermAccessPolicy, EditableDeck (+5 more)
+### Community 754 - "Community 754"
+Cohesion: 0.15
+Nodes (4): DeckUserManagementTest, Regression tests guarding the DDD refactor against behavior changes.  These cove, add_user_to_deck / remove_user_from_deck end-to-end.      Guards both the unknow, TermErrorPathTest
 
-### Community 762 - "Community 762"
+### Community 755 - "Community 755"
+Cohesion: 0.27
+Nodes (8): AssistantService, _clean_actions(), _format_history(), The conversational brain for the Dragon floating assistant.      Stateless: ever, Dragon's reply to one learner message.          ``history`` is the recent transc, The tutor's next conversational turn given the running ``history``., _str(), _strings()
+
+### Community 756 - "Community 756"
+Cohesion: 0.26
+Nodes (7): adjust_priority(), record_correct(), record_incorrect(), record_quick_revise_answer(), save(), toggle_skip(), touch_learned()
+
+### Community 757 - "Community 757"
 Cohesion: 0.17
 Nodes (9): Meta, A generated Speaking Coach dialogue saved to a user's practice history., Persistent cache of Gemini TTS audio for a ``(voice, text)`` pair.      Shared a, A pronunciation analysis result saved to a user's practice history., SpeakingAnalysis, SpeakingAnalysisSerializer, SpeakingAudioClip, SpeakingConversation (+1 more)
 
-### Community 763 - "Community 763"
+### Community 759 - "Community 759"
 Cohesion: 0.23
 Nodes (6): _clamp_severity(), _distractor_meanings(), speaking_candidates(), _text_ref(), upsert_card(), vocab_candidates()
 
-### Community 764 - "Community 764"
+### Community 760 - "Community 760"
 Cohesion: 0.24
 Nodes (6): CompetitionPoolSerializer, CompetitionViewSet, LeaderboardEntrySerializer, LeaderboardSerializer, Deck-scoped mini-games. Thin transport layer — the pool sampling,     scoring an, SubmitScoreSerializer
 
-### Community 765 - "Community 765"
+### Community 761 - "Community 761"
 Cohesion: 0.21
 Nodes (6): GeminiProvider, _parse(), _parse_audio(), Google Gemini implementation of :class:`AiTextPort`.  Uses the Generative Langua, Synthesize ``text`` to speech with a Gemini prebuilt voice.          Returns ``{, _resolve_verify()
 
-### Community 767 - "Community 767"
-Cohesion: 0.40
-Nodes (3): _clean_lines(), Persist a listen-and-type attempt and update completion state.          The fron, Auto-save the per-sentence answers checked so far.          Unlike :meth:`submit
+### Community 762 - "Community 762"
+Cohesion: 0.23
+Nodes (6): GoogleOAuthClient, GoogleAudienceValidationTest, Contract tests for the endpoints the native (Expo) app depends on.  The mobile c, The token-info audience check must accept every configured client ID., test_native_audiences_are_accepted(), test_unknown_audience_is_rejected()
 
-### Community 768 - "Community 768"
-Cohesion: 0.12
-Nodes (5): DeckViewSet, FlexibleViewSet, RoleViewSet, SearchViewSet, TermViewSet
+### Community 764 - "Community 764"
+Cohesion: 0.27
+Nodes (8): applyTheme(), buildMuiTheme(), computeVars(), designScaleVars(), glassVars(), noteVars(), remToPx(), resolveMode()
 
-### Community 770 - "Community 770"
+### Community 765 - "Community 765"
 Cohesion: 0.18
-Nodes (8): AddUserToDeckSerializer, InviteSerializer, Meta, Input serializer for the add_user_to_deck action.      Kept separate from AddUse, Ensure that the role is valid., RemoveUserSerializer, UpdateRoleSerializer, UserDeckRoleSerializer
+Nodes (3): DeckViewSet, build(), DeckSearchQuery
 
-### Community 771 - "Community 771"
-Cohesion: 0.22
-Nodes (6): _exercise_broken_items(), _normalize_item_text(), Grammar feature orchestration service.  Coordinates the book/section/unit/exerci, Scan a book's exercises for ones that can't be answered and tidy text., Items of ``exercise`` that would render no answerable input.      With the rende, A book with its sections/units and the user's progress.          ``book_slug`` s
-
-### Community 772 - "Community 772"
-Cohesion: 0.22
-Nodes (6): _looks_hosted(), Listening (dictation) orchestration service.  Coordinates the dictation catalog/, Mirror each sentence's source recording to our CDN; TTS any that lack one., Fetch ``source_url`` into our audio store; return the hosted URL (or "")., Synthesize ``text`` via the Speaking Coach TTS pipeline; return its URL (or "")., _sentence_public_id()
-
-### Community 773 - "Community 773"
+### Community 769 - "Community 769"
 Cohesion: 0.24
 Nodes (5): _encode_wav(), KokoroTtsProvider, Kokoro-82M — local, open-source text-to-speech (offline).  Runs the Apache-2.0 `, Local Kokoro-82M synthesis with the same interface as the cloud TTS providers., Synthesize ``text`` in ``voice``; return ``{"audio": base64 wav, "mime_type"}``.
 
-### Community 774 - "Community 774"
-Cohesion: 0.15
-Nodes (9): Meta, Note, NoteSerializer, NoteViewSet, Cross-feature study notes.  One rich-text note per (user, target), where a targe, Rich-text study notes attached to lessons, exercises and coach sessions.      Th, The note for one target (``?target_type=&target_key=``).          Returns ``{"no, Host an image for a note and return ``{"url": ...}``.          Send either an `` (+1 more)
+### Community 770 - "Community 770"
+Cohesion: 0.24
+Nodes (6): NoteSerializer, NoteViewSet, Rich-text study notes attached to lessons, exercises and coach sessions.      Th, The note for one target (``?target_type=&target_key=``).          Returns ``{"no, Host an image for a note and return ``{"url": ...}``.          Send either an ``, Save the note for a target (upsert).          Body: ``{target_type, target_key,
 
-### Community 776 - "Community 776"
-Cohesion: 0.33
-Nodes (3): _build_exercise(), Command, Seed ten short, practical English courses (5 A2, 4 B1, 1 B2) into the DB.  Unlik
-
-### Community 777 - "Community 777"
+### Community 771 - "Community 771"
 Cohesion: 0.22
 Nodes (5): ChangePasswordSerializer, GoogleCallbackSerializer, GoogleUserSerializer, Meta, SetPasswordSerializer
 
-### Community 778 - "Community 778"
+### Community 772 - "Community 772"
 Cohesion: 0.22
-Nodes (4): get_by_id(), RoleRepository, user_in_deck(), RoleService
+Nodes (5): add_user_to_deck(), get_by_id(), RoleRepository, user_in_deck(), RoleService
 
-### Community 779 - "Community 779"
+### Community 773 - "Community 773"
+Cohesion: 0.25
+Nodes (5): Mixed "Revise" session: past mistakes across every feature, hardest first., Build a fresh session (answer-free cards ready to play).          Body (optional, Grade one answer and update the card.          Body: ``{card_id, given?, audio?,, ReviseCardSerializer, ReviseViewSet
+
+### Community 774 - "Community 774"
+Cohesion: 0.22
+Nodes (7): AddUserToDeckSerializer, InviteSerializer, Input serializer for the add_user_to_deck action.      Kept separate from AddUse, Ensure that the role is valid., RemoveUserSerializer, UpdateRoleSerializer, UserDeckRoleSerializer
+
+### Community 775 - "Community 775"
 Cohesion: 0.22
 Nodes (8): AddTermsToDeckSerializer, LearningTermSerializer, OnlyNameTermSerializer, ProgressTermSerializer, `TermSerializer` plus the viewing user's progress row id, so Learn-mode     "Got, ReviseTermSerializer, TermNestInDeckSerializer, TermWithProgressSerializer
 
-### Community 780 - "Community 780"
+### Community 776 - "Community 776"
 Cohesion: 0.28
 Nodes (5): LMStudioProvider, _parse(), LM Studio implementation of :class:`AiTextPort`.  LM Studio runs open-weight mod, Recursively convert a Gemini-style schema to standard JSON Schema., _to_json_schema()
 
-### Community 784 - "Community 784"
+### Community 778 - "Community 778"
+Cohesion: 0.25
+Nodes (3): APITestCase, BodyLogoutContractTest, RoleInviteErrorPathTest
+
+### Community 779 - "Community 779"
 Cohesion: 0.29
 Nodes (4): AzureOpenAIProvider, _parse(), Azure OpenAI implementation of :class:`AiTextPort`.  Talks to an Azure OpenAI re, RetryingHttpProvider
 
-### Community 785 - "Community 785"
-Cohesion: 0.15
-Nodes (3): CompetitionRepository, CompetitionService, Writing Coach application service.  All AI prompts, rules and JSON schemas for t
-
-### Community 787 - "Community 787"
+### Community 781 - "Community 781"
 Cohesion: 0.32
 Nodes (4): OpenRouterProvider, _parse(), OpenRouter implementation of :class:`AiTextPort`.  OpenRouter exposes an OpenAI-, _resolve_model()
 
-### Community 791 - "Community 791"
+### Community 782 - "Community 782"
+Cohesion: 0.39
+Nodes (5): isElementVisible(), isRendered(), isStepVisible(), measureRect(), queryVisibleElement()
+
+### Community 783 - "Community 783"
+Cohesion: 0.48
+Nodes (5): can_edit(), can_view(), get_user_role(), is_member(), Deck access rules — domain policy, independent of Django ORM.
+
+### Community 784 - "Community 784"
 Cohesion: 0.38
 Nodes (3): Command, _process(), Mirror dictation sentence audio to our CDN (with a TTS fallback).  For every lis
 
-### Community 792 - "Community 792"
-Cohesion: 0.29
-Nodes (3): Score a role-play sentence-by-sentence and update lesson progress.          ``se, Add, update or remove a per-user noted highlight on a lesson., Persist a listen-and-type attempt so it can be replayed on revisit.          The
-
-### Community 793 - "Community 793"
+### Community 785 - "Community 785"
 Cohesion: 0.33
 Nodes (3): Meta, UserSetting, UserSettingSerializer
 
-### Community 794 - "Community 794"
+### Community 786 - "Community 786"
 Cohesion: 0.33
 Nodes (4): Meta, A Writing Coach practice session saved to a user's history.      One unified rec, WritingSession, WritingSessionSerializer
 
-### Community 801 - "Community 801"
+### Community 790 - "Community 790"
 Cohesion: 0.40
-Nodes (4): DeckRepository, A deck the user can study with at least ``min_terms`` terms.          Prefers ``, Drop a user's existing analyses for ``conversation`` (``None`` group included)., Guard collection-level term reads: only members (or anyone, for a         public
+Nodes (3): Meta, Note, Cross-feature study notes.  One rich-text note per (user, target), where a targe
 
 ## Knowledge Gaps
-- **314 isolated node(s):** `name`, `slug`, `scheme`, `version`, `orientation` (+309 more)
+- **130 isolated node(s):** `SKIP_REDIS`, `Migration`, `Migration`, `Migration`, `Migration` (+125 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **259 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **252 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Composition root — wire concrete infrastructure into application services.` connect `Community 41` to `Community 4`, `Community 11`, `Community 785`, `Community 401`, `Community 155`, `Community 29`, `Community 30`, `Community 801`, `Community 38`, `Community 87`, `Community 730`, `Community 732`, `Community 221`, `Community 735`, `Community 736`, `Community 98`, `Community 740`, `Community 743`, `Community 745`, `Community 489`, `Community 755`?**
-  _High betweenness centrality (0.052) - this node is a cross-community bridge._
-- **Why does `DeckAccessPolicy` connect `Community 760` to `Community 801`, `Community 98`, `Community 739`, `Community 748`, `Community 758`, `Community 25`, `Community 732`, `Community 221`, `Community 734`?**
-  _High betweenness centrality (0.052) - this node is a cross-community bridge._
-- **Why does `TermService` connect `Community 98` to `Community 320`, `Community 41`, `Community 9`, `Community 749`, `Community 760`, `Community 221`?**
-  _High betweenness centrality (0.040) - this node is a cross-community bridge._
+- **Why does `Composition root — wire concrete infrastructure into application services.` connect `Community 737` to `Community 0`, `Community 4`, `Community 11`, `Community 29`, `Community 38`, `Community 41`, `Community 54`, `Community 75`, `Community 727`, `Community 729`, `Community 730`, `Community 731`, `Community 739`, `Community 742`, `Community 743`, `Community 750`, `Community 751`, `Community 755`, `Community 758`?**
+  _High betweenness centrality (0.043) - this node is a cross-community bridge._
+- **Why does `ValidationError` connect `Community 75` to `Community 0`, `Community 772`, `Community 9`, `Community 778`, `Community 780`, `Community 789`, `Community 25`, `Community 794`, `Community 795`, `Community 796`, `Community 797`, `Community 798`, `Community 54`, `Community 727`, `Community 729`, `Community 730`, `Community 731`, `Community 737`, `Community 751`, `Community 758`, `Community 762`?**
+  _High betweenness centrality (0.042) - this node is a cross-community bridge._
+- **Why does `Service layer entry point — prefer composition singletons for new code.` connect `Community 746` to `Community 769`, `Community 3`, `Community 4`, `Community 772`, `Community 776`, `Community 779`, `Community 11`, `Community 781`, `Community 38`, `Community 64`, `Community 729`, `Community 730`, `Community 731`, `Community 737`, `Community 740`, `Community 742`, `Community 743`, `Community 745`, `Community 750`, `Community 755`, `Community 761`?**
+  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+- **Are the 101 inferred relationships involving `ValidationError` (e.g. with `QuickReviseConsumer` and `CourseService`) actually correct?**
+  _`ValidationError` has 101 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 74 inferred relationships involving `NotFoundError` (e.g. with `CourseService` and `Course orchestration service.  Coordinates the course catalog/content (:class:`C`) actually correct?**
+  _`NotFoundError` has 74 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 55 inferred relationships involving `User` (e.g. with `CompetitionScore` and `Meta`) actually correct?**
   _`User` has 55 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 37 inferred relationships involving `AiProviderError` (e.g. with `AzureOpenAIProvider` and `Azure OpenAI implementation of :class:`AiTextPort`.  Talks to an Azure OpenAI re`) actually correct?**
   _`AiProviderError` has 37 INFERRED edges - model-reasoned connections that need verification._
-- **Are the 2 inferred relationships involving `CourseService` (e.g. with `Composition root — wire concrete infrastructure into application services.` and `CourseRepository`) actually correct?**
-  _`CourseService` has 2 INFERRED edges - model-reasoned connections that need verification._
-- **Are the 33 inferred relationships involving `Composition root — wire concrete infrastructure into application services.` (e.g. with `TermEnrichmentService` and `CompetitionRepository`) actually correct?**
-  _`Composition root — wire concrete infrastructure into application services.` has 33 INFERRED edges - model-reasoned connections that need verification._
