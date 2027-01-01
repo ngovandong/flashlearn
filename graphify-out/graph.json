@@ -4,121 +4,607 @@
   "graph": {},
   "nodes": [
     {
+      "label": "_layout.tsx",
+      "file_type": "code",
+      "source_file": "frontend/apps/mobile/app/_layout.tsx",
+      "source_location": "L1",
+      "id": "app_layout",
+      "community": 799,
+      "norm_label": "_layout.tsx"
+    },
+    {
+      "label": "RootLayout()",
+      "file_type": "code",
+      "source_file": "frontend/apps/mobile/app/_layout.tsx",
+      "source_location": "L18",
+      "id": "app_layout_rootlayout",
+      "community": 799,
+      "norm_label": "rootlayout()"
+    },
+    {
+      "label": "themeController.test.js",
+      "file_type": "code",
+      "source_file": "frontend/apps/web/src/utils/themeController.test.js",
+      "source_location": "L1",
+      "id": "utils_themecontroller_test",
+      "community": 800,
+      "norm_label": "themecontroller.test.js"
+    },
+    {
+      "label": "sentry.md",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L1",
+      "id": "designs_sentry",
+      "community": 149,
+      "norm_label": "sentry.md"
+    },
+    {
+      "label": "Overview",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L275",
+      "id": "designs_sentry_overview",
+      "community": 149,
+      "norm_label": "overview"
+    },
+    {
+      "label": "Colors",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L292",
+      "id": "designs_sentry_colors",
+      "community": 149,
+      "norm_label": "colors"
+    },
+    {
+      "label": "Brand & Accent",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L296",
+      "id": "designs_sentry_brand_accent",
+      "community": 149,
+      "norm_label": "brand & accent"
+    },
+    {
+      "label": "Surface",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L305",
+      "id": "designs_sentry_surface",
+      "community": 149,
+      "norm_label": "surface"
+    },
+    {
+      "label": "Text",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L314",
+      "id": "designs_sentry_text",
+      "community": 149,
+      "norm_label": "text"
+    },
+    {
+      "label": "Semantic",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L321",
+      "id": "designs_sentry_semantic",
+      "community": 149,
+      "norm_label": "semantic"
+    },
+    {
+      "label": "Typography",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L324",
+      "id": "designs_sentry_typography",
+      "community": 149,
+      "norm_label": "typography"
+    },
+    {
+      "label": "Font Family",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L326",
+      "id": "designs_sentry_font_family",
+      "community": 149,
+      "norm_label": "font family"
+    },
+    {
+      "label": "Hierarchy",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L334",
+      "id": "designs_sentry_hierarchy",
+      "community": 149,
+      "norm_label": "hierarchy"
+    },
+    {
+      "label": "Principles",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L355",
+      "id": "designs_sentry_principles",
+      "community": 149,
+      "norm_label": "principles"
+    },
+    {
+      "label": "Note on Font Substitutes",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L360",
+      "id": "designs_sentry_note_on_font_substitutes",
+      "community": 149,
+      "norm_label": "note on font substitutes"
+    },
+    {
+      "label": "Layout",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L363",
+      "id": "designs_sentry_layout",
+      "community": 149,
+      "norm_label": "layout"
+    },
+    {
+      "label": "Spacing System",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L365",
+      "id": "designs_sentry_spacing_system",
+      "community": 149,
+      "norm_label": "spacing system"
+    },
+    {
+      "label": "Grid & Container",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L372",
+      "id": "designs_sentry_grid_container",
+      "community": 149,
+      "norm_label": "grid & container"
+    },
+    {
+      "label": "Whitespace Philosophy",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L378",
+      "id": "designs_sentry_whitespace_philosophy",
+      "community": 149,
+      "norm_label": "whitespace philosophy"
+    },
+    {
+      "label": "Elevation & Depth",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L381",
+      "id": "designs_sentry_elevation_depth",
+      "community": 149,
+      "norm_label": "elevation & depth"
+    },
+    {
+      "label": "Decorative Depth",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L391",
+      "id": "designs_sentry_decorative_depth",
+      "community": 149,
+      "norm_label": "decorative depth"
+    },
+    {
+      "label": "Shapes",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L394",
+      "id": "designs_sentry_shapes",
+      "community": 149,
+      "norm_label": "shapes"
+    },
+    {
+      "label": "Border Radius Scale",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L396",
+      "id": "designs_sentry_border_radius_scale",
+      "community": 149,
+      "norm_label": "border radius scale"
+    },
+    {
+      "label": "Photography Geometry",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L408",
+      "id": "designs_sentry_photography_geometry",
+      "community": 149,
+      "norm_label": "photography geometry"
+    },
+    {
+      "label": "Components",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L411",
+      "id": "designs_sentry_components",
+      "community": 149,
+      "norm_label": "components"
+    },
+    {
+      "label": "Buttons",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L415",
+      "id": "designs_sentry_buttons",
+      "community": 149,
+      "norm_label": "buttons"
+    },
+    {
+      "label": "Cards & Containers",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L434",
+      "id": "designs_sentry_cards_containers",
+      "community": 149,
+      "norm_label": "cards & containers"
+    },
+    {
+      "label": "Inputs & Forms",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L451",
+      "id": "designs_sentry_inputs_forms",
+      "community": 149,
+      "norm_label": "inputs & forms"
+    },
+    {
+      "label": "Navigation",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L460",
+      "id": "designs_sentry_navigation",
+      "community": 149,
+      "norm_label": "navigation"
+    },
+    {
+      "label": "Pills, Badges, and Highlight Chips",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L469",
+      "id": "designs_sentry_pills_badges_and_highlight_chips",
+      "community": 149,
+      "norm_label": "pills, badges, and highlight chips"
+    },
+    {
+      "label": "Signature Components",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L477",
+      "id": "designs_sentry_signature_components",
+      "community": 149,
+      "norm_label": "signature components"
+    },
+    {
+      "label": "Do's and Don'ts",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L494",
+      "id": "designs_sentry_do_s_and_don_ts",
+      "community": 149,
+      "norm_label": "do's and don'ts"
+    },
+    {
+      "label": "Do",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L496",
+      "id": "designs_sentry_do",
+      "community": 149,
+      "norm_label": "do"
+    },
+    {
+      "label": "Don't",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L504",
+      "id": "designs_sentry_don_t",
+      "community": 149,
+      "norm_label": "don't"
+    },
+    {
+      "label": "Responsive Behavior",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L512",
+      "id": "designs_sentry_responsive_behavior",
+      "community": 149,
+      "norm_label": "responsive behavior"
+    },
+    {
+      "label": "Breakpoints",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L514",
+      "id": "designs_sentry_breakpoints",
+      "community": 149,
+      "norm_label": "breakpoints"
+    },
+    {
+      "label": "Touch Targets",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L526",
+      "id": "designs_sentry_touch_targets",
+      "community": 149,
+      "norm_label": "touch targets"
+    },
+    {
+      "label": "Collapsing Strategy",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L531",
+      "id": "designs_sentry_collapsing_strategy",
+      "community": 149,
+      "norm_label": "collapsing strategy"
+    },
+    {
+      "label": "Image Behavior",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L538",
+      "id": "designs_sentry_image_behavior",
+      "community": 149,
+      "norm_label": "image behavior"
+    },
+    {
+      "label": "Iteration Guide",
+      "file_type": "document",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L543",
+      "id": "designs_sentry_iteration_guide",
+      "community": 149,
+      "norm_label": "iteration guide"
+    },
+    {
+      "label": "index.ts",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L1",
+      "id": "design_index",
+      "community": 752,
+      "norm_label": "index.ts"
+    },
+    {
+      "label": "DESIGNS",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L37",
+      "id": "design_index_designs",
+      "community": 752,
+      "norm_label": "designs"
+    },
+    {
+      "label": "DESIGN_MAP",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L39",
+      "id": "design_index_design_map",
+      "community": 752,
+      "norm_label": "design_map"
+    },
+    {
+      "label": "DESIGN_META",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L47",
+      "id": "design_index_design_meta",
+      "community": 752,
+      "norm_label": "design_meta"
+    },
+    {
+      "label": "getDesign()",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L54",
+      "id": "design_index_getdesign",
+      "community": 752,
+      "norm_label": "getdesign()"
+    },
+    {
+      "label": "resolveDesign()",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L58",
+      "id": "design_index_resolvedesign",
+      "community": 752,
+      "norm_label": "resolvedesign()"
+    },
+    {
+      "label": "resolveTheme()",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L68",
+      "id": "design_index_resolvetheme",
+      "community": 752,
+      "norm_label": "resolvetheme()"
+    },
+    {
+      "label": "sentry.ts",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L1",
+      "id": "design_sentry",
+      "community": 752,
+      "norm_label": "sentry.ts"
+    },
+    {
+      "label": "paletteFor()",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L20",
+      "id": "design_sentry_palettefor",
+      "community": 752,
+      "norm_label": "palettefor()"
+    },
+    {
+      "label": "DARK_NEUTRAL",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L67",
+      "id": "design_sentry_dark_neutral",
+      "community": 752,
+      "norm_label": "dark_neutral"
+    },
+    {
+      "label": "LIGHT_NEUTRAL",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L79",
+      "id": "design_sentry_light_neutral",
+      "community": 752,
+      "norm_label": "light_neutral"
+    },
+    {
+      "label": "TYPE",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L90",
+      "id": "design_sentry_type",
+      "community": 752,
+      "norm_label": "type"
+    },
+    {
+      "label": "TYPE_PX",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L106",
+      "id": "design_sentry_type_px",
+      "community": 752,
+      "norm_label": "type_px"
+    },
+    {
+      "label": "sentryDesign",
+      "file_type": "code",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L111",
+      "id": "design_sentry_sentrydesign",
+      "community": 752,
+      "norm_label": "sentrydesign"
+    },
+    {
       "label": "navBar.js",
       "file_type": "code",
       "source_file": "frontend/apps/web/src/components/navBar.js",
       "source_location": "L1",
-      "id": "components_navbar",
       "community": 765,
-      "norm_label": "navbar.js"
+      "norm_label": "navbar.js",
+      "id": "components_navbar"
     },
     {
       "label": "userMenuItemSx",
       "file_type": "code",
       "source_file": "frontend/apps/web/src/components/navBar.js",
       "source_location": "L29",
-      "id": "components_navbar_usermenuitemsx",
       "community": 765,
-      "norm_label": "usermenuitemsx"
+      "norm_label": "usermenuitemsx",
+      "id": "components_navbar_usermenuitemsx"
     },
     {
       "label": "links",
       "file_type": "code",
       "source_file": "frontend/apps/web/src/components/navBar.js",
       "source_location": "L39",
-      "id": "components_navbar_links",
       "community": 765,
-      "norm_label": "links"
+      "norm_label": "links",
+      "id": "components_navbar_links"
     },
     {
       "label": "ResponsiveAppBar()",
       "file_type": "code",
       "source_file": "frontend/apps/web/src/components/navBar.js",
       "source_location": "L70",
-      "id": "components_navbar_responsiveappbar",
       "community": 765,
-      "norm_label": "responsiveappbar()"
+      "norm_label": "responsiveappbar()",
+      "id": "components_navbar_responsiveappbar"
     },
     {
       "label": "searchDeck.js",
       "file_type": "code",
       "source_file": "frontend/apps/web/src/components/searchDeck.js",
       "source_location": "L1",
-      "id": "components_searchdeck",
       "community": 765,
-      "norm_label": "searchdeck.js"
+      "norm_label": "searchdeck.js",
+      "id": "components_searchdeck"
     },
     {
       "label": "Search",
       "file_type": "code",
       "source_file": "frontend/apps/web/src/components/searchDeck.js",
       "source_location": "L11",
-      "id": "components_searchdeck_search",
       "community": 765,
-      "norm_label": "search"
+      "norm_label": "search",
+      "id": "components_searchdeck_search"
     },
     {
       "label": "SearchIconWrapper",
       "file_type": "code",
       "source_file": "frontend/apps/web/src/components/searchDeck.js",
       "source_location": "L25",
-      "id": "components_searchdeck_searchiconwrapper",
       "community": 765,
-      "norm_label": "searchiconwrapper"
+      "norm_label": "searchiconwrapper",
+      "id": "components_searchdeck_searchiconwrapper"
     },
     {
       "label": "StyledInputBase",
       "file_type": "code",
       "source_file": "frontend/apps/web/src/components/searchDeck.js",
       "source_location": "L36",
-      "id": "components_searchdeck_styledinputbase",
       "community": 765,
-      "norm_label": "styledinputbase"
+      "norm_label": "styledinputbase",
+      "id": "components_searchdeck_styledinputbase"
     },
     {
       "label": "ItemContainer",
       "file_type": "code",
       "source_file": "frontend/apps/web/src/components/searchDeck.js",
       "source_location": "L56",
-      "id": "components_searchdeck_itemcontainer",
       "community": 765,
-      "norm_label": "itemcontainer"
+      "norm_label": "itemcontainer",
+      "id": "components_searchdeck_itemcontainer"
     },
     {
       "label": "Item",
       "file_type": "code",
       "source_file": "frontend/apps/web/src/components/searchDeck.js",
       "source_location": "L88",
-      "id": "components_searchdeck_item",
       "community": 765,
-      "norm_label": "item"
+      "norm_label": "item",
+      "id": "components_searchdeck_item"
     },
     {
       "label": "ItemText",
       "file_type": "code",
       "source_file": "frontend/apps/web/src/components/searchDeck.js",
       "source_location": "L102",
-      "id": "components_searchdeck_itemtext",
       "community": 765,
-      "norm_label": "itemtext"
+      "norm_label": "itemtext",
+      "id": "components_searchdeck_itemtext"
     },
     {
       "label": "ItemList()",
       "file_type": "code",
       "source_file": "frontend/apps/web/src/components/searchDeck.js",
       "source_location": "L106",
-      "id": "components_searchdeck_itemlist",
       "community": 765,
-      "norm_label": "itemlist()"
+      "norm_label": "itemlist()",
+      "id": "components_searchdeck_itemlist"
     },
     {
       "label": "SearchDeckInput()",
       "file_type": "code",
       "source_file": "frontend/apps/web/src/components/searchDeck.js",
       "source_location": "L127",
-      "id": "components_searchdeck_searchdeckinput",
       "community": 765,
-      "norm_label": "searchdeckinput()"
+      "norm_label": "searchdeckinput()",
+      "id": "components_searchdeck_searchdeckinput"
     },
     {
       "label": "manage.py",
@@ -1838,42 +2324,6 @@
       "community": 477,
       "norm_label": "types.ts",
       "id": "frontend_packages_core_src_design_types_ts"
-    },
-    {
-      "label": "index.ts",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/design/index.ts",
-      "source_location": "L1",
-      "community": 149,
-      "norm_label": "index.ts",
-      "id": "frontend_packages_core_src_design_index_ts"
-    },
-    {
-      "label": "getDesign()",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/design/index.ts",
-      "source_location": "L52",
-      "community": 149,
-      "norm_label": "getdesign()",
-      "id": "index_getdesign"
-    },
-    {
-      "label": "resolveDesign()",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/design/index.ts",
-      "source_location": "L56",
-      "community": 149,
-      "norm_label": "resolvedesign()",
-      "id": "index_resolvedesign"
-    },
-    {
-      "label": "resolveTheme()",
-      "file_type": "code",
-      "source_file": "frontend/packages/core/src/design/index.ts",
-      "source_location": "L66",
-      "community": 149,
-      "norm_label": "resolvetheme()",
-      "id": "index_resolvetheme"
     },
     {
       "label": "pool.ts",
@@ -3755,15 +4205,6 @@
       "community": 66,
       "norm_label": "resettours()",
       "id": "tourstorage_resettours"
-    },
-    {
-      "label": "themeController.test.js",
-      "file_type": "code",
-      "source_file": "frontend/apps/web/src/utils/themeController.test.js",
-      "source_location": "L1",
-      "community": 497,
-      "norm_label": "themecontroller.test.js",
-      "id": "frontend_apps_web_src_utils_themecontroller_test_js"
     },
     {
       "label": "themeController.js",
@@ -7906,15 +8347,6 @@
       "id": "not_found_notfoundscreen"
     },
     {
-      "label": "_layout.tsx",
-      "file_type": "code",
-      "source_file": "frontend/apps/mobile/app/_layout.tsx",
-      "source_location": "L1",
-      "community": 517,
-      "norm_label": "_layout.tsx",
-      "id": "frontend_apps_mobile_app_layout_tsx"
-    },
-    {
       "label": "settings.tsx",
       "file_type": "code",
       "source_file": "frontend/apps/mobile/app/(app)/settings.tsx",
@@ -11753,7 +12185,7 @@
       "file_type": "code",
       "source_file": "backend/assistant/application/services.py",
       "source_location": "L1",
-      "community": 287,
+      "community": 790,
       "norm_label": "services.py",
       "id": "backend_assistant_application_services_py"
     },
@@ -11762,7 +12194,7 @@
       "file_type": "code",
       "source_file": "backend/assistant/application/services.py",
       "source_location": "L113",
-      "community": 287,
+      "community": 790,
       "norm_label": "assistantservice",
       "id": "services_assistantservice"
     },
@@ -11771,7 +12203,7 @@
       "file_type": "code",
       "source_file": "backend/assistant/application/services.py",
       "source_location": "L120",
-      "community": 287,
+      "community": 790,
       "norm_label": ".__init__()",
       "id": "services_assistantservice_init"
     },
@@ -11780,7 +12212,7 @@
       "file_type": "code",
       "source_file": "backend/assistant/application/services.py",
       "source_location": "L123",
-      "community": 287,
+      "community": 790,
       "norm_label": ".chat()",
       "id": "services_assistantservice_chat"
     },
@@ -11789,7 +12221,7 @@
       "file_type": "code",
       "source_file": "backend/assistant/application/services.py",
       "source_location": "L158",
-      "community": 287,
+      "community": 790,
       "norm_label": "_clean_actions()",
       "id": "services_clean_actions"
     },
@@ -11798,7 +12230,7 @@
       "file_type": "code",
       "source_file": "backend/writing/application/services.py",
       "source_location": "L316",
-      "community": 287,
+      "community": 790,
       "norm_label": "_format_history()",
       "id": "services_format_history"
     },
@@ -11807,7 +12239,7 @@
       "file_type": "code",
       "source_file": "backend/writing/application/services.py",
       "source_location": "L407",
-      "community": 287,
+      "community": 790,
       "norm_label": "_str()",
       "id": "services_str"
     },
@@ -11816,7 +12248,7 @@
       "file_type": "code",
       "source_file": "backend/assistant/application/services.py",
       "source_location": "L196",
-      "community": 287,
+      "community": 790,
       "norm_label": "_strings()",
       "id": "services_strings"
     },
@@ -11825,7 +12257,7 @@
       "file_type": "rationale",
       "source_file": "backend/writing/application/services.py",
       "source_location": "L1",
-      "community": 747,
+      "community": 795,
       "norm_label": "writing coach application service.  all ai prompts, rules and json schemas for t",
       "id": "services_rationale_1"
     },
@@ -11834,7 +12266,7 @@
       "file_type": "rationale",
       "source_file": "backend/assistant/application/services.py",
       "source_location": "L114",
-      "community": 287,
+      "community": 790,
       "norm_label": "the conversational brain for the dragon floating assistant.      stateless: ever",
       "id": "services_rationale_114"
     },
@@ -11843,7 +12275,7 @@
       "file_type": "rationale",
       "source_file": "backend/assistant/application/services.py",
       "source_location": "L130",
-      "community": 287,
+      "community": 790,
       "norm_label": "dragon's reply to one learner message.          ``history`` is the recent transc",
       "id": "services_rationale_130"
     },
@@ -14543,7 +14975,7 @@
       "file_type": "code",
       "source_file": "backend/course/infrastructure/repository.py",
       "source_location": "L205",
-      "community": 3,
+      "community": 738,
       "norm_label": "upsert_section()",
       "id": "repository_upsert_section"
     },
@@ -17864,7 +18296,7 @@
       "file_type": "code",
       "source_file": "backend/term/application/services.py",
       "source_location": "L1",
-      "community": 62,
+      "community": 497,
       "norm_label": "services.py",
       "id": "backend_term_application_services_py"
     },
@@ -17873,7 +18305,7 @@
       "file_type": "code",
       "source_file": "backend/term/application/services.py",
       "source_location": "L26",
-      "community": 62,
+      "community": 497,
       "norm_label": "_coerce_list()",
       "id": "services_coerce_list"
     },
@@ -17882,7 +18314,7 @@
       "file_type": "code",
       "source_file": "backend/term/application/services.py",
       "source_location": "L38",
-      "community": 62,
+      "community": 497,
       "norm_label": "_coerce_bool()",
       "id": "services_coerce_bool"
     },
@@ -17891,7 +18323,7 @@
       "file_type": "code",
       "source_file": "backend/term/application/services.py",
       "source_location": "L44",
-      "community": 62,
+      "community": 497,
       "norm_label": "_extract_ai_fields()",
       "id": "services_extract_ai_fields"
     },
@@ -17900,7 +18332,7 @@
       "file_type": "code",
       "source_file": "backend/term/application/services.py",
       "source_location": "L58",
-      "community": 62,
+      "community": 497,
       "norm_label": "_meaning_of()",
       "id": "services_meaning_of"
     },
@@ -17909,7 +18341,7 @@
       "file_type": "code",
       "source_file": "backend/term/application/services.py",
       "source_location": "L62",
-      "community": 62,
+      "community": 497,
       "norm_label": "termservice",
       "id": "services_termservice"
     },
@@ -17918,7 +18350,7 @@
       "file_type": "code",
       "source_file": "backend/term/application/services.py",
       "source_location": "L63",
-      "community": 62,
+      "community": 497,
       "norm_label": ".__init__()",
       "id": "services_termservice_init"
     },
@@ -17927,7 +18359,7 @@
       "file_type": "code",
       "source_file": "backend/term/application/services.py",
       "source_location": "L73",
-      "community": 62,
+      "community": 497,
       "norm_label": "._validate_name()",
       "id": "services_termservice_validate_name"
     },
@@ -17936,7 +18368,7 @@
       "file_type": "code",
       "source_file": "backend/term/application/services.py",
       "source_location": "L79",
-      "community": 62,
+      "community": 497,
       "norm_label": ".get_terms_from_deck_id()",
       "id": "services_termservice_get_terms_from_deck_id"
     },
@@ -17945,7 +18377,7 @@
       "file_type": "code",
       "source_file": "backend/term/application/services.py",
       "source_location": "L82",
-      "community": 62,
+      "community": 497,
       "norm_label": ".browse_terms()",
       "id": "services_termservice_browse_terms"
     },
@@ -17954,7 +18386,7 @@
       "file_type": "code",
       "source_file": "backend/term/application/services.py",
       "source_location": "L87",
-      "community": 62,
+      "community": 497,
       "norm_label": ".get_learning_terms_for_deck()",
       "id": "services_termservice_get_learning_terms_for_deck"
     },
@@ -17963,7 +18395,7 @@
       "file_type": "code",
       "source_file": "backend/term/application/services.py",
       "source_location": "L90",
-      "community": 62,
+      "community": 497,
       "norm_label": ".normalize_image()",
       "id": "services_termservice_normalize_image"
     },
@@ -17972,7 +18404,7 @@
       "file_type": "code",
       "source_file": "backend/term/application/services.py",
       "source_location": "L99",
-      "community": 62,
+      "community": 497,
       "norm_label": ".upload_image_if_needed()",
       "id": "services_termservice_upload_image_if_needed"
     },
@@ -17981,7 +18413,7 @@
       "file_type": "code",
       "source_file": "backend/term/application/services.py",
       "source_location": "L106",
-      "community": 62,
+      "community": 497,
       "norm_label": ".create_term()",
       "id": "services_termservice_create_term"
     },
@@ -17990,7 +18422,7 @@
       "file_type": "code",
       "source_file": "backend/term/application/services.py",
       "source_location": "L126",
-      "community": 62,
+      "community": 497,
       "norm_label": ".add_to_default_deck()",
       "id": "services_termservice_add_to_default_deck"
     },
@@ -17999,7 +18431,7 @@
       "file_type": "code",
       "source_file": "backend/term/application/services.py",
       "source_location": "L137",
-      "community": 62,
+      "community": 497,
       "norm_label": ".add_terms()",
       "id": "services_termservice_add_terms"
     },
@@ -18008,7 +18440,7 @@
       "file_type": "code",
       "source_file": "backend/term/application/services.py",
       "source_location": "L155",
-      "community": 62,
+      "community": 497,
       "norm_label": ".bulk_update_terms()",
       "id": "services_termservice_bulk_update_terms"
     },
@@ -18017,7 +18449,7 @@
       "file_type": "code",
       "source_file": "backend/term/application/services.py",
       "source_location": "L168",
-      "community": 62,
+      "community": 497,
       "norm_label": ".delete_terms()",
       "id": "services_termservice_delete_terms"
     },
@@ -18026,7 +18458,7 @@
       "file_type": "code",
       "source_file": "backend/term/application/services.py",
       "source_location": "L186",
-      "community": 62,
+      "community": 497,
       "norm_label": ".parse_multipart_terms()",
       "id": "services_termservice_parse_multipart_terms"
     },
@@ -18035,7 +18467,7 @@
       "file_type": "code",
       "source_file": "backend/term/application/services.py",
       "source_location": "L200",
-      "community": 62,
+      "community": 497,
       "norm_label": ".parse_add_terms_payload()",
       "id": "services_termservice_parse_add_terms_payload"
     },
@@ -18044,7 +18476,7 @@
       "file_type": "code",
       "source_file": "backend/term/application/services.py",
       "source_location": "L215",
-      "community": 62,
+      "community": 497,
       "norm_label": ".get_revise_terms()",
       "id": "services_termservice_get_revise_terms"
     },
@@ -18053,7 +18485,7 @@
       "file_type": "code",
       "source_file": "backend/term/application/services.py",
       "source_location": "L229",
-      "community": 62,
+      "community": 497,
       "norm_label": ".invalidate_learning_cache()",
       "id": "services_termservice_invalidate_learning_cache"
     },
@@ -19484,7 +19916,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_refactor_behavior.py",
       "source_location": "L1",
-      "community": 752,
+      "community": 8,
       "norm_label": "test_refactor_behavior.py",
       "id": "backend_tests_test_refactor_behavior_py"
     },
@@ -19493,7 +19925,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_refactor_behavior.py",
       "source_location": "L12",
-      "community": 752,
+      "community": 8,
       "norm_label": "deckusermanagementtest",
       "id": "test_refactor_behavior_deckusermanagementtest"
     },
@@ -19502,7 +19934,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_refactor_behavior.py",
       "source_location": "L20",
-      "community": 752,
+      "community": 8,
       "norm_label": ".setup()",
       "id": "test_refactor_behavior_deckusermanagementtest_setup"
     },
@@ -19511,7 +19943,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_refactor_behavior.py",
       "source_location": "L26",
-      "community": 752,
+      "community": 8,
       "norm_label": ".test_add_user_unknown_email_returns_400()",
       "id": "test_refactor_behavior_deckusermanagementtest_test_add_user_unknown_email_returns_400"
     },
@@ -19520,7 +19952,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_refactor_behavior.py",
       "source_location": "L32",
-      "community": 752,
+      "community": 8,
       "norm_label": ".test_add_user_happy_path()",
       "id": "test_refactor_behavior_deckusermanagementtest_test_add_user_happy_path"
     },
@@ -19529,7 +19961,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_refactor_behavior.py",
       "source_location": "L38",
-      "community": 752,
+      "community": 8,
       "norm_label": ".test_remove_user_unknown_email_returns_400()",
       "id": "test_refactor_behavior_deckusermanagementtest_test_remove_user_unknown_email_returns_400"
     },
@@ -19538,7 +19970,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_refactor_behavior.py",
       "source_location": "L44",
-      "community": 752,
+      "community": 8,
       "norm_label": ".test_remove_user_happy_path()",
       "id": "test_refactor_behavior_deckusermanagementtest_test_remove_user_happy_path"
     },
@@ -19547,7 +19979,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_refactor_behavior.py",
       "source_location": "L52",
-      "community": 752,
+      "community": 8,
       "norm_label": "termerrorpathtest",
       "id": "test_refactor_behavior_termerrorpathtest"
     },
@@ -19556,7 +19988,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_refactor_behavior.py",
       "source_location": "L53",
-      "community": 752,
+      "community": 8,
       "norm_label": ".setup()",
       "id": "test_refactor_behavior_termerrorpathtest_setup"
     },
@@ -19565,7 +19997,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_refactor_behavior.py",
       "source_location": "L58",
-      "community": 752,
+      "community": 8,
       "norm_label": ".test_create_term_missing_name_returns_400()",
       "id": "test_refactor_behavior_termerrorpathtest_test_create_term_missing_name_returns_400"
     },
@@ -19574,7 +20006,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_refactor_behavior.py",
       "source_location": "L62",
-      "community": 752,
+      "community": 8,
       "norm_label": ".test_create_term_blank_name_returns_400()",
       "id": "test_refactor_behavior_termerrorpathtest_test_create_term_blank_name_returns_400"
     },
@@ -19583,7 +20015,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_refactor_behavior.py",
       "source_location": "L67",
-      "community": 752,
+      "community": 8,
       "norm_label": "roleinviteerrorpathtest",
       "id": "test_refactor_behavior_roleinviteerrorpathtest"
     },
@@ -19592,7 +20024,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_refactor_behavior.py",
       "source_location": "L68",
-      "community": 752,
+      "community": 8,
       "norm_label": ".setup()",
       "id": "test_refactor_behavior_roleinviteerrorpathtest_setup"
     },
@@ -19601,7 +20033,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_refactor_behavior.py",
       "source_location": "L72",
-      "community": 752,
+      "community": 8,
       "norm_label": ".test_invite_without_token_returns_400()",
       "id": "test_refactor_behavior_roleinviteerrorpathtest_test_invite_without_token_returns_400"
     },
@@ -19610,7 +20042,7 @@
       "file_type": "code",
       "source_file": "backend/tests/test_refactor_behavior.py",
       "source_location": "L77",
-      "community": 752,
+      "community": 8,
       "norm_label": ".test_invite_invalid_token_returns_400()",
       "id": "test_refactor_behavior_roleinviteerrorpathtest_test_invite_invalid_token_returns_400"
     },
@@ -19619,7 +20051,7 @@
       "file_type": "rationale",
       "source_file": "backend/tests/test_refactor_behavior.py",
       "source_location": "L1",
-      "community": 752,
+      "community": 8,
       "norm_label": "regression tests guarding the ddd refactor against behavior changes.  these cove",
       "id": "test_refactor_behavior_rationale_1"
     },
@@ -19628,7 +20060,7 @@
       "file_type": "rationale",
       "source_file": "backend/tests/test_refactor_behavior.py",
       "source_location": "L13",
-      "community": 752,
+      "community": 8,
       "norm_label": "add_user_to_deck / remove_user_from_deck end-to-end.      guards both the unknow",
       "id": "test_refactor_behavior_rationale_13"
     },
@@ -20195,7 +20627,7 @@
       "file_type": "code",
       "source_file": "backend/management/commands/restore_database_from_drive.py",
       "source_location": "L1",
-      "community": 7,
+      "community": 797,
       "norm_label": "restore_database_from_drive.py",
       "id": "backend_management_commands_restore_database_from_drive_py"
     },
@@ -20204,7 +20636,7 @@
       "file_type": "code",
       "source_file": "backend/management/commands/restore_database_from_drive.py",
       "source_location": "L7",
-      "community": 7,
+      "community": 797,
       "norm_label": "command",
       "id": "restore_database_from_drive_command"
     },
@@ -20222,7 +20654,7 @@
       "file_type": "code",
       "source_file": "backend/management/commands/restore_database_from_drive.py",
       "source_location": "L10",
-      "community": 7,
+      "community": 797,
       "norm_label": ".add_arguments()",
       "id": "restore_database_from_drive_command_add_arguments"
     },
@@ -20231,7 +20663,7 @@
       "file_type": "code",
       "source_file": "backend/management/commands/restore_database_from_drive.py",
       "source_location": "L23",
-      "community": 7,
+      "community": 797,
       "norm_label": ".handle()",
       "id": "restore_database_from_drive_command_handle"
     },
@@ -20240,7 +20672,7 @@
       "file_type": "code",
       "source_file": "backend/management/commands/setup_drive_oauth.py",
       "source_location": "L1",
-      "community": 7,
+      "community": 798,
       "norm_label": "setup_drive_oauth.py",
       "id": "backend_management_commands_setup_drive_oauth_py"
     },
@@ -20249,7 +20681,7 @@
       "file_type": "code",
       "source_file": "backend/management/commands/setup_drive_oauth.py",
       "source_location": "L4",
-      "community": 7,
+      "community": 798,
       "norm_label": "command",
       "id": "setup_drive_oauth_command"
     },
@@ -20258,7 +20690,7 @@
       "file_type": "code",
       "source_file": "backend/management/commands/setup_drive_oauth.py",
       "source_location": "L7",
-      "community": 7,
+      "community": 798,
       "norm_label": ".handle()",
       "id": "setup_drive_oauth_command_handle"
     },
@@ -20375,7 +20807,7 @@
       "file_type": "code",
       "source_file": "backend/management/commands/fill_terms_with_ai.py",
       "source_location": "L1",
-      "community": 790,
+      "community": 7,
       "norm_label": "fill_terms_with_ai.py",
       "id": "backend_management_commands_fill_terms_with_ai_py"
     },
@@ -20384,7 +20816,7 @@
       "file_type": "code",
       "source_file": "backend/management/commands/fill_terms_with_ai.py",
       "source_location": "L7",
-      "community": 790,
+      "community": 7,
       "norm_label": "command",
       "id": "fill_terms_with_ai_command"
     },
@@ -20393,7 +20825,7 @@
       "file_type": "code",
       "source_file": "backend/management/commands/fill_terms_with_ai.py",
       "source_location": "L14",
-      "community": 790,
+      "community": 7,
       "norm_label": ".add_arguments()",
       "id": "fill_terms_with_ai_command_add_arguments"
     },
@@ -20402,7 +20834,7 @@
       "file_type": "code",
       "source_file": "backend/management/commands/fill_terms_with_ai.py",
       "source_location": "L61",
-      "community": 790,
+      "community": 7,
       "norm_label": ".handle()",
       "id": "fill_terms_with_ai_command_handle"
     },
@@ -20708,7 +21140,7 @@
       "file_type": "rationale",
       "source_file": "backend/management/commands/seed_practical_courses.py",
       "source_location": "L1",
-      "community": 774,
+      "community": 0,
       "norm_label": "seed ten short, practical english courses (5 a2, 4 b1, 1 b2) into the db.  unlik",
       "id": "seed_practical_courses_rationale_1"
     },
@@ -21212,7 +21644,7 @@
       "file_type": "code",
       "source_file": "backend/management/commands/convert_to_base_64.py",
       "source_location": "L1",
-      "community": 792,
+      "community": 7,
       "norm_label": "convert_to_base_64.py",
       "id": "backend_management_commands_convert_to_base_64_py"
     },
@@ -21221,7 +21653,7 @@
       "file_type": "code",
       "source_file": "backend/management/commands/convert_to_base_64.py",
       "source_location": "L6",
-      "community": 792,
+      "community": 7,
       "norm_label": "command",
       "id": "convert_to_base_64_command"
     },
@@ -21230,7 +21662,7 @@
       "file_type": "code",
       "source_file": "backend/management/commands/convert_to_base_64.py",
       "source_location": "L9",
-      "community": 792,
+      "community": 7,
       "norm_label": ".handle()",
       "id": "convert_to_base_64_command_handle"
     },
@@ -21824,7 +22256,7 @@
       "file_type": "code",
       "source_file": "backend/shared/composition.py",
       "source_location": "L1",
-      "community": 758,
+      "community": 39,
       "norm_label": "composition.py",
       "id": "backend_shared_composition_py"
     },
@@ -21833,7 +22265,7 @@
       "file_type": "rationale",
       "source_file": "backend/shared/composition.py",
       "source_location": "L1",
-      "community": 758,
+      "community": 39,
       "norm_label": "composition root \u2014 wire concrete infrastructure into application services.",
       "id": "composition_rationale_1"
     },
@@ -22175,7 +22607,7 @@
       "file_type": "code",
       "source_file": "backend/shared/application/exceptions.py",
       "source_location": "L1",
-      "community": 733,
+      "community": 792,
       "norm_label": "domainerror",
       "id": "exceptions_domainerror"
     },
@@ -22184,7 +22616,7 @@
       "file_type": "code",
       "source_file": "",
       "source_location": "",
-      "community": 733,
+      "community": 792,
       "norm_label": "exception",
       "id": "exception"
     },
@@ -22193,7 +22625,7 @@
       "file_type": "code",
       "source_file": "backend/shared/application/exceptions.py",
       "source_location": "L7",
-      "community": 733,
+      "community": 792,
       "norm_label": ".__init__()",
       "id": "exceptions_domainerror_init"
     },
@@ -22202,7 +22634,7 @@
       "file_type": "code",
       "source_file": "backend/shared/application/exceptions.py",
       "source_location": "L13",
-      "community": 733,
+      "community": 0,
       "norm_label": "notfounderror",
       "id": "exceptions_notfounderror"
     },
@@ -22211,7 +22643,7 @@
       "file_type": "code",
       "source_file": "backend/shared/application/exceptions.py",
       "source_location": "L18",
-      "community": 733,
+      "community": 62,
       "norm_label": "permissiondeniederror",
       "id": "exceptions_permissiondeniederror"
     },
@@ -22229,7 +22661,7 @@
       "file_type": "code",
       "source_file": "backend/shared/application/exceptions.py",
       "source_location": "L28",
-      "community": 8,
+      "community": 733,
       "norm_label": "validationerror",
       "id": "exceptions_validationerror"
     },
@@ -22238,7 +22670,7 @@
       "file_type": "rationale",
       "source_file": "backend/shared/application/exceptions.py",
       "source_location": "L2",
-      "community": 733,
+      "community": 792,
       "norm_label": "base class for domain/application errors.",
       "id": "exceptions_rationale_2"
     },
@@ -24326,7 +24758,7 @@
       "file_type": "code",
       "source_file": "",
       "source_location": "",
-      "community": 1,
+      "community": 766,
       "norm_label": "uuidmodel",
       "id": "uuidmodel"
     },
@@ -24398,7 +24830,7 @@
       "file_type": "code",
       "source_file": "",
       "source_location": "",
-      "community": 746,
+      "community": 1,
       "norm_label": "datetimeuuidmodel",
       "id": "datetimeuuidmodel"
     },
@@ -24506,7 +24938,7 @@
       "file_type": "code",
       "source_file": "backend/models/course.py",
       "source_location": "L1",
-      "community": 746,
+      "community": 1,
       "norm_label": "course.py",
       "id": "backend_models_course_py"
     },
@@ -24515,7 +24947,7 @@
       "file_type": "code",
       "source_file": "backend/models/course.py",
       "source_location": "L8",
-      "community": 746,
+      "community": 1,
       "norm_label": "course",
       "id": "course_course"
     },
@@ -24524,7 +24956,7 @@
       "file_type": "code",
       "source_file": "backend/serializers/course.py",
       "source_location": "L35",
-      "community": 746,
+      "community": 1,
       "norm_label": "meta",
       "id": "course_meta"
     },
@@ -24533,7 +24965,7 @@
       "file_type": "code",
       "source_file": "backend/models/course.py",
       "source_location": "L25",
-      "community": 746,
+      "community": 1,
       "norm_label": "coursesection",
       "id": "course_coursesection"
     },
@@ -24542,7 +24974,7 @@
       "file_type": "code",
       "source_file": "backend/models/course.py",
       "source_location": "L41",
-      "community": 746,
+      "community": 1,
       "norm_label": "courselesson",
       "id": "course_courselesson"
     },
@@ -24551,7 +24983,7 @@
       "file_type": "code",
       "source_file": "backend/models/course.py",
       "source_location": "L80",
-      "community": 746,
+      "community": 1,
       "norm_label": "usercourselessonprogress",
       "id": "course_usercourselessonprogress"
     },
@@ -24560,7 +24992,7 @@
       "file_type": "rationale",
       "source_file": "backend/models/course.py",
       "source_location": "L9",
-      "community": 746,
+      "community": 1,
       "norm_label": "a structured, multi-section language course imported from an external curriculum",
       "id": "course_rationale_9"
     },
@@ -24569,7 +25001,7 @@
       "file_type": "rationale",
       "source_file": "backend/models/course.py",
       "source_location": "L26",
-      "community": 746,
+      "community": 1,
       "norm_label": "a unit of a course (a freecodecamp \"block\"), e.g. \"learn greetings at the office",
       "id": "course_rationale_26"
     },
@@ -24578,7 +25010,7 @@
       "file_type": "rationale",
       "source_file": "backend/models/course.py",
       "source_location": "L42",
-      "community": 746,
+      "community": 1,
       "norm_label": "a practiceable dialogue scene within a section.      maps to a source \"dialogue\"",
       "id": "course_rationale_42"
     },
@@ -24587,7 +25019,7 @@
       "file_type": "rationale",
       "source_file": "backend/models/course.py",
       "source_location": "L81",
-      "community": 746,
+      "community": 1,
       "norm_label": "a user's progress on a single lesson.      keyed on the lesson's stable ``lesson",
       "id": "course_rationale_81"
     },
@@ -24632,7 +25064,7 @@
       "file_type": "code",
       "source_file": "backend/models/term.py",
       "source_location": "L1",
-      "community": 756,
+      "community": 766,
       "norm_label": "term.py",
       "id": "backend_models_term_py"
     },
@@ -24641,7 +25073,7 @@
       "file_type": "code",
       "source_file": "backend/models/term.py",
       "source_location": "L10",
-      "community": 756,
+      "community": 766,
       "norm_label": "term",
       "id": "term_term"
     },
@@ -24650,7 +25082,7 @@
       "file_type": "code",
       "source_file": "backend/serializers/term.py",
       "source_location": "L21",
-      "community": 756,
+      "community": 766,
       "norm_label": "meta",
       "id": "term_meta"
     },
@@ -24659,7 +25091,7 @@
       "file_type": "code",
       "source_file": "backend/models/term.py",
       "source_location": "L38",
-      "community": 756,
+      "community": 766,
       "norm_label": ".can_edit_term()",
       "id": "term_term_can_edit_term"
     },
@@ -24704,7 +25136,7 @@
       "file_type": "code",
       "source_file": "backend/models/learning_progress.py",
       "source_location": "L1",
-      "community": 756,
+      "community": 766,
       "norm_label": "learning_progress.py",
       "id": "backend_models_learning_progress_py"
     },
@@ -24713,7 +25145,7 @@
       "file_type": "code",
       "source_file": "backend/models/learning_progress.py",
       "source_location": "L9",
-      "community": 756,
+      "community": 766,
       "norm_label": "userlearningprogress",
       "id": "learning_progress_userlearningprogress"
     },
@@ -24722,7 +25154,7 @@
       "file_type": "code",
       "source_file": "backend/serializers/learning_progress.py",
       "source_location": "L12",
-      "community": 756,
+      "community": 751,
       "norm_label": "meta",
       "id": "learning_progress_meta"
     },
@@ -24812,7 +25244,7 @@
       "file_type": "code",
       "source_file": "backend/models/role.py",
       "source_location": "L1",
-      "community": 1,
+      "community": 766,
       "norm_label": "role.py",
       "id": "backend_models_role_py"
     },
@@ -24821,7 +25253,7 @@
       "file_type": "code",
       "source_file": "backend/models/role.py",
       "source_location": "L10",
-      "community": 1,
+      "community": 766,
       "norm_label": "userdeckrole",
       "id": "role_userdeckrole"
     },
@@ -24830,7 +25262,7 @@
       "file_type": "code",
       "source_file": "backend/serializers/role.py",
       "source_location": "L10",
-      "community": 1,
+      "community": 766,
       "norm_label": "meta",
       "id": "role_meta"
     },
@@ -25019,7 +25451,7 @@
       "file_type": "code",
       "source_file": "backend/models/ai_cache.py",
       "source_location": "L9",
-      "community": 746,
+      "community": 1,
       "norm_label": "airesponsecache",
       "id": "ai_cache_airesponsecache"
     },
@@ -25055,7 +25487,7 @@
       "file_type": "rationale",
       "source_file": "backend/models/ai_cache.py",
       "source_location": "L10",
-      "community": 746,
+      "community": 1,
       "norm_label": "persistent cache of ai provider responses keyed by ``(context, request_hash)``.",
       "id": "ai_cache_rationale_10"
     },
@@ -25082,7 +25514,7 @@
       "file_type": "code",
       "source_file": "backend/models/note.py",
       "source_location": "L1",
-      "community": 1,
+      "community": 517,
       "norm_label": "note.py",
       "id": "backend_models_note_py"
     },
@@ -25091,7 +25523,7 @@
       "file_type": "code",
       "source_file": "backend/models/note.py",
       "source_location": "L17",
-      "community": 1,
+      "community": 517,
       "norm_label": "note",
       "id": "note_note"
     },
@@ -25100,7 +25532,7 @@
       "file_type": "code",
       "source_file": "backend/serializers/note.py",
       "source_location": "L7",
-      "community": 1,
+      "community": 517,
       "norm_label": "meta",
       "id": "note_meta"
     },
@@ -25109,7 +25541,7 @@
       "file_type": "rationale",
       "source_file": "backend/models/note.py",
       "source_location": "L1",
-      "community": 1,
+      "community": 517,
       "norm_label": "cross-feature study notes.  one rich-text note per (user, target), where a targe",
       "id": "note_rationale_1"
     },
@@ -25118,7 +25550,7 @@
       "file_type": "code",
       "source_file": "backend/models/speaking.py",
       "source_location": "L1",
-      "community": 767,
+      "community": 1,
       "norm_label": "speaking.py",
       "id": "backend_models_speaking_py"
     },
@@ -25127,7 +25559,7 @@
       "file_type": "code",
       "source_file": "backend/models/speaking.py",
       "source_location": "L10",
-      "community": 767,
+      "community": 1,
       "norm_label": "speakingconversation",
       "id": "speaking_speakingconversation"
     },
@@ -25145,7 +25577,7 @@
       "file_type": "code",
       "source_file": "backend/models/speaking.py",
       "source_location": "L31",
-      "community": 767,
+      "community": 1,
       "norm_label": "speakingaudioclip",
       "id": "speaking_speakingaudioclip"
     },
@@ -25154,7 +25586,7 @@
       "file_type": "code",
       "source_file": "backend/models/speaking.py",
       "source_location": "L62",
-      "community": 767,
+      "community": 1,
       "norm_label": "hash_text()",
       "id": "speaking_hash_text"
     },
@@ -25163,7 +25595,7 @@
       "file_type": "code",
       "source_file": "backend/models/speaking.py",
       "source_location": "L66",
-      "community": 767,
+      "community": 1,
       "norm_label": "speakinganalysis",
       "id": "speaking_speakinganalysis"
     },
@@ -25172,7 +25604,7 @@
       "file_type": "rationale",
       "source_file": "backend/models/speaking.py",
       "source_location": "L11",
-      "community": 767,
+      "community": 1,
       "norm_label": "a generated speaking coach dialogue saved to a user's practice history.",
       "id": "speaking_rationale_11"
     },
@@ -25181,7 +25613,7 @@
       "file_type": "rationale",
       "source_file": "backend/models/speaking.py",
       "source_location": "L32",
-      "community": 767,
+      "community": 1,
       "norm_label": "persistent cache of gemini tts audio for a ``(voice, text)`` pair.      shared a",
       "id": "speaking_rationale_32"
     },
@@ -25190,7 +25622,7 @@
       "file_type": "rationale",
       "source_file": "backend/models/speaking.py",
       "source_location": "L67",
-      "community": 767,
+      "community": 1,
       "norm_label": "a pronunciation analysis result saved to a user's practice history.",
       "id": "speaking_rationale_67"
     },
@@ -25469,7 +25901,7 @@
       "file_type": "code",
       "source_file": "backend/serializers/revise.py",
       "source_location": "L12",
-      "community": 733,
+      "community": 792,
       "norm_label": "revisecardserializer",
       "id": "revise_revisecardserializer"
     },
@@ -26063,7 +26495,7 @@
       "file_type": "code",
       "source_file": "backend/serializers/note.py",
       "source_location": "L1",
-      "community": 16,
+      "community": 517,
       "norm_label": "note.py",
       "id": "backend_serializers_note_py"
     },
@@ -26072,7 +26504,7 @@
       "file_type": "code",
       "source_file": "backend/serializers/note.py",
       "source_location": "L6",
-      "community": 16,
+      "community": 517,
       "norm_label": "noteserializer",
       "id": "note_noteserializer"
     },
@@ -26216,7 +26648,7 @@
       "file_type": "code",
       "source_file": "backend/competition/application/services.py",
       "source_location": "L1",
-      "community": 747,
+      "community": 795,
       "norm_label": "services.py",
       "id": "backend_competition_application_services_py"
     },
@@ -26225,7 +26657,7 @@
       "file_type": "code",
       "source_file": "backend/competition/application/services.py",
       "source_location": "L16",
-      "community": 747,
+      "community": 796,
       "norm_label": "competitionservice",
       "id": "services_competitionservice"
     },
@@ -26234,7 +26666,7 @@
       "file_type": "code",
       "source_file": "backend/competition/application/services.py",
       "source_location": "L21",
-      "community": 747,
+      "community": 796,
       "norm_label": ".__init__()",
       "id": "services_competitionservice_init"
     },
@@ -26243,7 +26675,7 @@
       "file_type": "code",
       "source_file": "backend/competition/application/services.py",
       "source_location": "L29",
-      "community": 747,
+      "community": 796,
       "norm_label": "._validate_game_key()",
       "id": "services_competitionservice_validate_game_key"
     },
@@ -26252,7 +26684,7 @@
       "file_type": "code",
       "source_file": "backend/competition/application/services.py",
       "source_location": "L33",
-      "community": 747,
+      "community": 796,
       "norm_label": "._validate_score()",
       "id": "services_competitionservice_validate_score"
     },
@@ -26261,7 +26693,7 @@
       "file_type": "code",
       "source_file": "backend/competition/application/services.py",
       "source_location": "L42",
-      "community": 747,
+      "community": 796,
       "norm_label": ".get_pool()",
       "id": "services_competitionservice_get_pool"
     },
@@ -26270,7 +26702,7 @@
       "file_type": "code",
       "source_file": "backend/competition/application/services.py",
       "source_location": "L47",
-      "community": 747,
+      "community": 796,
       "norm_label": ".submit_score()",
       "id": "services_competitionservice_submit_score"
     },
@@ -26279,7 +26711,7 @@
       "file_type": "code",
       "source_file": "backend/competition/application/services.py",
       "source_location": "L55",
-      "community": 747,
+      "community": 796,
       "norm_label": ".get_leaderboard()",
       "id": "services_competitionservice_get_leaderboard"
     },
@@ -26477,7 +26909,7 @@
       "file_type": "code",
       "source_file": "backend/speaking/application/services.py",
       "source_location": "L102",
-      "community": 745,
+      "community": 779,
       "norm_label": "is_elevenlabs_voice()",
       "id": "services_is_elevenlabs_voice"
     },
@@ -26486,7 +26918,7 @@
       "file_type": "code",
       "source_file": "backend/speaking/application/services.py",
       "source_location": "L243",
-      "community": 6,
+      "community": 779,
       "norm_label": "speakingcoachservice",
       "id": "services_speakingcoachservice"
     },
@@ -26495,7 +26927,7 @@
       "file_type": "code",
       "source_file": "backend/speaking/application/services.py",
       "source_location": "L252",
-      "community": 6,
+      "community": 779,
       "norm_label": ".__init__()",
       "id": "services_speakingcoachservice_init"
     },
@@ -26504,7 +26936,7 @@
       "file_type": "code",
       "source_file": "backend/speaking/application/services.py",
       "source_location": "L269",
-      "community": 745,
+      "community": 779,
       "norm_label": ".generate_conversation()",
       "id": "services_speakingcoachservice_generate_conversation"
     },
@@ -26513,7 +26945,7 @@
       "file_type": "code",
       "source_file": "backend/speaking/application/services.py",
       "source_location": "L328",
-      "community": 6,
+      "community": 779,
       "norm_label": ".suggest_topics()",
       "id": "services_speakingcoachservice_suggest_topics"
     },
@@ -26522,7 +26954,7 @@
       "file_type": "code",
       "source_file": "backend/speaking/application/services.py",
       "source_location": "L346",
-      "community": 6,
+      "community": 779,
       "norm_label": ".analyze_pronunciation()",
       "id": "services_speakingcoachservice_analyze_pronunciation"
     },
@@ -26531,7 +26963,7 @@
       "file_type": "code",
       "source_file": "backend/speaking/application/services.py",
       "source_location": "L365",
-      "community": 6,
+      "community": 779,
       "norm_label": "._analyze_with_listener()",
       "id": "services_speakingcoachservice_analyze_with_listener"
     },
@@ -26594,7 +27026,7 @@
       "file_type": "code",
       "source_file": "backend/speaking/application/services.py",
       "source_location": "L498",
-      "community": 6,
+      "community": 779,
       "norm_label": "._enrich_with_coaching()",
       "id": "services_speakingcoachservice_enrich_with_coaching"
     },
@@ -26603,7 +27035,7 @@
       "file_type": "code",
       "source_file": "backend/speaking/application/services.py",
       "source_location": "L544",
-      "community": 745,
+      "community": 779,
       "norm_label": ".synthesize_speech()",
       "id": "services_speakingcoachservice_synthesize_speech"
     },
@@ -26612,7 +27044,7 @@
       "file_type": "code",
       "source_file": "backend/speaking/application/services.py",
       "source_location": "L571",
-      "community": 6,
+      "community": 779,
       "norm_label": ".explain_phrase()",
       "id": "services_speakingcoachservice_explain_phrase"
     },
@@ -26621,7 +27053,7 @@
       "file_type": "code",
       "source_file": "backend/speaking/application/services.py",
       "source_location": "L590",
-      "community": 745,
+      "community": 779,
       "norm_label": "_normalize_conversation()",
       "id": "services_normalize_conversation"
     },
@@ -26666,7 +27098,7 @@
       "file_type": "rationale",
       "source_file": "backend/speaking/application/services.py",
       "source_location": "L244",
-      "community": 6,
+      "community": 779,
       "norm_label": "ai operations for the speaking coach feature.      ``ai`` handles text/json gene",
       "id": "services_rationale_244"
     },
@@ -26702,7 +27134,7 @@
       "file_type": "rationale",
       "source_file": "backend/speaking/application/services.py",
       "source_location": "L499",
-      "community": 6,
+      "community": 779,
       "norm_label": "add friendly coaching text (struggles, mouth tips, summary) in place.          a",
       "id": "services_rationale_499"
     },
@@ -26711,7 +27143,7 @@
       "file_type": "rationale",
       "source_file": "backend/speaking/application/services.py",
       "source_location": "L545",
-      "community": 745,
+      "community": 779,
       "norm_label": "generate tutor speech for ``text``, routing to the voice's provider.          el",
       "id": "services_rationale_545"
     },
@@ -27224,7 +27656,7 @@
       "file_type": "code",
       "source_file": "backend/writing/infrastructure/repository.py",
       "source_location": "L45",
-      "community": 779,
+      "community": 742,
       "norm_label": "remember_response()",
       "id": "repository_remember_response"
     },
@@ -27242,7 +27674,7 @@
       "file_type": "code",
       "source_file": "backend/writing/infrastructure/repository.py",
       "source_location": "L51",
-      "community": 779,
+      "community": 742,
       "norm_label": "owned_terms()",
       "id": "repository_owned_terms"
     },
@@ -28178,7 +28610,7 @@
       "file_type": "code",
       "source_file": "backend/views/revise.py",
       "source_location": "L1",
-      "community": 733,
+      "community": 792,
       "norm_label": "revise.py",
       "id": "backend_views_revise_py"
     },
@@ -28187,7 +28619,7 @@
       "file_type": "code",
       "source_file": "backend/views/revise.py",
       "source_location": "L11",
-      "community": 733,
+      "community": 792,
       "norm_label": "reviseviewset",
       "id": "revise_reviseviewset"
     },
@@ -28196,7 +28628,7 @@
       "file_type": "code",
       "source_file": "backend/views/revise.py",
       "source_location": "L22",
-      "community": 733,
+      "community": 792,
       "norm_label": "session()",
       "id": "revise_session"
     },
@@ -28205,7 +28637,7 @@
       "file_type": "code",
       "source_file": "backend/views/revise.py",
       "source_location": "L40",
-      "community": 733,
+      "community": 792,
       "norm_label": "answer()",
       "id": "revise_answer"
     },
@@ -28214,7 +28646,7 @@
       "file_type": "rationale",
       "source_file": "backend/views/revise.py",
       "source_location": "L12",
-      "community": 733,
+      "community": 792,
       "norm_label": "mixed \"revise\" session: past mistakes across every feature, hardest first.",
       "id": "revise_rationale_12"
     },
@@ -28223,7 +28655,7 @@
       "file_type": "rationale",
       "source_file": "backend/views/revise.py",
       "source_location": "L23",
-      "community": 733,
+      "community": 792,
       "norm_label": "build a fresh session (answer-free cards ready to play).          body (optional",
       "id": "revise_rationale_23"
     },
@@ -28232,7 +28664,7 @@
       "file_type": "rationale",
       "source_file": "backend/views/revise.py",
       "source_location": "L41",
-      "community": 733,
+      "community": 792,
       "norm_label": "grade one answer and update the card.          body: ``{card_id, given?, audio?,",
       "id": "revise_rationale_41"
     },
@@ -29006,7 +29438,7 @@
       "file_type": "code",
       "source_file": "backend/views/note.py",
       "source_location": "L1",
-      "community": 16,
+      "community": 517,
       "norm_label": "note.py",
       "id": "backend_views_note_py"
     },
@@ -29015,7 +29447,7 @@
       "file_type": "code",
       "source_file": "backend/views/note.py",
       "source_location": "L9",
-      "community": 16,
+      "community": 517,
       "norm_label": "noteviewset",
       "id": "note_noteviewset"
     },
@@ -29024,7 +29456,7 @@
       "file_type": "code",
       "source_file": "backend/views/note.py",
       "source_location": "L19",
-      "community": 16,
+      "community": 517,
       "norm_label": "for_target()",
       "id": "note_for_target"
     },
@@ -29033,7 +29465,7 @@
       "file_type": "code",
       "source_file": "backend/views/note.py",
       "source_location": "L33",
-      "community": 16,
+      "community": 517,
       "norm_label": "upload_image()",
       "id": "note_upload_image"
     },
@@ -29042,7 +29474,7 @@
       "file_type": "code",
       "source_file": "backend/views/note.py",
       "source_location": "L47",
-      "community": 16,
+      "community": 517,
       "norm_label": ".create()",
       "id": "note_noteviewset_create"
     },
@@ -29051,7 +29483,7 @@
       "file_type": "rationale",
       "source_file": "backend/views/note.py",
       "source_location": "L10",
-      "community": 16,
+      "community": 517,
       "norm_label": "rich-text study notes attached to lessons, exercises and coach sessions.      th",
       "id": "note_rationale_10"
     },
@@ -29060,7 +29492,7 @@
       "file_type": "rationale",
       "source_file": "backend/views/note.py",
       "source_location": "L20",
-      "community": 16,
+      "community": 517,
       "norm_label": "the note for one target (``?target_type=&target_key=``).          returns ``{\"no",
       "id": "note_rationale_20"
     },
@@ -29069,7 +29501,7 @@
       "file_type": "rationale",
       "source_file": "backend/views/note.py",
       "source_location": "L34",
-      "community": 16,
+      "community": 517,
       "norm_label": "host an image for a note and return ``{\"url\": ...}``.          send either an ``",
       "id": "note_rationale_34"
     },
@@ -29078,7 +29510,7 @@
       "file_type": "rationale",
       "source_file": "backend/views/note.py",
       "source_location": "L48",
-      "community": 16,
+      "community": 517,
       "norm_label": "save the note for a target (upsert).          body: ``{target_type, target_key,",
       "id": "note_rationale_48"
     },
@@ -29321,7 +29753,7 @@
       "file_type": "code",
       "source_file": "backend/revise/application/services.py",
       "source_location": "L1",
-      "community": 747,
+      "community": 795,
       "norm_label": "services.py",
       "id": "backend_revise_application_services_py"
     },
@@ -29429,7 +29861,7 @@
       "file_type": "rationale",
       "source_file": "backend/revise/application/services.py",
       "source_location": "L39",
-      "community": 758,
+      "community": 0,
       "norm_label": "reseed cards from recent mistakes, then return an ordered batch.          return",
       "id": "services_rationale_39"
     },
@@ -29789,7 +30221,7 @@
       "file_type": "code",
       "source_file": "backend/reminders/application/services.py",
       "source_location": "L1",
-      "community": 28,
+      "community": 795,
       "norm_label": "services.py",
       "id": "backend_reminders_application_services_py"
     },
@@ -29798,7 +30230,7 @@
       "file_type": "code",
       "source_file": "backend/reminders/application/services.py",
       "source_location": "L20",
-      "community": 28,
+      "community": 795,
       "norm_label": "reminderservice",
       "id": "services_reminderservice"
     },
@@ -29807,7 +30239,7 @@
       "file_type": "code",
       "source_file": "backend/reminders/application/services.py",
       "source_location": "L21",
-      "community": 28,
+      "community": 795,
       "norm_label": ".__init__()",
       "id": "services_reminderservice_init"
     },
@@ -29816,7 +30248,7 @@
       "file_type": "code",
       "source_file": "backend/reminders/application/services.py",
       "source_location": "L24",
-      "community": 28,
+      "community": 795,
       "norm_label": ".for_user()",
       "id": "services_reminderservice_for_user"
     },
@@ -29825,7 +30257,7 @@
       "file_type": "code",
       "source_file": "backend/reminders/application/services.py",
       "source_location": "L94",
-      "community": 28,
+      "community": 795,
       "norm_label": "._next_course_lesson()",
       "id": "services_reminderservice_next_course_lesson"
     },
@@ -29834,7 +30266,7 @@
       "file_type": "rationale",
       "source_file": "backend/reminders/application/services.py",
       "source_location": "L25",
-      "community": 28,
+      "community": 795,
       "norm_label": "a shuffled list (\u2264 :data:`max_reminders`) of actionable reminders.          each",
       "id": "services_rationale_25"
     },
@@ -29843,7 +30275,7 @@
       "file_type": "rationale",
       "source_file": "backend/reminders/application/services.py",
       "source_location": "L95",
-      "community": 28,
+      "community": 795,
       "norm_label": "``(course, lesson_id)`` for the next lesson to study, or ``none``.          pick",
       "id": "services_rationale_95"
     },
@@ -29879,7 +30311,7 @@
       "file_type": "code",
       "source_file": "backend/reminders/infrastructure/repository.py",
       "source_location": "L26",
-      "community": 28,
+      "community": 795,
       "norm_label": "reminderrepository",
       "id": "repository_reminderrepository"
     },
@@ -31121,7 +31553,7 @@
       "file_type": "code",
       "source_file": "backend/writing/application/services.py",
       "source_location": "L204",
-      "community": 287,
+      "community": 790,
       "norm_label": ".chat_reply()",
       "id": "services_writingcoachservice_chat_reply"
     },
@@ -31220,7 +31652,7 @@
       "file_type": "rationale",
       "source_file": "backend/writing/application/services.py",
       "source_location": "L212",
-      "community": 287,
+      "community": 790,
       "norm_label": "the tutor's next conversational turn given the running ``history``.",
       "id": "services_rationale_212"
     },
@@ -31454,7 +31886,7 @@
       "file_type": "code",
       "source_file": "backend/writing/infrastructure/repository.py",
       "source_location": "L1",
-      "community": 779,
+      "community": 742,
       "norm_label": "repository.py",
       "id": "backend_writing_infrastructure_repository_py"
     },
@@ -31463,7 +31895,7 @@
       "file_type": "code",
       "source_file": "backend/writing/infrastructure/repository.py",
       "source_location": "L11",
-      "community": 779,
+      "community": 742,
       "norm_label": "writingrepository",
       "id": "repository_writingrepository"
     },
@@ -31472,7 +31904,7 @@
       "file_type": "code",
       "source_file": "backend/writing/infrastructure/repository.py",
       "source_location": "L14",
-      "community": 779,
+      "community": 742,
       "norm_label": "create_session()",
       "id": "repository_create_session"
     },
@@ -31481,7 +31913,7 @@
       "file_type": "code",
       "source_file": "backend/writing/infrastructure/repository.py",
       "source_location": "L27",
-      "community": 779,
+      "community": 742,
       "norm_label": "get_session()",
       "id": "repository_get_session"
     },
@@ -31490,7 +31922,7 @@
       "file_type": "code",
       "source_file": "backend/writing/infrastructure/repository.py",
       "source_location": "L31",
-      "community": 779,
+      "community": 742,
       "norm_label": "recent_sessions()",
       "id": "repository_recent_sessions"
     },
@@ -31499,7 +31931,7 @@
       "file_type": "code",
       "source_file": "backend/writing/infrastructure/repository.py",
       "source_location": "L35",
-      "community": 779,
+      "community": 742,
       "norm_label": "save_session()",
       "id": "repository_save_session"
     },
@@ -31508,7 +31940,7 @@
       "file_type": "code",
       "source_file": "backend/writing/infrastructure/repository.py",
       "source_location": "L39",
-      "community": 779,
+      "community": 742,
       "norm_label": "delete_sessions()",
       "id": "repository_delete_sessions"
     },
@@ -34685,6 +35117,540 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "frontend/apps/mobile/app/_layout.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "app_layout",
+      "target": "app_layout_rootlayout",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L292",
+      "weight": 1.0,
+      "source": "designs_sentry",
+      "target": "designs_sentry_colors",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L411",
+      "weight": 1.0,
+      "source": "designs_sentry",
+      "target": "designs_sentry_components",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L494",
+      "weight": 1.0,
+      "source": "designs_sentry",
+      "target": "designs_sentry_do_s_and_don_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L381",
+      "weight": 1.0,
+      "source": "designs_sentry",
+      "target": "designs_sentry_elevation_depth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L543",
+      "weight": 1.0,
+      "source": "designs_sentry",
+      "target": "designs_sentry_iteration_guide",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L363",
+      "weight": 1.0,
+      "source": "designs_sentry",
+      "target": "designs_sentry_layout",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L275",
+      "weight": 1.0,
+      "source": "designs_sentry",
+      "target": "designs_sentry_overview",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L512",
+      "weight": 1.0,
+      "source": "designs_sentry",
+      "target": "designs_sentry_responsive_behavior",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L394",
+      "weight": 1.0,
+      "source": "designs_sentry",
+      "target": "designs_sentry_shapes",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L324",
+      "weight": 1.0,
+      "source": "designs_sentry",
+      "target": "designs_sentry_typography",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L296",
+      "weight": 1.0,
+      "source": "designs_sentry_colors",
+      "target": "designs_sentry_brand_accent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L321",
+      "weight": 1.0,
+      "source": "designs_sentry_colors",
+      "target": "designs_sentry_semantic",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L305",
+      "weight": 1.0,
+      "source": "designs_sentry_colors",
+      "target": "designs_sentry_surface",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L314",
+      "weight": 1.0,
+      "source": "designs_sentry_colors",
+      "target": "designs_sentry_text",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L326",
+      "weight": 1.0,
+      "source": "designs_sentry_typography",
+      "target": "designs_sentry_font_family",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L334",
+      "weight": 1.0,
+      "source": "designs_sentry_typography",
+      "target": "designs_sentry_hierarchy",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L360",
+      "weight": 1.0,
+      "source": "designs_sentry_typography",
+      "target": "designs_sentry_note_on_font_substitutes",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L355",
+      "weight": 1.0,
+      "source": "designs_sentry_typography",
+      "target": "designs_sentry_principles",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L372",
+      "weight": 1.0,
+      "source": "designs_sentry_layout",
+      "target": "designs_sentry_grid_container",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L365",
+      "weight": 1.0,
+      "source": "designs_sentry_layout",
+      "target": "designs_sentry_spacing_system",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L378",
+      "weight": 1.0,
+      "source": "designs_sentry_layout",
+      "target": "designs_sentry_whitespace_philosophy",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L391",
+      "weight": 1.0,
+      "source": "designs_sentry_elevation_depth",
+      "target": "designs_sentry_decorative_depth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L396",
+      "weight": 1.0,
+      "source": "designs_sentry_shapes",
+      "target": "designs_sentry_border_radius_scale",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L408",
+      "weight": 1.0,
+      "source": "designs_sentry_shapes",
+      "target": "designs_sentry_photography_geometry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L415",
+      "weight": 1.0,
+      "source": "designs_sentry_components",
+      "target": "designs_sentry_buttons",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L434",
+      "weight": 1.0,
+      "source": "designs_sentry_components",
+      "target": "designs_sentry_cards_containers",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L451",
+      "weight": 1.0,
+      "source": "designs_sentry_components",
+      "target": "designs_sentry_inputs_forms",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L460",
+      "weight": 1.0,
+      "source": "designs_sentry_components",
+      "target": "designs_sentry_navigation",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L469",
+      "weight": 1.0,
+      "source": "designs_sentry_components",
+      "target": "designs_sentry_pills_badges_and_highlight_chips",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L477",
+      "weight": 1.0,
+      "source": "designs_sentry_components",
+      "target": "designs_sentry_signature_components",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L496",
+      "weight": 1.0,
+      "source": "designs_sentry_do_s_and_don_ts",
+      "target": "designs_sentry_do",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L504",
+      "weight": 1.0,
+      "source": "designs_sentry_do_s_and_don_ts",
+      "target": "designs_sentry_don_t",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L514",
+      "weight": 1.0,
+      "source": "designs_sentry_responsive_behavior",
+      "target": "designs_sentry_breakpoints",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L531",
+      "weight": 1.0,
+      "source": "designs_sentry_responsive_behavior",
+      "target": "designs_sentry_collapsing_strategy",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L538",
+      "weight": 1.0,
+      "source": "designs_sentry_responsive_behavior",
+      "target": "designs_sentry_image_behavior",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/docs/designs/sentry.md",
+      "source_location": "L526",
+      "weight": 1.0,
+      "source": "designs_sentry_responsive_behavior",
+      "target": "designs_sentry_touch_targets",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L39",
+      "weight": 1.0,
+      "source": "design_index",
+      "target": "design_index_design_map",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L47",
+      "weight": 1.0,
+      "source": "design_index",
+      "target": "design_index_design_meta",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L37",
+      "weight": 1.0,
+      "source": "design_index",
+      "target": "design_index_designs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L54",
+      "weight": 1.0,
+      "source": "design_index",
+      "target": "design_index_getdesign",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L58",
+      "weight": 1.0,
+      "source": "design_index",
+      "target": "design_index_resolvedesign",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L68",
+      "weight": 1.0,
+      "source": "design_index",
+      "target": "design_index_resolvetheme",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "re_exports",
+      "context": "export",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L35",
+      "weight": 1.0,
+      "source": "design_index",
+      "target": "design_sentry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "re_exports",
+      "context": "re-export",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L35",
+      "weight": 1.0,
+      "source": "design_index",
+      "target": "design_sentry_sentrydesign",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L59",
+      "weight": 1.0,
+      "source": "design_index_resolvedesign",
+      "target": "design_index_getdesign",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/index.ts",
+      "source_location": "L69",
+      "weight": 1.0,
+      "source": "design_index_resolvetheme",
+      "target": "design_index_getdesign",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L67",
+      "weight": 1.0,
+      "source": "design_sentry",
+      "target": "design_sentry_dark_neutral",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L79",
+      "weight": 1.0,
+      "source": "design_sentry",
+      "target": "design_sentry_light_neutral",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "design_sentry",
+      "target": "design_sentry_palettefor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L111",
+      "weight": 1.0,
+      "source": "design_sentry",
+      "target": "design_sentry_sentrydesign",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L90",
+      "weight": 1.0,
+      "source": "design_sentry",
+      "target": "design_sentry_type",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/packages/core/src/design/sentry.ts",
+      "source_location": "L106",
+      "weight": 1.0,
+      "source": "design_sentry",
+      "target": "design_sentry_type_px",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "frontend/apps/web/src/components/navBar.js",
       "source_location": "L39",
       "weight": 1.0,
@@ -36742,56 +37708,6 @@
       "confidence_score": 1.0,
       "source": "frontend_packages_core_src_design_midnight_ts",
       "target": "midnight_palettefor"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/design/index.ts",
-      "source_location": "L52",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_packages_core_src_design_index_ts",
-      "target": "index_getdesign"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/design/index.ts",
-      "source_location": "L56",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_packages_core_src_design_index_ts",
-      "target": "index_resolvedesign"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/design/index.ts",
-      "source_location": "L66",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "frontend_packages_core_src_design_index_ts",
-      "target": "index_resolvetheme"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/design/index.ts",
-      "source_location": "L57",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_getdesign",
-      "target": "index_resolvedesign"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/packages/core/src/design/index.ts",
-      "source_location": "L67",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_getdesign",
-      "target": "index_resolvetheme"
     },
     {
       "relation": "contains",
@@ -80415,5 +81331,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "d8a4be2aa35dda3d87e63cbbcbb4885f812659c0"
+  "built_at_commit": "8a54c5d543404c59bbf4994de395bd194cad8553"
 }
