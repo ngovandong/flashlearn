@@ -3,15 +3,19 @@
  * Design-token guardrail (`npm run lint:design`).
  *
  * Fails when UI code bypasses the design system:
- *  - Web SCSS/JS: hardcoded hex colours, raw numeric rgba() colours,
- *    font-sizes that should be $fs-* type tokens, raw border-radius values.
+ *  - Web SCSS/JS: hardcoded hex colours, hardcoded white text/fills, raw
+ *    numeric rgba() colours, font-sizes that should be $fs-* type tokens,
+ *    raw border-radius values.
  *  - Mobile: inline (non-StyleSheet) numeric fontSize/borderRadius and
- *    hardcoded hex colours. Static `StyleSheet.create` blocks at module
- *    scope cannot read tokens, so their numeric values are not checked —
- *    new code should put token values inline instead.
+ *    hardcoded hex colours (white included — use onPrimary/onAccent tokens;
+ *    white is only allowed per-file for text over images/scrims and on
+ *    fixed-hue tiles). Static `StyleSheet.create` blocks at module scope
+ *    cannot read tokens, so their numeric values are not checked — new code
+ *    should put token values inline instead.
  *
  * Intentional exceptions are documented inline below (token definitions,
- * artwork, game scenes, chart series, semantic values). Keep the list short.
+ * artwork, game scenes, chart series, semantic values, image scrims). Keep
+ * the list short and per-file.
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -76,6 +80,12 @@ const SCSS_ALLOWED_HEX = new Set([
   "#2e385614", // learn-screen one-off shadow tint
   "#0d1030", // competition scene backdrop (artwork)
 ]);
+// Files allowed a literal white `color:` (text/icon over an image scrim or
+// game-scene backdrop, where a theme token cannot guarantee contrast).
+const SCSS_WHITE_COLOR_EXCEPTIONS = new Set([
+  "apps/web/src/styles/sass/components/home/_term_manager.scss", // remove-photo icon on dark image scrim
+  "apps/web/src/styles/sass/components/home/_competition.scss", // blaster label on game-scene backdrop
+]);
 const RADIUS_EXCEPTIONS = new Set([
   "2px", "3px", "4px", "5px", "6px", "10px", // micro radii (inputs, dots, tiles)
   "0.2rem", "0.3rem", "0.6rem", "1.5rem", "2rem", "4rem", // hero/pill-adjacent one-offs
@@ -93,6 +103,12 @@ for (const file of walk(join(FRONTEND, "apps/web/src/styles/sass"), [".scss"])) 
       }
     }
     checkRgba(file, line, text);
+    if (
+      !SCSS_WHITE_COLOR_EXCEPTIONS.has(rel) &&
+      /(^|\s)color:\s*(white\b|#fff\b|#ffffff\b|rgba\(\s*255,\s*255,\s*255)/.test(text)
+    ) {
+      fail(file, line, "white-color", "hardcoded white text colour — use $on-primary / $on-cover / a text token");
+    }
     for (const m of text.matchAll(/font-size:\s*([\d.]+)(rem|px)/g)) {
       const px = m[2] === "rem" ? parseFloat(m[1]) * 16 : parseFloat(m[1]);
       const nearest = Math.min(...TYPE_SCALE.map((s) => Math.abs(s - px)));
@@ -114,18 +130,31 @@ const WEB_JS_SKIP = [
   "apps/web/src/utils/themeController.js", // token materialization (+ glass)
   "apps/web/src/components/dragonAvatar.js", // mascot artwork
 ];
-const WEB_JS_ALLOWED_HEX = new Set(["#ffffff", "#fff", "#ffd700"]); // on-colour text, star gold
+const WEB_JS_ALLOWED_HEX = new Set(["#ffd700"]); // star gold
+// Per-file white exceptions: solid white text on the (design-independent)
+// error fill, where the on-primary token would be ink in dark designs.
+const WEB_JS_ALLOWED_HEX_BY_FILE = new Map([
+  ["apps/web/src/pages/home/deckDetail/footerButtons.js", new Set(["#ffffff"])],
+  ["apps/web/src/components/ui/Button.js", new Set(["#ffffff"])],
+]);
 
 for (const file of walk(join(FRONTEND, "apps/web/src"), [".js"])) {
   const rel = relative(FRONTEND, file);
   if (rel.includes("__snapshots__") || rel.endsWith(".test.js")) continue;
   if (WEB_JS_SKIP.includes(rel)) continue;
   if (rel.includes("/competition/games/") || rel.includes("/competition/three/")) continue; // game artwork
+  const allowedHex = new Set([
+    ...WEB_JS_ALLOWED_HEX,
+    ...(WEB_JS_ALLOWED_HEX_BY_FILE.get(rel) ?? []),
+  ]);
   linesOf(file).forEach((text, i) => {
     for (const m of text.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
-      if (!WEB_JS_ALLOWED_HEX.has(m[0].toLowerCase())) {
+      if (!allowedHex.has(m[0].toLowerCase())) {
         fail(file, i + 1, "hex", `${m[0]} — use a var(--fl-*) token`);
       }
+    }
+    if (/(color|backgroundColor|background|borderColor)\s*:\s*["']white["']/.test(text)) {
+      fail(file, i + 1, "white", 'hardcoded "white" — use a var(--fl-*) token');
     }
     checkRgba(file, i + 1, text);
   });
@@ -143,9 +172,12 @@ const MOBILE_SKIP_FILES = new Set([
 const MOBILE_ALLOWED_HEX_BY_FILE = new Map([
   // Speaking-coach chart series colours (per-metric data colours).
   ["apps/mobile/app/(app)/speaking/[id].tsx", new Set(["#8b5cf6", "#06b6d4", "#f59e0b", "#10b981"])],
+  // White text over image scrims / fixed-hue avatar colours (not theme fills).
+  ["apps/mobile/app/(app)/courses/[courseSlug]/[lessonId].tsx", new Set(["#fff", "#ffffff"])],
+  // White icon on solid (fixed-hue) feature tiles.
+  ["apps/mobile/src/components/ui/FeatureTile.tsx", new Set(["#ffffff"])],
 ]);
 const MOBILE_ALLOWED_HEX = new Set([
-  "#ffffff", "#fff", // white on saturated fills (gradient buttons, chat bubbles)
   "#2fbf71", // online status dot in a static stylesheet
   "#000000", // image caption scrim
   "#f5a623", // star gold
@@ -180,6 +212,9 @@ for (const file of mobileFiles) {
       if (!allowed.has(m[0].toLowerCase())) {
         fail(file, i + 1, "hex", `${m[0]} — use tokens (t.neutral/t.palette/t.semantic)`);
       }
+    }
+    if (/(color|backgroundColor)\s*:\s*["']white["']/.test(lineText)) {
+      fail(file, i + 1, "white", 'hardcoded "white" — use onPrimary/onAccent tokens');
     }
   });
 }
