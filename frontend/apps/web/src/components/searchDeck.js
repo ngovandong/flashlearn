@@ -16,9 +16,9 @@ const Search = styled("div")(({ theme }) => ({
   marginRight: "1rem",
   width: "100%",
   [theme.breakpoints.up("sm")]: {
-    marginLeft: theme.spacing(1),
-    marginRight: "1.5rem",
-    width: "auto",
+    marginLeft: 0,
+    marginRight: 0,
+    width: "100%",
   },
 }));
 
@@ -41,6 +41,7 @@ const StyledInputBase = styled(InputBase)(({ theme, isfocus }) => ({
     paddingLeft: `calc(1em + ${theme.spacing(4)})`,
     transition: theme.transitions.create("width"),
     width: "100%",
+    maxWidth: "100%",
     "::placeholder": {
       color: "var(--fl-text-minor)",
     },

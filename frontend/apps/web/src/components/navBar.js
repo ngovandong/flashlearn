@@ -100,7 +100,7 @@ function ResponsiveAppBar()
       sx={{ borderBottom: ".0625rem solid var(--fl-border)", top: 0, zIndex: 1100 }}
     >
       <Container maxWidth="xxl">
-        <Toolbar disableGutters>
+        <Toolbar disableGutters sx={{ gap: "0.5rem" }}>
           <Box
             component="img"
             src="/icons/flashlearn.svg"
@@ -114,7 +114,7 @@ function ResponsiveAppBar()
             sx={{
               flexGrow: 1,
               minWidth: 0,
-              alignSelf: "stretch",
+              alignItems: "center",
               flexWrap: "nowrap",
               display: { xs: "none", lg: "flex" },
             }}
@@ -125,6 +125,8 @@ function ResponsiveAppBar()
                 <NavLink
                   key={link.link}
                   data-tour={link.tour}
+                  aria-label={link.name}
+                  title={link.name}
                   end={link.link === ""}
                   className={({ isActive }) =>
                     isActive ? "nav-item nav-item--active" : "nav-item"
@@ -132,7 +134,13 @@ function ResponsiveAppBar()
                   to={link.link}
                 >
                   {Icon && <Icon fontSize="small" />}
-                  {link.name}
+                  <Box
+                    component="span"
+                    className="nav-item__label"
+                    sx={{ display: { lg: "none", xl: "block" } }}
+                  >
+                    {link.name}
+                  </Box>
                 </NavLink>
               );
             })}
@@ -150,6 +158,7 @@ function ResponsiveAppBar()
               sx={{
                 width: 44,
                 height: 44,
+                borderRadius: "999px",
                 background: "var(--fl-primary)",
                 "&:hover": { background: "var(--fl-primary-dark)" },
               }}
@@ -180,7 +189,7 @@ function ResponsiveAppBar()
                 sx={{
                   color: "var(--fl-text-muted)",
                   padding: ".25rem 3rem .25rem 1rem",
-                  fontSize: "0.875",
+                  fontSize: "var(--fl-type-14)",
                 }}
                 onClick={handleClickDeck}
               >
@@ -195,6 +204,7 @@ function ResponsiveAppBar()
             sx={{
               flexShrink: 1,
               minWidth: 0,
+              width: { sm: "11rem", lg: "12rem", xl: "16rem" },
               display: { xs: "none", sm: "block" },
             }}
           >

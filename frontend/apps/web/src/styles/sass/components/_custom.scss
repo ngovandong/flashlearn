@@ -9,61 +9,35 @@
 .nav-item {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
+    justify-content: center;
+    gap: 0.45rem;
+    height: 2.5rem;
+    padding: 0 0.8rem;
+    margin: 0 0.15rem;
+    border-radius: $radius-pill;
     white-space: nowrap;
+    flex-shrink: 0;
     text-decoration: none;
     color: $minor-text-color;
+    font-size: $fs-14;
     font-weight: 600;
-    margin: 0 $normal-font-size;
-    height: $nav-height;
     line-height: 1.2;
-    position: relative;
-    transition: color 0.18s $ease;
+    transition: background-color 0.18s $ease, color 0.18s $ease;
 
     svg {
         font-size: $fs-20;
-    }
-}
-
-// Tighten link spacing on narrower desktops so the row never overflows.
-@media (max-width: 1100px) {
-    .nav-item {
-        margin: 0 0.5rem;
-        font-size: $normal-font-size;
+        flex-shrink: 0;
     }
 }
 
 .nav-item:hover {
+    background-color: $surface-2;
     color: $main-text-color;
 }
 
-.nav-item:hover::after {
-    height: 0.1875rem;
-    width: 100%;
-    border-top-left-radius: 0.25rem;
-    border-top-right-radius: 0.25rem;
-    bottom: 0;
-    content: " ";
-    left: 0;
-    position: absolute;
-    background-color: $hover-purple;
-}
-
-
 .nav-item--active {
+    background-color: rgba(var(--fl-primary-rgb), 0.12);
     color: $main-purple;
-}
-
-.nav-item--active::after {
-    height: 0.1875rem;
-    width: 100%;
-    border-top-left-radius: 0.25rem;
-    border-top-right-radius: 0.25rem;
-    bottom: 0;
-    content: " ";
-    left: 0;
-    position: absolute;
-    background-color: $main-purple;
 }
 
 // Mobile navigation: a horizontal, scrollable pill bar that always shows every
