@@ -14,9 +14,13 @@
 import { darken, lighten, type Neutral, type Palette } from "../theme";
 import type { DesignDefinition } from "./types";
 
+const COVER_GRADIENT: [string, string] = ["#c2185b", "#880e4f"];
+
 function paletteFor(mode: "light" | "dark"): Palette {
   if (mode === "dark") {
     const primary = "#f7f4ef"; // Ivory
+    const accent = "#fd429c";
+    const accent2 = "#fd9fcb";
     return {
       id: "midnight",
       name: "Midnight",
@@ -27,16 +31,25 @@ function paletteFor(mode: "light" | "dark"): Palette {
       primarySoft: "#313032",
       onPrimary: "#101012",
       gradient: ["#f7f4ef", "#e9e2d2"],
-      accent: "#fd429c",
+      accent,
       accentStrong: "#e0227f",
-      accent2: "#fd9fcb",
+      // Ink text on the pink fills needs the hover to stay light, not darker.
+      accentHover: lighten(accent, 0.06),
+      onAccent: "#101012",
+      accentText: accent,
+      accent2,
       accent2Strong: "#f97bb8",
-      onAccent: "#ffffff",
+      accent2Hover: lighten(accent2, 0.06),
       onAccent2: "#101012",
+      accent2Text: accent2,
+      coverGradient: COVER_GRADIENT,
+      onCover: "#ffffff",
       logoRotate: 0,
     };
   }
   const primary = "#171116"; // Near-black plum (dark pill on ivory paper)
+  const accent = "#fd429c";
+  const accent2 = "#e64468";
   return {
     id: "midnight",
     name: "Midnight",
@@ -47,12 +60,18 @@ function paletteFor(mode: "light" | "dark"): Palette {
     primarySoft: "#e9e2d2",
     onPrimary: "#f7f4ef",
     gradient: ["#2b2438", "#171116"],
-    accent: "#fd429c",
-    accentStrong: "#d6336c",
-    accent2: "#e64468",
+    accent,
+    accentStrong: "#c2185b",
+    accentHover: lighten(accent, 0.06),
+    onAccent: "#171116",
+    accentText: "#c2185b",
+    accent2,
     accent2Strong: "#c93354",
-    onAccent: "#ffffff",
-    onAccent2: "#ffffff",
+    accent2Hover: lighten(accent2, 0.08),
+    onAccent2: "#171116",
+    accent2Text: "#c93354",
+    coverGradient: COVER_GRADIENT,
+    onCover: "#ffffff",
     logoRotate: 0,
   };
 }
@@ -106,6 +125,7 @@ export const midnightDesign: DesignDefinition = {
   description:
     "Near-black listening-room look: ivory pill buttons, warm neutrals and editorial serif headings.",
   supports: { palettes: false, surfaces: false },
+  preview: { background: "#101012", surface: "#19191b", accent: "#fd429c" },
   resolveColors: (mode) => ({
     palette: paletteFor(mode),
     neutral: mode === "dark" ? DARK_NEUTRAL : LIGHT_NEUTRAL,

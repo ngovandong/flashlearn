@@ -184,9 +184,10 @@
                 }
             }
 
-            // Solid preview: an opaque white slab.
+            // Solid preview: an opaque slab. $app-background (not $surface) so
+            // it stays opaque even while Liquid Glass is active.
             &--solid &__pane--front {
-                background: $surface;
+                background: $app-background;
                 border-color: rgba(0, 0, 0, 0.06);
                 box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
             }

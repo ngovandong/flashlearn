@@ -19,9 +19,22 @@
     --fl-accent: #2ec5ea;
     --fl-accent-rgb: 46, 197, 234;
     --fl-accent-strong: #28adcd;
+    --fl-accent-hover: #28adcd;
     --fl-accent-2: #9447eb;
     --fl-accent-2-rgb: 148, 71, 235;
     --fl-accent-2-strong: #823ecf;
+    --fl-accent-2-hover: #823ecf;
+    --fl-on-accent: #1a1d29;
+    --fl-on-accent-2: #ffffff;
+    --fl-accent-text: #2ec5ea;
+    --fl-accent-2-text: #9447eb;
+    --fl-cover-gradient: linear-gradient(135deg, #4255ff 0%, #6c7aff 100%);
+    --fl-on-cover: rgba(255, 255, 255, 0.85);
+    --fl-error-text: #d32f2f;
+    --fl-success-text: #1b7f4f;
+    --fl-warning-text: #a15c00;
+    --fl-error-fill: #d32f2f;
+    --fl-error-fill-hover: #b71c1c;
 
     // Logo hue rotation (0 for the default Indigo palette)
     --fl-logo-rotate: 0deg;
@@ -88,4 +101,7 @@
     --fl-text-muted: #7b8499;
     --fl-border: #2a2f3b;
     --fl-border-strong: #353c4a;
+    --fl-error-text: #ff7873;
+    --fl-success-text: #59e8b5;
+    --fl-warning-text: #ffb74d;
 }

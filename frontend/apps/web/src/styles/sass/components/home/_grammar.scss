@@ -340,13 +340,14 @@ $gr-wrong: $error-red;
     --gr-hue: 0deg;
     position: relative;
 
-    // Paint a per-section, on-theme tint behind the cover content so each card
-    // reads distinctly, while the icon/level/Done badge keep their true colours.
+    // Paint a per-section tint behind the cover content so each card reads
+    // distinctly. The cover gradient stays saturated under hue-rotation, so
+    // the on-cover icon (and level/Done chips) keep their contrast.
     &::before {
         content: "";
         position: absolute;
         inset: 0;
-        background: $brand-gradient;
+        background: $cover-gradient;
         filter: hue-rotate(var(--gr-hue));
     }
 

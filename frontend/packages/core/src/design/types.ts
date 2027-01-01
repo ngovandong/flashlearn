@@ -21,6 +21,13 @@ export interface DesignSupport {
   surfaces: boolean;
 }
 
+/** Representative colours used to render a design-picker card. */
+export interface DesignPreview {
+  background: string;
+  surface: string;
+  accent: string;
+}
+
 /** Web measurements are CSS values (rem/px strings). */
 export interface WebDesignScale {
   fontFamily: string;
@@ -60,6 +67,8 @@ export interface DesignDefinition {
   name: string;
   description: string;
   supports: DesignSupport;
+  /** Representative colours for the design-picker card. */
+  preview: DesignPreview;
   /**
    * Resolve the effective brand palette + neutrals for a mode. Classic reads
    * the shared catalog (palette × mode); token-fixed designs ignore
@@ -78,6 +87,7 @@ export interface DesignMeta {
   name: string;
   description: string;
   supports: DesignSupport;
+  preview: DesignPreview;
 }
 
 export interface ResolveThemeOptions {
@@ -96,6 +106,7 @@ export interface ResolvedTheme {
   mode: "light" | "dark";
   palette: Palette;
   neutral: Neutral;
+  preview: DesignPreview;
   /** Effective surface (forced to "solid" for designs without surfaces). */
   surface: ThemeSurface;
   web: WebDesignScale;

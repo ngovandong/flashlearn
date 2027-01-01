@@ -55,14 +55,19 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
 
 const ItemContainer = styled(List)({
   backgroundColor: "var(--fl-surface)",
+  backdropFilter: "var(--fl-glass-backdrop, none)",
+  WebkitBackdropFilter: "var(--fl-glass-backdrop, none)",
   boxShadow: "var(--fl-shadow)",
   border: "1px solid var(--fl-border)",
   borderRadius: "4px",
   padding: "0.5rem",
   position: "absolute",
   top: "calc(100% + 0.5rem)",
-  left: 0,
   right: 0,
+  // At least as wide as the old fixed 30ch dropdown, even when the navbar
+  // search box itself is narrow; never wider than the viewport.
+  width: "max(30ch, 100%)",
+  maxWidth: "calc(100vw - 1rem)",
   overflow: "auto",
   maxHeight: "16rem",
   "&::-webkit-scrollbar": {

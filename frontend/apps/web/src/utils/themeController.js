@@ -10,6 +10,7 @@ import {
   DEFAULT_PALETTE,
   DEFAULT_SURFACE,
   THEME_STORAGE_KEY,
+  getSemanticText,
   resolveDesign,
   resolveTheme,
   rgbTriplet,
@@ -126,6 +127,7 @@ export function computeVars(mode, paletteId, surface, designId) {
   });
   const { palette, neutral } = theme;
   const glass = theme.surface === "glass";
+  const semanticText = getSemanticText(resolved);
 
   const base = {
       "--fl-primary": palette.primary,
@@ -140,11 +142,17 @@ export function computeVars(mode, paletteId, surface, designId) {
       "--fl-accent": palette.accent,
       "--fl-accent-rgb": rgbTriplet(palette.accent),
       "--fl-accent-strong": palette.accentStrong,
+      "--fl-accent-hover": palette.accentHover,
       "--fl-accent-2": palette.accent2,
       "--fl-accent-2-rgb": rgbTriplet(palette.accent2),
       "--fl-accent-2-strong": palette.accent2Strong,
+      "--fl-accent-2-hover": palette.accent2Hover,
       "--fl-on-accent": palette.onAccent,
       "--fl-on-accent-2": palette.onAccent2,
+      "--fl-accent-text": palette.accentText,
+      "--fl-accent-2-text": palette.accent2Text,
+      "--fl-cover-gradient": `linear-gradient(135deg, ${palette.coverGradient[0]} 0%, ${palette.coverGradient[1]} 100%)`,
+      "--fl-on-cover": palette.onCover,
 
       // Logo hue rotation so the brand mark matches the active palette.
       "--fl-logo-rotate": `${palette.logoRotate}deg`,
@@ -152,8 +160,13 @@ export function computeVars(mode, paletteId, surface, designId) {
       // Static semantic colours (correct/wrong feedback never re-themes).
       "--fl-error": "#ff7873",
       "--fl-error-rgb": "255, 120, 115",
+      "--fl-error-text": semanticText.error,
+      "--fl-error-fill": "#d32f2f",
+      "--fl-error-fill-hover": "#b71c1c",
       "--fl-success": "#59e8b5",
+      "--fl-success-text": semanticText.success,
       "--fl-warning": "#ff9800",
+      "--fl-warning-text": semanticText.warning,
 
       "--fl-bg": neutral.bg,
       "--fl-surface": neutral.surface,
@@ -243,7 +256,9 @@ export function buildMuiTheme(mode, paletteId, designId) {
             },
             MuiPaper: {
               styleOverrides: {
-                root: { borderRadius: remToPx(theme.web.cardRadius) },
+                // `rounded` only: the full-width AppBar and Drawers use the
+                // square `root` variant and must not get card corners.
+                rounded: { borderRadius: remToPx(theme.web.cardRadius) },
               },
             },
             MuiChip: {

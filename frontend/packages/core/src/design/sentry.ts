@@ -17,12 +17,16 @@
 import { darken, lighten, type Neutral, type Palette } from "../theme";
 import type { DesignDefinition } from "./types";
 
+const COVER_GRADIENT: [string, string] = ["#5b2ee5", "#371a7a"];
+
 function paletteFor(mode: "light" | "dark"): Palette {
   if (mode === "dark") {
     // On the violet canvas the primary action inverts: white fill, ink type
     // (the spec's button-inverted). Lime is the signature accent — fills and
     // highlights only; ink-on-lime chips keep the spec's contrast pairing.
     const primary = "#ffffff";
+    const accent = "#c2ef4e";
+    const accent2 = "#fa7faa";
     return {
       id: "sentry",
       name: "Sentry",
@@ -33,17 +37,25 @@ function paletteFor(mode: "light" | "dark"): Palette {
       primarySoft: "#352a57",
       onPrimary: "#1f1633",
       gradient: ["#ffffff", "#efefef"],
-      accent: "#c2ef4e",
+      accent,
       accentStrong: "#9ccc2e",
-      accent2: "#fa7faa",
-      accent2Strong: "#f0568f",
+      accentHover: darken(accent, 0.12),
       onAccent: "#1f1633",
+      accentText: accent,
+      accent2,
+      accent2Strong: "#f0568f",
+      accent2Hover: darken(accent2, 0.12),
       onAccent2: "#1f1633",
+      accent2Text: accent2,
+      coverGradient: COVER_GRADIENT,
+      onCover: "#ffffff",
       logoRotate: 0,
     };
   }
   // On white the primary is the near-black violet (button-primary).
   const primary = "#150f23";
+  const accent = "#c2ef4e";
+  const accent2 = "#fa7faa";
   return {
     id: "sentry",
     name: "Sentry",
@@ -54,13 +66,19 @@ function paletteFor(mode: "light" | "dark"): Palette {
     primarySoft: "#e9e6f2",
     onPrimary: "#ffffff",
     gradient: ["#1f1633", "#150f23"],
-    accent: "#c2ef4e",
+    accent,
     // Lime/pink as *text* on white needs the deepened variants to pass AA.
     accentStrong: "#55750c",
-    accent2: "#fa7faa",
-    accent2Strong: "#c2185b",
+    accentHover: darken(accent, 0.12),
     onAccent: "#1f1633",
+    accentText: "#55750c",
+    accent2,
+    accent2Strong: "#c2185b",
+    accent2Hover: darken(accent2, 0.12),
     onAccent2: "#1f1633",
+    accent2Text: "#c2185b",
+    coverGradient: COVER_GRADIENT,
+    onCover: "#ffffff",
     logoRotate: 0,
   };
 }
@@ -118,6 +136,7 @@ export const sentryDesign: DesignDefinition = {
   description:
     "Deep violet midnight with electric lime accents and Rubik type — the developer-console look.",
   supports: { palettes: false, surfaces: false },
+  preview: { background: "#1f1633", surface: "#150f23", accent: "#c2ef4e" },
   resolveColors: (mode) => ({
     palette: paletteFor(mode),
     neutral: mode === "dark" ? DARK_NEUTRAL : LIGHT_NEUTRAL,
@@ -150,7 +169,7 @@ export const sentryDesign: DesignDefinition = {
   },
   native: {
     fontFamily: "Rubik",
-    fontFamilySerif: "SpaceGrotesk",
+    fontFamilySerif: "Space Grotesk",
     radii: { sm: 6, md: 8, lg: 10, xl: 12, pill: 999 },
     spacing: { xs: 4, sm: 8, md: 12, lg: 16, xl: 24 },
     type: TYPE_PX,

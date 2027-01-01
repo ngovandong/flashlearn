@@ -16,6 +16,7 @@ import { sentryDesign } from "./sentry";
 import type {
   DesignDefinition,
   DesignMeta,
+  DesignPreview,
   ResolveThemeOptions,
   ResolvedTheme,
 } from "./types";
@@ -23,6 +24,7 @@ import type {
 export type {
   DesignDefinition,
   DesignMeta,
+  DesignPreview,
   DesignSupport,
   NativeDesignScale,
   ResolveThemeOptions,
@@ -49,6 +51,7 @@ export const DESIGN_META: DesignMeta[] = DESIGNS.map((d) => ({
   name: d.name,
   description: d.description,
   supports: d.supports,
+  preview: d.preview,
 }));
 
 export function getDesign(id: string | null | undefined): DesignDefinition {
@@ -77,5 +80,14 @@ export function resolveTheme(opts: ResolveThemeOptions): ResolvedTheme {
   const surface: ThemeSurface = design.supports.surfaces
     ? resolveSurface(opts.surface)
     : "solid";
-  return { design, mode, palette, neutral, surface, web: design.web, native: design.native };
+  return {
+    design,
+    mode,
+    palette,
+    neutral,
+    preview: design.preview,
+    surface,
+    web: design.web,
+    native: design.native,
+  };
 }

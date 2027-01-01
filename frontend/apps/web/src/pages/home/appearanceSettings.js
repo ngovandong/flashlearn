@@ -27,6 +27,9 @@ const MODE_OPTIONS = [
 ];
 
 function SurfaceOption({ meta, selected, onSelect }) {
+  // Design options carry representative colours; surface options keep the
+  // gradient scene that the SCSS classes (--solid / --glass) style.
+  const preview = meta.preview;
   return (
     <button
       type="button"
@@ -36,9 +39,29 @@ function SurfaceOption({ meta, selected, onSelect }) {
       onClick={() => onSelect(meta.id)}
       aria-pressed={selected}
     >
-      <span className="surface-option__preview" aria-hidden="true">
-        <span className="surface-option__pane" />
-        <span className="surface-option__pane surface-option__pane--front" />
+      <span
+        className="surface-option__preview"
+        aria-hidden="true"
+        style={preview ? { background: preview.background } : undefined}
+      >
+        <span
+          className="surface-option__pane"
+          style={
+            preview
+              ? {
+                  background: preview.accent,
+                  top: "0.35rem",
+                  left: "0.35rem",
+                  width: "55%",
+                  height: "1.1rem",
+                }
+              : undefined
+          }
+        />
+        <span
+          className="surface-option__pane surface-option__pane--front"
+          style={preview ? { background: preview.surface } : undefined}
+        />
       </span>
       <span className="surface-option__text">
         <span className="surface-option__name">
@@ -77,6 +100,7 @@ function AppearanceSettings() {
     useAppTheme();
   const currentUser = useSelector(selectUser);
   const isAdmin = !!currentUser?.is_superuser;
+  const hidesPaletteOrSurface = !designMeta.supports.palettes || !designMeta.supports.surfaces;
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [applying, setApplying] = useState(false);
   const [banner, setBanner] = useState(null);
@@ -235,6 +259,9 @@ function AppearanceSettings() {
             This overwrites the design, color mode, palette, and surface of every user with the
             appearance you have selected above. It runs in the background — users will pick up the
             new theme the next time they load the app.
+            {hidesPaletteOrSurface
+              ? " This also replaces each user's saved Classic color theme and surface style with yours."
+              : ""}
           </DialogContentText>
         </DialogContent>
         <DialogActions>

@@ -152,9 +152,9 @@ function ResponsiveAppBar()
                 height: 44,
                 borderRadius: "999px",
                 background: "var(--fl-primary)",
-                "&:hover": { background: "var(--fl-primary-dark)" },
+                color: "var(--fl-on-primary)",
+                "&:hover": { background: "var(--fl-primary-dark)", color: "var(--fl-on-primary)" },
               }}
-              color="white"
               id="basic-button"
               aria-controls={open ? "basic-menu" : undefined}
               aria-haspopup="true"
@@ -209,6 +209,7 @@ function ResponsiveAppBar()
                 data-tour="account"
                 sx={{
                   p: 0.25,
+                  borderRadius: "50%",
                   border: "2px solid transparent",
                   transition: "border-color 0.18s ease",
                   "&:hover": { borderColor: "var(--fl-primary-hover)" },
@@ -335,8 +336,8 @@ function ResponsiveAppBar()
                   borderRadius: "0.55rem",
                   px: 1.25,
                   py: 0.85,
-                  color: "var(--fl-error)",
-                  "& .MuiListItemIcon-root": { minWidth: 34, color: "var(--fl-error)" },
+                  color: "var(--fl-error-text)",
+                  "& .MuiListItemIcon-root": { minWidth: 34, color: "var(--fl-error-text)" },
                   "&:hover": { backgroundColor: "rgba(var(--fl-error-rgb), 0.1)" },
                 }}
               >

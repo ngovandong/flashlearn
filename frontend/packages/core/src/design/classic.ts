@@ -14,6 +14,7 @@ export const classicDesign: DesignDefinition = {
   name: "Classic",
   description: "The original FlashLearn look — colour palettes and Liquid Glass included.",
   supports: { palettes: true, surfaces: true },
+  preview: { background: "#f6f7fb", surface: "#ffffff", accent: "#4255ff" },
   resolveColors: (mode, paletteId) => ({
     palette: getPalette(paletteId ?? ""),
     neutral: NEUTRALS[mode],

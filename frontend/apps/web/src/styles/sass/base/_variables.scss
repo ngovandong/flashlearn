@@ -19,9 +19,18 @@ $on-color: #ffffff;
 
 // Themeable harmonious accents (derived from the primary, resolve to CSS vars)
 $blue: var(--fl-accent);
-$blue-hover: var(--fl-accent-strong);
+$blue-hover: var(--fl-accent-hover);
+$accent-text: var(--fl-accent-text);
 $yellow: var(--fl-accent-2);
-$yellow-hover: var(--fl-accent-2-strong);
+$yellow-hover: var(--fl-accent-2-hover);
+$accent-2-text: var(--fl-accent-2-text);
+$cover-gradient: var(--fl-cover-gradient);
+$on-cover: var(--fl-on-cover);
+$error-text-color: var(--fl-error-text);
+$success-text-color: var(--fl-success-text);
+$warning-text-color: var(--fl-warning-text);
+$error-fill: var(--fl-error-fill);
+$error-fill-hover: var(--fl-error-fill-hover);
 
 // Themeable brand (resolve to CSS variables)
 $main-purple: var(--fl-primary);

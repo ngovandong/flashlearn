@@ -34,9 +34,9 @@ const VARIANT_SX = {
     "&.Mui-disabled": { color: "var(--fl-text-muted)" },
   },
   danger: {
-    backgroundColor: "var(--fl-error)",
+    backgroundColor: "var(--fl-error-fill)",
     color: "#ffffff",
-    "&:hover": { filter: "brightness(0.95)" },
+    "&:hover": { backgroundColor: "var(--fl-error-fill-hover)" },
     "&.Mui-disabled": {
       backgroundColor: "var(--fl-primary-soft)",
       color: "var(--fl-text-muted)",

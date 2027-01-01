@@ -33,4 +33,6 @@ export {
   CATEGORY_ORDER,
   getPalette,
   resolveMode,
+  getSemanticText,
+  SEMANTIC_TEXT,
 } from "@flashlearn/core";
