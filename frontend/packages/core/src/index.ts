@@ -10,6 +10,7 @@ export * from "./exampleText";
 export * from "./imageURL";
 export * from "./constants";
 export * from "./theme";
+export * from "./design";
 export * from "./revise";
 export * from "./reminders";
 export * from "./quickRevise";

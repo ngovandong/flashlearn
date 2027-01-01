@@ -82,6 +82,7 @@ export interface UserSettings {
   theme_mode?: string;
   theme_palette?: string;
   theme_surface?: string;
+  theme_design?: string;
   daily_reminder?: boolean;
   reminder_email?: string;
   [key: string]: unknown;

@@ -12,6 +12,10 @@ export const THEME_STORAGE_KEY = "fl-theme";
 export const SETTING_MODE_KEY = "theme_mode";
 export const SETTING_PALETTE_KEY = "theme_palette";
 export const SETTING_SURFACE_KEY = "theme_surface";
+export const SETTING_DESIGN_KEY = "theme_design";
+
+/** Default design system id. Unknown ids fall back to this. */
+export const DEFAULT_DESIGN = "classic";
 
 export type ThemeMode = "light" | "dark" | "system";
 
