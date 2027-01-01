@@ -33,6 +33,7 @@ export function resolveMode(mode) {
 function designScaleVars(web) {
   const vars = {
     "--fl-font-sans": web.fontFamily,
+    "--fl-font-serif": web.fontFamilySerif || web.fontFamily,
     "--fl-font-mono": web.fontFamilyMono,
     "--fl-radius-sm": web.radii.sm,
     "--fl-radius-md": web.radii.md,
@@ -211,7 +212,18 @@ export function buildMuiTheme(mode, paletteId, designId) {
       ? {}
       : {
           shape: { borderRadius: remToPx(theme.web.radii.md) },
-          typography: { fontFamily: theme.web.fontFamily },
+          typography: {
+            fontFamily: theme.web.fontFamily,
+            ...(theme.web.fontFamilySerif
+              ? {
+                  h1: { fontFamily: theme.web.fontFamilySerif },
+                  h2: { fontFamily: theme.web.fontFamilySerif },
+                  h3: { fontFamily: theme.web.fontFamilySerif },
+                  h4: { fontFamily: theme.web.fontFamilySerif },
+                  h5: { fontFamily: theme.web.fontFamilySerif },
+                }
+              : {}),
+          },
           components: {
             MuiButton: {
               styleOverrides: {

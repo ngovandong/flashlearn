@@ -39,6 +39,7 @@
     // Design scale fallbacks (Classic) — overridden inline by themeController
     // from the active design. Keep in sync with packages/core classic.ts.
     --fl-font-sans: san-fran, Helvetica, sans-serif;
+    --fl-font-serif: san-fran, Helvetica, sans-serif;
     --fl-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
     --fl-radius-sm: 0.5rem;
     --fl-radius-md: 0.75rem;

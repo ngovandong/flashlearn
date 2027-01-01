@@ -105,7 +105,10 @@ export interface Tokens {
   /** Shared button shape from the active design. */
   buttonRadius: number;
   buttonHeight: number;
-  buttonFontWeight: "600" | "700" | "800";
+  buttonFontWeight: "500" | "600" | "700" | "800";
+  /** Font families from the active design (undefined = platform default). */
+  fontFamily?: string;
+  fontFamilySerif?: string;
   /** Soft elevation shadow (iOS + Android). */
   shadow: ViewStyle;
   /** Stronger shadow for hero / floating surfaces. */
@@ -220,6 +223,8 @@ export function useTokens(): Tokens {
       buttonRadius: theme.native.buttonRadius,
       buttonHeight: theme.native.buttonHeight,
       buttonFontWeight: theme.native.buttonFontWeight,
+      fontFamily: theme.native.fontFamily,
+      fontFamilySerif: theme.native.fontFamilySerif,
       shadow: makeShadow(resolvedMode, false, theme.native.elevation),
       shadowStrong: makeShadow(resolvedMode, true, theme.native.elevation),
       semantic: { error: "#e5484d", success: "#2e9e6b", warning: "#e0992f" },

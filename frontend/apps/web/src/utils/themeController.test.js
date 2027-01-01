@@ -20,6 +20,23 @@ describe("computeVars (Classic baseline)", () => {
     }
   );
 
+  test("midnight design uses its own colours and ignores palette/surface", () => {
+    const dark = computeVars("dark", "emerald", "glass", "midnight");
+    expect(dark.vars["--fl-primary"]).toBe("#f7f4ef");
+    expect(dark.vars["--fl-bg"]).toBe("#101012");
+    expect(dark.vars["--fl-btn-radius"]).toBe("999px");
+    expect(dark.surface).toBe("solid");
+    const light = computeVars("light", "emerald", "glass", "midnight");
+    expect(light.vars["--fl-bg"]).toBe("#f7f4ef");
+    expect(light.vars["--fl-primary"]).toBe("#171116");
+  });
+
+  test("unknown design falls back to classic", () => {
+    const a = computeVars("light", "indigo", "solid", "does-not-exist");
+    expect(a.design.id).toBe("classic");
+    expect(a.vars["--fl-primary"]).toBe("#4255ff");
+  });
+
   test("unknown palette falls back to indigo", () => {
     const a = computeVars("light", "does-not-exist", "solid");
     const b = computeVars("light", "indigo", "solid");

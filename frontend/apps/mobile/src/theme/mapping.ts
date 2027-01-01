@@ -3,7 +3,7 @@ import {
   DarkTheme as NavDarkTheme,
   DefaultTheme as NavDefaultTheme,
 } from "expo-router";
-import { resolveTheme } from "@flashlearn/core";
+import { getDesign, resolveTheme } from "@flashlearn/core";
 
 const SEMANTIC_ERROR = "#e5484d";
 type NavigationTheme = typeof NavDefaultTheme;
@@ -25,9 +25,25 @@ export function buildPaperTheme(
     prefersDark: resolvedMode === "dark",
   });
   const base = resolvedMode === "dark" ? MD3DarkTheme : MD3LightTheme;
+  const design = getDesign(designId);
+  const sans = design.native.fontFamily;
+  const serif = design.native.fontFamilySerif;
+  const fonts = sans
+    ? Object.fromEntries(
+        Object.entries(base.fonts).map(([key, value]) => [
+          key,
+          {
+            ...value,
+            fontFamily:
+              serif && /^(display|headline)/.test(key) ? serif : sans,
+          },
+        ])
+      ) as typeof base.fonts
+    : base.fonts;
 
   return {
     ...base,
+    fonts,
     colors: {
       ...base.colors,
       primary: palette.primary,

@@ -56,6 +56,10 @@ export function AppText({
       {...props}
       style={[
         {
+          fontFamily:
+            (variant === "display" || variant === "headline") && t.fontFamilySerif
+              ? t.fontFamilySerif
+              : t.fontFamily,
           fontSize: t.type[VARIANT_PX[variant]] ?? 15,
           fontWeight: bold ? "800" : "400",
           color: colorValue,

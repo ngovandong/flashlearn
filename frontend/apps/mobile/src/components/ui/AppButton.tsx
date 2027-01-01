@@ -48,6 +48,7 @@ export function AppButton({
       <Text
         style={{
           color: labelColor,
+          fontFamily: t.fontFamily,
           fontWeight: t.buttonFontWeight,
           fontSize: t.type["15"] ?? 15,
         }}

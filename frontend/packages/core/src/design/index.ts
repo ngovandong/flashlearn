@@ -11,6 +11,7 @@ import {
   type ThemeSurface,
 } from "../theme";
 import { classicDesign } from "./classic";
+import { midnightDesign } from "./midnight";
 import type {
   DesignDefinition,
   DesignMeta,
@@ -29,8 +30,9 @@ export type {
 } from "./types";
 
 export { classicDesign } from "./classic";
+export { midnightDesign } from "./midnight";
 
-export const DESIGNS: DesignDefinition[] = [classicDesign];
+export const DESIGNS: DesignDefinition[] = [classicDesign, midnightDesign];
 
 export const DESIGN_MAP: Record<string, DesignDefinition> = DESIGNS.reduce(
   (acc, d) => {

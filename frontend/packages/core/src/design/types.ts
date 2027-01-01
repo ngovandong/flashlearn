@@ -24,6 +24,8 @@ export interface DesignSupport {
 /** Web measurements are CSS values (rem/px strings). */
 export interface WebDesignScale {
   fontFamily: string;
+  /** Optional serif display face (falls back to fontFamily). */
+  fontFamilySerif?: string;
   fontFamilyMono: string;
   radii: { sm: string; md: string; lg: string; xl: string; pill: string };
   /** spacing[0] is $space-1 … spacing[7] is $space-8. */
@@ -40,6 +42,7 @@ export interface WebDesignScale {
 /** Native measurements are raw React Native numbers. */
 export interface NativeDesignScale {
   fontFamily?: string;
+  fontFamilySerif?: string;
   radii: { sm: number; md: number; lg: number; xl: number; pill: number };
   spacing: { xs: number; sm: number; md: number; lg: number; xl: number };
   /** Type scale in px/pt. Keys mirror the web scale. */
@@ -47,7 +50,7 @@ export interface NativeDesignScale {
   cardRadius: number;
   buttonRadius: number;
   buttonHeight: number;
-  buttonFontWeight: "600" | "700" | "800";
+  buttonFontWeight: "500" | "600" | "700" | "800";
   /** Android elevation for card / floating surfaces. */
   elevation: { card: number; strong: number };
 }

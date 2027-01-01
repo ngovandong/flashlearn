@@ -6,6 +6,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import { Slot } from "expo-router";
+import { useFonts } from "expo-font";
 import { store } from "@/store";
 import { queryClient } from "@/query/queryClient";
 import { AppThemeProvider } from "@/theme/ThemeProvider";
@@ -15,6 +16,17 @@ import { initSentry, Sentry } from "@/config/sentry";
 initSentry();
 
 function RootLayout() {
+  // Self-hosted open font substitutes for design faces (Inter / Newsreader).
+  // Registered under their family names; designs opt in via fontFamily tokens.
+  const [fontsLoaded] = useFonts({
+    Inter: require("../assets/fonts/Inter-Regular.ttf"),
+    "Inter-Medium": require("../assets/fonts/Inter-Medium.ttf"),
+    "Inter-SemiBold": require("../assets/fonts/Inter-SemiBold.ttf"),
+    "Inter-Bold": require("../assets/fonts/Inter-Bold.ttf"),
+    Newsreader: require("../assets/fonts/Newsreader-Regular.ttf"),
+    "Newsreader-Medium": require("../assets/fonts/Newsreader-Medium.ttf"),
+  });
+  if (!fontsLoaded) return null;
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <ReduxProvider store={store}>

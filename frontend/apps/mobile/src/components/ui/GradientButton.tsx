@@ -27,7 +27,7 @@ export function GradientButton({ label, onPress, loading, disabled, icon, style 
       ) : (
         <>
           {icon ? <MaterialIcons name={icon as any} size={20} color={t.palette.onPrimary} /> : null}
-          <Text style={[styles.label, { color: t.palette.onPrimary, fontWeight: t.buttonFontWeight, fontSize: t.type["16"] ?? 16 }]}>{label}</Text>
+          <Text style={[styles.label, { color: t.palette.onPrimary, fontFamily: t.fontFamily, fontWeight: t.buttonFontWeight, fontSize: t.type["16"] ?? 16 }]}>{label}</Text>
         </>
       )}
     </View>
