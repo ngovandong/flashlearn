@@ -176,7 +176,7 @@ export default function GrammarScreen() {
                         <Text
                           style={{
                             color: active ? t.palette.onPrimary : t.neutral.textMuted,
-                            fontSize: 12,
+                            fontSize: t.type["12"],
                             marginTop: 1,
                           }}
                         >
@@ -212,7 +212,7 @@ export default function GrammarScreen() {
                     style={{
                       color: t.feature("spellcheck").fg,
                       fontWeight: "700",
-                      fontSize: 12,
+                      fontSize: t.type["12"],
                       marginTop: 4,
                     }}
                   >

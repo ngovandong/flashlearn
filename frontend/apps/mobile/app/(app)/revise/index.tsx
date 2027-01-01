@@ -255,8 +255,8 @@ export default function MixedReviseScreen() {
           {index + 1} / {total}
         </Text>
         <View style={[styles.streak, { backgroundColor: t.alpha("#f97316", 0.14), borderRadius: t.radii.pill }]}>
-          <MaterialIcons name="local-fire-department" size={16} color="#f97316" />
-          <Text style={{ color: "#f97316", fontWeight: "800", fontSize: 13 }}>{streak}</Text>
+          <MaterialIcons name="local-fire-department" size={16} color={t.feature("local-fire-department").fg} />
+          <Text style={{ color: t.feature("local-fire-department").fg, fontWeight: "800", fontSize: t.type["13"] }}>{streak}</Text>
         </View>
       </View>
       <AnimatedBar progress={progress} color={t.palette.primary} trackColor={t.neutral.surface2} style={styles.bar} />
@@ -270,7 +270,7 @@ export default function MixedReviseScreen() {
                 size={14}
                 color={t.feature(KIND_ICON[card?.kind ?? "vocab"] ?? "style").fg}
               />
-              <Text style={{ color: t.feature(KIND_ICON[card?.kind ?? "vocab"] ?? "style").fg, fontWeight: "800", fontSize: 12, textTransform: "capitalize" }}>
+              <Text style={{ color: t.feature(KIND_ICON[card?.kind ?? "vocab"] ?? "style").fg, fontWeight: "800", fontSize: t.type["12"], textTransform: "capitalize" }}>
                 {card?.kind}
               </Text>
             </View>
@@ -416,7 +416,7 @@ export default function MixedReviseScreen() {
                 speakingBusy ? (
                   <View style={[styles.recordBtn, { borderColor: t.neutral.border }]}>
                     <MaterialIcons name="hourglass-top" size={18} color={t.neutral.textMinor} />
-                    <Text style={{ color: t.neutral.textMinor, fontWeight: "800", fontSize: 16 }}>Scoring…</Text>
+                    <Text style={{ color: t.neutral.textMinor, fontWeight: "800", fontSize: t.type["16"] }}>Scoring…</Text>
                   </View>
                 ) : recording ? (
                   <GradientButton
@@ -445,7 +445,7 @@ export default function MixedReviseScreen() {
                     style={[styles.recordBtn, { borderColor: t.palette.primary, borderRadius: t.radii.pill, opacity: result ? 0.5 : 1 }]}
                   >
                     <MaterialIcons name="mic" size={20} color={t.palette.primary} />
-                    <Text style={{ color: t.palette.primary, fontWeight: "800", fontSize: 16 }}>Record</Text>
+                    <Text style={{ color: t.palette.primary, fontWeight: "800", fontSize: t.type["16"] }}>Record</Text>
                   </PressableScale>
                 )
               ) : null}

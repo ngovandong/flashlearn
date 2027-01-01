@@ -238,7 +238,7 @@ export default function NumberListeningScreen() {
                         <Text style={{ color: active ? t.palette.onPrimary : t.neutral.text, fontWeight: "700" }}>
                           {m.label}
                         </Text>
-                        <Text style={{ color: active ? t.palette.onPrimary : t.neutral.textMinor, fontSize: 12 }}>
+                        <Text style={{ color: active ? t.palette.onPrimary : t.neutral.textMinor, fontSize: t.type["12"] }}>
                           {m.range}
                         </Text>
                       </PressableScale>
@@ -379,7 +379,7 @@ export default function NumberListeningScreen() {
                   </PressableScale>
                   <View style={{ flex: 1 }}>
                     <Text style={{ color: t.neutral.text, fontWeight: "800" }}>{item.number}</Text>
-                    <Text style={{ color: t.neutral.textMinor, fontSize: 12 }}>{spellNumber(item.number)}</Text>
+                    <Text style={{ color: t.neutral.textMinor, fontSize: t.type["12"] }}>{spellNumber(item.number)}</Text>
                   </View>
                   <Text style={{ color: t.neutral.textMinor }}>
                     {item.userInput || "Skipped"}

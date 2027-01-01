@@ -221,7 +221,7 @@ function VocabModal({
         >
           <View style={styles.modalHead}>
             <View style={{ flex: 1 }}>
-              <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: 12 }}>VOCABULARY</Text>
+              <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: t.type["12"] }}>VOCABULARY</Text>
               <Text variant="titleMedium" style={{ color: t.neutral.text, fontWeight: "800", marginTop: 2 }}>
                 "{selected.text}"
               </Text>
@@ -249,28 +249,28 @@ function VocabModal({
               </View>
             ) : (
               <>
-                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12 }}>MEANING</Text>
+                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"] }}>MEANING</Text>
                 <Text style={{ color: t.neutral.text, marginTop: 2 }}>{selected.fields?.definition || "—"}</Text>
 
                 <View style={styles.modalGrid}>
                   <View style={{ flex: 1 }}>
-                    <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12 }}>PRONUNCIATION</Text>
+                    <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"] }}>PRONUNCIATION</Text>
                     <Text style={{ color: t.neutral.text, marginTop: 2 }}>{selected.fields?.pronunciation || "/--/"}</Text>
                   </View>
                   <View style={{ flex: 1 }}>
-                    <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12 }}>WORD TYPE</Text>
+                    <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"] }}>WORD TYPE</Text>
                     <Text style={{ color: t.neutral.text, marginTop: 2 }}>{selected.fields?.word_type || "—"}</Text>
                   </View>
                 </View>
 
                 {(selected.fields?.examples ?? []).length > 0 ? (
                   <View style={{ marginTop: 12 }}>
-                    <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12 }}>EXAMPLE</Text>
+                    <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"] }}>EXAMPLE</Text>
                     <Text style={{ color: t.neutral.text, marginTop: 2 }}>{stripHtml(selected.fields?.examples?.[0])}</Text>
                   </View>
                 ) : null}
 
-                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12, marginTop: 14 }}>
+                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"], marginTop: 14 }}>
                   NOTE (OPTIONAL)
                 </Text>
                 <TextInput
@@ -503,7 +503,7 @@ export default function GrammarUnitScreen() {
               <Text variant="titleMedium" style={{ color: t.neutral.text, fontWeight: "800" }}>
                 Grammar
               </Text>
-              <Text style={{ color: t.neutral.textMuted, fontSize: 12, flex: 1, textAlign: "right" }}>
+              <Text style={{ color: t.neutral.textMuted, fontSize: t.type["12"], flex: 1, textAlign: "right" }}>
                 Tap any word to look it up
               </Text>
             </View>
@@ -521,7 +521,7 @@ export default function GrammarUnitScreen() {
                       text={body}
                       highlights={highlights}
                       onWordPress={openVocab}
-                      style={{ color: t.neutral.textMinor, marginTop: 2, lineHeight: 22, fontSize: 15 }}
+                      style={{ color: t.neutral.textMinor, marginTop: 2, lineHeight: 22, fontSize: t.type["15"] }}
                       t={t}
                     />
                   ) : null}
@@ -552,7 +552,7 @@ export default function GrammarUnitScreen() {
               style={[styles.wordChip, { backgroundColor: t.feature("spellcheck").tint, borderRadius: t.radii.pill }]}
             >
               <PressableScale onPress={() => openVocab(h.text)}>
-                <Text style={{ color: t.feature("spellcheck").fg, fontWeight: "700", fontSize: 13 }}>{h.text}</Text>
+                <Text style={{ color: t.feature("spellcheck").fg, fontWeight: "700", fontSize: t.type["13"] }}>{h.text}</Text>
               </PressableScale>
               <PressableScale onPress={() => highlightMutation.mutate({ text: h.text, remove: true })} hitSlop={6}>
                 <MaterialIcons name="close" size={15} color={t.feature("spellcheck").fg} />

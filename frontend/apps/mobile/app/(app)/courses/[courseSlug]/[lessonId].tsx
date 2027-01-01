@@ -841,8 +841,8 @@ export default function CourseLessonScreen() {
         </Text>
         {passed ? (
           <View style={[styles.badge, { backgroundColor: t.alpha("#2e9e5b", 0.16) }]}>
-            <MaterialCommunityIcons name="check-circle" size={16} color="#2e9e5b" />
-            <Text style={{ color: "#2e9e5b", fontWeight: "700", fontSize: 13 }}>Passed</Text>
+            <MaterialCommunityIcons name="check-circle" size={16} color={t.semantic.success} />
+            <Text style={{ color: t.semantic.success, fontWeight: "700", fontSize: t.type["13"] }}>Passed</Text>
           </View>
         ) : null}
       </View>
@@ -909,7 +909,7 @@ export default function CourseLessonScreen() {
         <AppCard style={styles.section}>
           <View style={styles.rowCenter}>
             <MaterialCommunityIcons name="drama-masks" size={20} color={t.palette.primary} />
-            <Text style={{ color: t.neutral.text, fontWeight: "800", fontSize: 16 }}>Live Role-play</Text>
+            <Text style={{ color: t.neutral.text, fontWeight: "800", fontSize: t.type["16"] }}>Live Role-play</Text>
           </View>
           <Text style={{ color: t.neutral.textMinor, marginTop: 4, marginBottom: 12 }}>
             Pick a character and speak their lines.{" "}
@@ -948,7 +948,7 @@ export default function CourseLessonScreen() {
               {result.score}
             </Text>
             <View style={styles.flex}>
-              <Text style={{ color: t.neutral.text, fontWeight: "800", fontSize: 16 }}>
+              <Text style={{ color: t.neutral.text, fontWeight: "800", fontSize: t.type["16"] }}>
                 {result.passed ? "Passed!" : "Keep practicing"}
               </Text>
               <Text style={{ color: t.neutral.textMinor }}>Pass mark: {result.threshold || PASS_THRESHOLD}</Text>
@@ -1021,7 +1021,7 @@ export default function CourseLessonScreen() {
               {dictationResult.score}%
             </Text>
             <View style={styles.flex}>
-              <Text style={{ color: t.neutral.text, fontWeight: "800", fontSize: 16 }}>
+              <Text style={{ color: t.neutral.text, fontWeight: "800", fontSize: t.type["16"] }}>
                 {dictationResult.score >= DICTATION_GOOD ? "Great listening!" : "Keep listening"}
               </Text>
               <Text style={{ color: t.neutral.textMinor }}>Words heard correctly across all lines</Text>
@@ -1063,7 +1063,7 @@ export default function CourseLessonScreen() {
                 ]}
               >
                 <View style={styles.speakerRow}>
-                  <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: 13 }}>
+                  <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: t.type["13"] }}>
                     {line.speaker}
                   </Text>
                   {isCurrent ? <PlayingIndicator color={t.palette.primary} /> : null}
@@ -1231,7 +1231,7 @@ export default function CourseLessonScreen() {
       {(lesson.exercises?.length ?? 0) > 0 && !rpActive && !dictationOn ? (
         <AppCard style={styles.section}>
           <PressableScale onPress={() => setShowExercises((v) => !v)} style={styles.exercisesHead}>
-            <Text style={{ color: t.neutral.text, fontWeight: "800", fontSize: 15, flex: 1 }}>
+            <Text style={{ color: t.neutral.text, fontWeight: "800", fontSize: t.type["15"], flex: 1 }}>
               Study notes &amp; exercises ({lesson.exercises!.length})
             </Text>
             <MaterialCommunityIcons
@@ -1285,7 +1285,7 @@ export default function CourseLessonScreen() {
       {/* Per-sentence role-play breakdown */}
       {sessions.length > 0 && !rpActive && !dictationOn ? (
         <AppCard style={styles.section}>
-          <Text style={{ color: t.neutral.text, fontWeight: "800", fontSize: 16, marginBottom: 8 }}>
+          <Text style={{ color: t.neutral.text, fontWeight: "800", fontSize: t.type["16"], marginBottom: 8 }}>
             Pronunciation breakdown
           </Text>
           {sessions.map((s) => {

@@ -110,6 +110,8 @@ export interface Tokens {
   shadow: ViewStyle;
   /** Stronger shadow for hero / floating surfaces. */
   shadowStrong: ViewStyle;
+  /** Static semantic feedback colours (correct/wrong/warning never re-theme). */
+  semantic: { error: string; success: string; warning: string };
   /** rgba() helper for the current palette primary. */
   primaryAlpha: (a: number) => string;
   /** Resolve a colorful tile pairing for a feature icon key. */
@@ -220,6 +222,7 @@ export function useTokens(): Tokens {
       buttonFontWeight: theme.native.buttonFontWeight,
       shadow: makeShadow(resolvedMode, false, theme.native.elevation),
       shadowStrong: makeShadow(resolvedMode, true, theme.native.elevation),
+      semantic: { error: "#e5484d", success: "#2e9e6b", warning: "#e0992f" },
       primaryAlpha: (a: number) => `rgba(${primaryRgb}, ${a})`,
       feature,
       alpha,

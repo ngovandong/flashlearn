@@ -93,13 +93,13 @@ export function NoteEditorModal({ visible, title, content, onClose, onSave }: Pr
       <SafeAreaView style={[styles.screen, { backgroundColor: t.neutral.bg }]} edges={["top", "bottom"]}>
         <View style={[styles.header, { borderBottomColor: t.neutral.border }]}>
           <PressableScale onPress={onClose} hitSlop={10}>
-            <Text style={{ color: t.neutral.textMuted, fontSize: 15 }}>Cancel</Text>
+            <Text style={{ color: t.neutral.textMuted, fontSize: t.type["15"] }}>Cancel</Text>
           </PressableScale>
           <Text numberOfLines={1} style={[styles.title, { color: t.neutral.text }]}>
             {title}
           </Text>
           <PressableScale onPress={save} hitSlop={10}>
-            <Text style={{ color: t.palette.primary, fontSize: 15, fontWeight: "700" }}>Done</Text>
+            <Text style={{ color: t.palette.primary, fontSize: t.type["15"], fontWeight: "700" }}>Done</Text>
           </PressableScale>
         </View>
 

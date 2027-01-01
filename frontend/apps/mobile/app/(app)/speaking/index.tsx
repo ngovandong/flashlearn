@@ -271,7 +271,7 @@ export default function SpeakingScreen() {
                     { backgroundColor: vocabMode ? t.palette.primary : t.neutral.border, borderRadius: t.radii.pill },
                   ]}
                 >
-                  <Text style={{ color: vocabMode ? t.palette.onPrimary : t.neutral.textMinor, fontWeight: "800", fontSize: 12 }}>
+                  <Text style={{ color: vocabMode ? t.palette.onPrimary : t.neutral.textMinor, fontWeight: "800", fontSize: t.type["12"] }}>
                     {vocabMode ? "ON" : "OFF"}
                   </Text>
                 </View>

@@ -363,7 +363,7 @@ export default function LearnScreen() {
 
       <View style={[styles.actions, { paddingBottom: insets.bottom + 72 }]}>
         <PressableScale onPress={() => mark(false)} style={[styles.stillBtn, { borderColor: t.neutral.border, borderRadius: t.radii.pill }]}>
-          <Text style={{ color: t.neutral.text, fontWeight: "800", fontSize: 15 }}>Still learning</Text>
+          <Text style={{ color: t.neutral.text, fontWeight: "800", fontSize: t.type["15"] }}>Still learning</Text>
         </PressableScale>
         <GradientButton label="Got it" icon="check" onPress={() => mark(true)} style={styles.gotBtn} />
       </View>

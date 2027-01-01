@@ -106,7 +106,7 @@ export function NotePanel({ targetType, targetKey, title = "", targetUrl = "", l
           )}
           <View style={styles.actions}>
             <PressableScale onPress={() => setEditing(true)} hitSlop={8}>
-              <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: 13 }}>
+              <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: t.type["13"] }}>
                 {hasNote ? "Edit note" : "Write a note"}
               </Text>
             </PressableScale>

@@ -84,7 +84,7 @@ function BulkChip({ label, icon, onPress, t }: { label: string; icon: string; on
   return (
     <PressableScale onPress={onPress} style={[styles.bulkChip, { borderColor: t.neutral.border, borderRadius: t.radii.pill }]}>
       <MaterialIcons name={icon as any} size={15} color={t.palette.primary} />
-      <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: 12 }}>{label}</Text>
+      <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: t.type["12"] }}>{label}</Text>
     </PressableScale>
   );
 }

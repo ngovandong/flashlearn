@@ -54,7 +54,7 @@ function FeedbackSheet({ message, onClose, t }: { message: WritingMessage | null
           onPress={(e) => e.stopPropagation()}
         >
           <View style={styles.sheetHead}>
-            <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: 12, flex: 1 }}>FEEDBACK</Text>
+            <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: t.type["12"], flex: 1 }}>FEEDBACK</Text>
             <PressableScale onPress={onClose} hitSlop={8}>
               <MaterialIcons name="close" size={22} color={t.neutral.textMuted} />
             </PressableScale>
@@ -63,19 +63,19 @@ function FeedbackSheet({ message, onClose, t }: { message: WritingMessage | null
             <Text style={{ color: t.neutral.textMinor, fontStyle: "italic" }}>"{message.text}"</Text>
 
             {!fb.hasIssues && !hasMistakes ? (
-              <View style={[styles.perfectBox, { backgroundColor: t.alpha("#10b981", 0.12), borderRadius: t.radii.md }]}>
-                <MaterialIcons name="check-circle-outline" size={18} color="#10b981" />
+              <View style={[styles.perfectBox, { backgroundColor: t.alpha(t.semantic.success, 0.12), borderRadius: t.radii.md }]}>
+                <MaterialIcons name="check-circle-outline" size={18} color={t.semantic.success} />
                 <Text style={{ color: t.neutral.text, flex: 1 }}>Great job — this looks natural and correct!</Text>
               </View>
             ) : hasMistakes ? (
               <View style={{ marginTop: 12 }}>
-                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12 }}>MISTAKES</Text>
+                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"] }}>MISTAKES</Text>
                 {fb.mistakes!.map((m, i) => (
                   <View key={i} style={[styles.mistake, { borderColor: t.neutral.border }]}>
                     <Text>
-                      <Text style={{ color: "#d32f2f", textDecorationLine: "line-through" }}>{m.text}</Text>
+                      <Text style={{ color: t.semantic.error, textDecorationLine: "line-through" }}>{m.text}</Text>
                       <Text style={{ color: t.neutral.textMinor }}>{"  →  "}</Text>
-                      <Text style={{ color: "#2e7d32", fontWeight: "700" }}>{m.correction}</Text>
+                      <Text style={{ color: t.semantic.success, fontWeight: "700" }}>{m.correction}</Text>
                     </Text>
                     {m.issue ? <Text style={{ color: t.neutral.textMinor, marginTop: 4 }}>{m.issue}</Text> : null}
                   </View>
@@ -85,21 +85,21 @@ function FeedbackSheet({ message, onClose, t }: { message: WritingMessage | null
 
             {fb.correctedText && fb.correctedText !== message.text ? (
               <View style={{ marginTop: 12 }}>
-                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12 }}>CORRECTED</Text>
+                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"] }}>CORRECTED</Text>
                 <Text style={{ color: t.neutral.text, marginTop: 2 }}>{fb.correctedText}</Text>
               </View>
             ) : null}
 
             {fb.betterVersion ? (
               <View style={{ marginTop: 12 }}>
-                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12 }}>SAY IT EVEN BETTER</Text>
+                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"] }}>SAY IT EVEN BETTER</Text>
                 <Text style={{ color: t.palette.primary, marginTop: 2, fontStyle: "italic" }}>{fb.betterVersion}</Text>
               </View>
             ) : null}
 
             {(fb.tips ?? []).length > 0 ? (
               <View style={{ marginTop: 12 }}>
-                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12 }}>TIPS</Text>
+                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"] }}>TIPS</Text>
                 {fb.tips!.map((tip, i) => (
                   <Text key={i} style={{ color: t.neutral.textMinor, marginTop: 4 }}>
                     • {tip}
@@ -110,7 +110,7 @@ function FeedbackSheet({ message, onClose, t }: { message: WritingMessage | null
 
             {(fb.examples ?? []).length > 0 ? (
               <View style={{ marginTop: 12, marginBottom: 8 }}>
-                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12 }}>EXAMPLES</Text>
+                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"] }}>EXAMPLES</Text>
                 {fb.examples!.map((ex, i) => (
                   <Text key={i} style={{ color: t.neutral.textMinor, marginTop: 4 }}>
                     • {ex}
@@ -332,7 +332,7 @@ export default function WritingSessionScreen() {
             text={item.text || ""}
             marks={marks}
             onWordPress={(w) => openVocab(w, item.text)}
-            style={{ color: t.neutral.text, fontSize: 15, lineHeight: 22 }}
+            style={{ color: t.neutral.text, fontSize: t.type["15"], lineHeight: 22 }}
           />
           <PressableScale
             onPress={() => item.text && speakText(item.text)}
@@ -412,8 +412,8 @@ export default function WritingSessionScreen() {
 
       {sendMutation.isError ? (
         <View style={[styles.errorBox, { backgroundColor: t.alpha("#ef4444", 0.12) }]}>
-          <MaterialIcons name="error-outline" size={16} color="#ef4444" />
-          <Text style={{ color: "#ef4444", flex: 1 }}>Could not send your message.</Text>
+          <MaterialIcons name="error-outline" size={16} color={t.semantic.error} />
+          <Text style={{ color: t.semantic.error, flex: 1 }}>Could not send your message.</Text>
           <PressableScale onPress={() => canSend && sendMutation.mutate(input)}>
             <Text style={{ color: t.palette.primary, fontWeight: "700" }}>Retry</Text>
           </PressableScale>

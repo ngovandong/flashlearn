@@ -78,7 +78,7 @@ const wordStatusColor = (status: string) =>
 function MetaChip({ label, t }: { label: string; t: Tokens }) {
   return (
     <View style={[styles.metaChip, { backgroundColor: t.primaryAlpha(0.12), borderRadius: t.radii.pill }]}>
-      <Text style={{ color: t.palette.primary, fontWeight: "800", fontSize: 12 }}>{label}</Text>
+      <Text style={{ color: t.palette.primary, fontWeight: "800", fontSize: t.type["12"] }}>{label}</Text>
     </View>
   );
 }
@@ -442,8 +442,8 @@ export default function SpeakingConversationScreen() {
 
       {playbackError ? (
         <View style={[styles.errorBox, { backgroundColor: t.alpha("#ef4444", 0.12), borderRadius: t.radii.md }]}>
-          <MaterialIcons name="error-outline" size={18} color="#ef4444" />
-          <Text style={{ color: "#ef4444", flex: 1 }}>{playbackError}</Text>
+          <MaterialIcons name="error-outline" size={18} color={t.semantic.error} />
+          <Text style={{ color: t.semantic.error, flex: 1 }}>{playbackError}</Text>
         </View>
       ) : null}
 
@@ -520,7 +520,7 @@ export default function SpeakingConversationScreen() {
                       text={line.text || ""}
                       marks={lineMarks(line.text || "")}
                       onWordPress={(w) => openVocab(w, line.text)}
-                      style={{ color: t.neutral.text, fontSize: 15, lineHeight: 22 }}
+                      style={{ color: t.neutral.text, fontSize: t.type["15"], lineHeight: 22 }}
                     />
                     <View style={styles.bubbleTools}>
                       <PressableScale
@@ -584,7 +584,7 @@ export default function SpeakingConversationScreen() {
               style={[styles.recordBtn, { borderColor: t.palette.primary, borderRadius: t.radii.pill }]}
             >
               <MaterialIcons name="mic" size={20} color={t.palette.primary} />
-              <Text style={{ color: t.palette.primary, fontWeight: "800", fontSize: 16 }}>Record</Text>
+              <Text style={{ color: t.palette.primary, fontWeight: "800", fontSize: t.type["16"] }}>Record</Text>
             </PressableScale>
           )}
           {analyzeMutation.isPending && !rpRecording ? (
@@ -594,7 +594,7 @@ export default function SpeakingConversationScreen() {
           ) : null}
           {analyzeMutation.isError ? (
             <View style={styles.analyzeError}>
-              <Text variant="bodySmall" style={{ color: "#ef4444", textAlign: "center" }}>
+              <Text variant="bodySmall" style={{ color: t.semantic.error, textAlign: "center" }}>
                 Pronunciation analysis failed.
               </Text>
               <PressableScale
@@ -621,7 +621,7 @@ export default function SpeakingConversationScreen() {
                   style={[styles.pillBtnSm, { backgroundColor: t.neutral.surface2, borderRadius: t.radii.pill }]}
                 >
                   <MaterialIcons name={playingMine ? "pause" : "mic"} size={14} color={t.neutral.text} />
-                  <Text style={{ color: t.neutral.text, fontWeight: "700", fontSize: 12 }}>
+                  <Text style={{ color: t.neutral.text, fontWeight: "700", fontSize: t.type["12"] }}>
                     {playingMine ? "Playing…" : "My recording"}
                   </Text>
                 </PressableScale>
@@ -655,14 +655,14 @@ export default function SpeakingConversationScreen() {
 
             {analysis.accentAnalysis ? (
               <View style={[styles.calloutWarn, { backgroundColor: t.alpha("#f59e0b", 0.12), borderRadius: t.radii.md }]}>
-                <MaterialIcons name="warning-amber" size={16} color="#f59e0b" />
+                <MaterialIcons name="warning-amber" size={16} color={t.semantic.warning} />
                 <Text style={{ color: t.neutral.text, flex: 1 }}>{analysis.accentAnalysis}</Text>
               </View>
             ) : null}
 
             {(analysis.keyStruggles ?? []).length > 0 ? (
               <View style={{ marginTop: 14 }}>
-                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12 }}>
+                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"] }}>
                   KEY VOCAL CHALLENGES
                 </Text>
                 {(analysis.keyStruggles ?? []).map((s, i) => (
@@ -681,7 +681,7 @@ export default function SpeakingConversationScreen() {
 
             {wordAnalysis.length > 0 ? (
               <View style={{ marginTop: 14 }}>
-                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 12 }}>
+                <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["12"] }}>
                   INTERACTIVE SENTENCE MAP
                 </Text>
                 <View style={styles.wordWrap}>
@@ -725,19 +725,19 @@ export default function SpeakingConversationScreen() {
                     style={[styles.pillBtnSm, { backgroundColor: t.palette.primary, borderRadius: t.radii.pill }]}
                   >
                     <MaterialIcons name="add" size={14} color={t.palette.onPrimary} />
-                    <Text style={{ color: t.palette.onPrimary, fontWeight: "700", fontSize: 12 }}>
+                    <Text style={{ color: t.palette.onPrimary, fontWeight: "700", fontSize: t.type["12"] }}>
                       {savedWords[selectedWord.word] ? "Saved" : "Save"}
                     </Text>
                   </PressableScale>
                 </View>
                 <View style={styles.wordDetailGrid}>
                   <View style={{ flex: 1 }}>
-                    <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 11 }}>TARGET IPA</Text>
-                    <Text style={{ color: "#10b981", fontWeight: "700" }}>{selectedWord.ipaTarget || "/--/"}</Text>
+                    <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["11"] }}>TARGET IPA</Text>
+                    <Text style={{ color: t.semantic.success, fontWeight: "700" }}>{selectedWord.ipaTarget || "/--/"}</Text>
                   </View>
                   <View style={{ flex: 1 }}>
-                    <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: 11 }}>DETECTED IPA</Text>
-                    <Text style={{ color: "#ef4444", fontWeight: "700" }}>
+                    <Text style={{ color: t.neutral.textMuted, fontWeight: "700", fontSize: t.type["11"] }}>DETECTED IPA</Text>
+                    <Text style={{ color: t.semantic.error, fontWeight: "700" }}>
                       {selectedWord.ipaSpoken || selectedWord.userPronunciation || "/--/"}
                     </Text>
                   </View>

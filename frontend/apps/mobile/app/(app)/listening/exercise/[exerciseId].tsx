@@ -74,7 +74,7 @@ function ToolChip({
       ]}
     >
       <MaterialIcons name={icon as any} size={18} color={t.palette.primary} />
-      <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: 13 }}>{label}</Text>
+      <Text style={{ color: t.palette.primary, fontWeight: "700", fontSize: t.type["13"] }}>{label}</Text>
     </PressableScale>
   );
 }
@@ -430,7 +430,7 @@ export default function ListeningExerciseScreen() {
               onPress={() => { setSelectedWord(h.text); setNoteDraft(h.note ?? ""); }}
               style={[styles.wordChip, { backgroundColor: t.feature("spellcheck").tint, borderRadius: t.radii.pill }]}
             >
-              <Text style={{ color: t.feature("spellcheck").fg, fontWeight: "700", fontSize: 13 }}>{h.text}</Text>
+              <Text style={{ color: t.feature("spellcheck").fg, fontWeight: "700", fontSize: t.type["13"] }}>{h.text}</Text>
             </PressableScale>
           ))}
         </View>

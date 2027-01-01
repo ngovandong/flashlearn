@@ -19,6 +19,13 @@ describe("buildPaperTheme", () => {
     expect(theme.dark).toBe(true);
   });
 
+  it("falls back to Classic for an unknown design id", () => {
+    const classic = buildPaperTheme("indigo", "light", "classic");
+    const unknown = buildPaperTheme("indigo", "light", "does-not-exist");
+    expect(unknown.colors.primary).toBe(classic.colors.primary);
+    expect(unknown.colors.background).toBe(classic.colors.background);
+  });
+
   it("falls back to the default palette for an unknown id", () => {
     const fallback = getPalette("does-not-exist");
     const theme = buildPaperTheme("does-not-exist", "light");
