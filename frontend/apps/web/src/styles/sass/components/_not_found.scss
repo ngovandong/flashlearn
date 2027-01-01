@@ -29,13 +29,13 @@
   }
   
   .error-text p {
-    font-size: 1.5rem;
+    font-size: $fs-24;
     margin-bottom: 20px;
   }
   
   .error-text a {
     display: inline-block;
-    font-size: 1.5rem;
+    font-size: $fs-24;
     font-weight: bold;
     color: $on-primary;
     background-color: $main-purple;

@@ -29,10 +29,10 @@
       border: none;
       color: $minor-text-color;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: $fs-15;
       cursor: pointer;
       padding: 0.5rem 0.75rem;
-      border-radius: 0.5rem;
+      border-radius: $radius-sm;
       transition: all 0.2s ease;
 
       &:hover {
@@ -47,14 +47,14 @@
       gap: 0.75rem;
 
       h2 {
-        font-size: 1.25rem;
+        font-size: $fs-20;
         font-weight: 700;
         margin: 0;
         color: $main-text-color;
       }
 
       .deck-tag {
-        font-size: 0.75rem;
+        font-size: $fs-12;
         font-weight: 600;
         background-color: rgba(var(--fl-primary-rgb), 0.1);
         color: $main-purple;
@@ -102,7 +102,7 @@
   // Card Container Styles
   .test-card {
     background-color: $surface;
-    border-radius: 1rem;
+    border-radius: $radius-lg;
     box-shadow: $shadow;
     padding: 2rem;
     width: 100%;
@@ -110,7 +110,7 @@
     animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 
     h3 {
-      font-size: 1.5rem;
+      font-size: $fs-24;
       font-weight: 700;
       margin: 0 0 0.5rem 0;
       color: $main-text-color;
@@ -118,7 +118,7 @@
 
     .subtitle {
       color: $minor-text-color;
-      font-size: 0.95rem;
+      font-size: $fs-15;
       margin-bottom: 2rem;
       line-height: 1.5;
     }
@@ -140,7 +140,7 @@
 
       .section-label {
         font-weight: 600;
-        font-size: 0.95rem;
+        font-size: $fs-15;
         color: $main-text-color;
       }
     }
@@ -157,7 +157,7 @@
       .mode-option {
         background-color: $surface;
         border: 2px solid $border-color;
-        border-radius: 0.75rem;
+        border-radius: $radius-md;
         padding: 1rem;
         text-align: left;
         cursor: pointer;
@@ -167,14 +167,14 @@
         gap: 0.25rem;
 
         h4 {
-          font-size: 1rem;
+          font-size: $fs-16;
           font-weight: 700;
           margin: 0;
           color: $main-text-color;
         }
 
         span {
-          font-size: 0.8rem;
+          font-size: $fs-13;
           color: $minor-text-color;
         }
 
@@ -209,7 +209,7 @@
         gap: 0.4rem;
 
         label {
-          font-size: 0.8rem;
+          font-size: $fs-13;
           font-weight: 600;
           color: $minor-text-color;
         }
@@ -218,9 +218,9 @@
           width: 100%;
           max-width: 100%;
           padding: 0.6rem 0.8rem;
-          border-radius: 0.5rem;
+          border-radius: $radius-sm;
           border: 2px solid $border-color;
-          font-size: 0.95rem;
+          font-size: $fs-15;
           font-weight: 600;
           color: $main-text-color;
           outline: none;
@@ -251,17 +251,17 @@
 
         label {
           font-weight: 600;
-          font-size: 0.9rem;
+          font-size: $fs-14;
         }
 
         select {
           width: 100%;
           max-width: 100%;
           padding: 0.75rem 1rem;
-          border-radius: 0.5rem;
+          border-radius: $radius-sm;
           border: 2px solid $border-color;
           background-color: $surface;
-          font-size: 0.95rem;
+          font-size: $fs-15;
           font-weight: 600;
           color: $main-text-color;
           outline: none;
@@ -292,14 +292,14 @@
 
           label {
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: $fs-14;
           }
 
           .reset-sub-btn {
             background: none;
             border: none;
             color: $main-purple;
-            font-size: 0.8rem;
+            font-size: $fs-13;
             font-weight: 600;
             cursor: pointer;
 
@@ -344,7 +344,7 @@
       gap: 0.5rem;
       height: 3.25rem;
       border: none;
-      font-size: 1.05rem;
+      font-size: $fs-17;
       box-shadow: 0 4px 12px rgba(var(--fl-primary-rgb), 0.2);
       transition: all 0.2s ease;
 
@@ -369,7 +369,7 @@
       .progress-text {
         display: flex;
         justify-content: space-between;
-        font-size: 0.85rem;
+        font-size: $fs-14;
         font-weight: 600;
         color: $minor-text-color;
         margin-bottom: 0.5rem;
@@ -414,7 +414,7 @@
         transition: all 0.2s ease;
 
         .speaker-icon {
-          font-size: 32px;
+          font-size: $fs-32;
           transition: transform 0.2s ease;
         }
 
@@ -461,7 +461,7 @@
       }
 
       .audio-prompt-text {
-        font-size: 0.9rem;
+        font-size: $fs-14;
         font-weight: 700;
         color: $minor-text-color;
         letter-spacing: 0.5px;
@@ -471,7 +471,7 @@
     // Feedback Alert Banner
     .feedback-alert {
       width: 100%;
-      border-radius: 0.75rem;
+      border-radius: $radius-md;
       padding: 1.25rem;
       margin-bottom: 1.5rem;
       display: flex;
@@ -511,13 +511,13 @@
         gap: 0.5rem;
 
         h4 {
-          font-size: 1.1rem;
+          font-size: $fs-18;
           font-weight: 700;
           margin: 0;
         }
 
         .alert-icon {
-          font-size: 20px;
+          font-size: $fs-20;
         }
       }
 
@@ -527,13 +527,13 @@
         gap: 0.25rem;
 
         .word-text {
-          font-size: 1.2rem;
+          font-size: $fs-20;
           font-weight: 700;
           font-style: italic;
         }
 
         .correct-digits {
-          font-size: 0.9rem;
+          font-size: $fs-14;
           margin-top: 0.25rem;
         }
       }
@@ -542,7 +542,7 @@
     // Input Display Area
     .input-display-area {
       width: 100%;
-      border-radius: 0.75rem;
+      border-radius: $radius-md;
       border: 2px solid $border-color;
       margin-bottom: 1.5rem;
       overflow: hidden;
@@ -563,7 +563,7 @@
         border: none;
         background: none;
         padding: 1rem 1.25rem;
-        font-size: 1.75rem;
+        font-size: $fs-28;
         font-weight: 700;
         text-align: center;
         color: $main-text-color;
@@ -571,7 +571,7 @@
 
         &::placeholder {
           color: $gray-text-color;
-          font-size: 1.4rem;
+          font-size: $fs-22;
           font-weight: 500;
         }
       }
@@ -588,9 +588,9 @@
         flex: 1;
         border: none;
         height: 3rem;
-        font-size: 0.95rem;
+        font-size: $fs-15;
         font-weight: 600;
-        border-radius: 0.5rem;
+        border-radius: $radius-sm;
         cursor: pointer;
         display: flex;
         align-items: center;
@@ -629,7 +629,7 @@
           background-color: $main-purple;
           color: white;
           box-shadow: 0 4px 12px rgba(var(--fl-primary-rgb), 0.15);
-          font-size: 1rem;
+          font-size: $fs-16;
 
           &:hover {
             background-color: $dark-purple;
@@ -652,8 +652,8 @@
         height: 3.25rem;
         background-color: $surface-2;
         border: 1px solid $border-color;
-        border-radius: 0.5rem;
-        font-size: 1.25rem;
+        border-radius: $radius-sm;
+        font-size: $fs-20;
         font-weight: 700;
         color: $main-text-color;
         cursor: pointer;
@@ -675,7 +675,7 @@
         &.action-key {
           background-color: $surface-2;
           font-weight: 600;
-          font-size: 1rem;
+          font-size: $fs-16;
           color: $minor-text-color;
 
           &:hover {
@@ -696,7 +696,7 @@
       gap: 3rem;
       background-color: $surface-2;
       border: 1px solid $border-color;
-      border-radius: 1rem;
+      border-radius: $radius-lg;
       padding: 2rem;
       margin-bottom: 2.5rem;
 
@@ -758,7 +758,7 @@
         .stat-row {
           display: flex;
           justify-content: space-between;
-          font-size: 0.95rem;
+          font-size: $fs-15;
           border-bottom: 1px solid $border-color;
           padding-bottom: 0.5rem;
 
@@ -775,7 +775,7 @@
 
         .motivational-message {
           margin-top: 0.5rem;
-          font-size: 1.05rem;
+          font-size: $fs-17;
           font-weight: 700;
           color: $main-purple;
         }
@@ -787,7 +787,7 @@
       margin-bottom: 2.5rem;
 
       h4 {
-        font-size: 1.1rem;
+        font-size: $fs-18;
         font-weight: 700;
         margin: 0 0 1rem 0;
       }
@@ -796,14 +796,14 @@
         width: 100%;
         overflow-x: auto;
         border: 1px solid $border-color;
-        border-radius: 0.75rem;
+        border-radius: $radius-md;
       }
 
       .review-table {
         width: 100%;
         border-collapse: collapse;
         text-align: left;
-        font-size: 0.9rem;
+        font-size: $fs-14;
 
         th, td {
           padding: 1rem;
@@ -875,7 +875,7 @@
           display: inline-block;
           padding: 0.25rem 0.5rem;
           border-radius: 4px;
-          font-size: 0.75rem;
+          font-size: $fs-12;
           font-weight: 700;
           text-transform: uppercase;
 
@@ -903,8 +903,8 @@
       .res-action-btn {
         flex: 1;
         height: 3rem;
-        border-radius: 0.5rem;
-        font-size: 0.95rem;
+        border-radius: $radius-sm;
+        font-size: $fs-15;
         font-weight: 600;
         cursor: pointer;
         display: flex;

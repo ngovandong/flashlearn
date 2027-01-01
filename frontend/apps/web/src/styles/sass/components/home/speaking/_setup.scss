@@ -1,0 +1,431 @@
+@use "../../../base/shared" as *;
+@use "shared" as *;
+
+/* ---------- Setup card ---------- */
+.sc-setup {
+    @include card;
+    padding: $space-5;
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+}
+
+.sc-mode-toggle {
+    display: flex;
+    gap: 0.25rem;
+    background: $surface-2;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-md;
+    padding: 0.25rem;
+
+    button {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        border: none;
+        background: transparent;
+        color: $minor-text-color;
+        font-weight: 700;
+        font-size: $fs-12;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 0.6rem;
+        border-radius: $radius-sm;
+        cursor: pointer;
+        transition: all 0.18s $ease;
+
+        &.active {
+            background: $main-purple;
+            color: $on-primary;
+            box-shadow: $shadow-purple;
+        }
+    }
+}
+
+.sc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    label {
+        font-size: $fs-12;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: $minor-text-color;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    input[type="text"],
+    textarea,
+    select {
+        width: 100%;
+        background: $surface-2;
+        border: 1px solid $border-subtle;
+        border-radius: $radius-sm;
+        padding: 0.7rem 0.85rem;
+        font-size: $fs-14;
+        font-weight: 500;
+        color: $main-text-color;
+        outline: none;
+        transition: border-color 0.18s $ease, box-shadow 0.18s $ease;
+
+        &:focus {
+            border-color: $main-purple;
+            box-shadow: 0 0 0 3px rgba(var(--fl-primary-rgb), 0.16);
+        }
+
+        &:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+    }
+
+    textarea {
+        min-height: 7rem;
+        resize: vertical;
+        line-height: 1.5;
+    }
+
+    input[type="range"] {
+        width: 100%;
+        accent-color: $main-purple;
+        cursor: pointer;
+    }
+
+    &__hint {
+        font-size: $fs-12;
+        font-weight: 500;
+        color: $minor-text-color;
+        text-transform: none;
+        letter-spacing: 0;
+    }
+}
+
+.sc-badge {
+    margin-left: auto;
+    background: $main-purple;
+    color: $on-primary;
+    font-size: $fs-11;
+    font-weight: 800;
+    padding: 0.1rem 0.55rem;
+    border-radius: $radius-pill;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.sc-voice-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0.5rem;
+
+    select {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+.sc-voice-demo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-shrink: 0;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-sm;
+    background: rgba(var(--fl-primary-rgb), 0.08);
+    color: $main-purple;
+    font-size: $fs-12;
+    font-weight: 800;
+    padding: 0 0.85rem;
+    cursor: pointer;
+    transition: all 0.18s $ease;
+
+    &:hover {
+        border-color: $main-purple;
+        background: rgba(var(--fl-primary-rgb), 0.16);
+    }
+
+    &.is-playing {
+        border-color: $main-purple;
+        background: $main-purple;
+        color: $on-primary;
+    }
+}
+
+.sc-vocab-pick {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    text-align: left;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-md;
+    background: rgba(var(--fl-primary-rgb), 0.05);
+    padding: 0.7rem 0.85rem;
+    cursor: pointer;
+    transition: all 0.18s $ease;
+
+    &:hover {
+        border-color: $hover-purple;
+    }
+
+    &.active {
+        border-color: $main-purple;
+        background: rgba(var(--fl-primary-rgb), 0.12);
+        box-shadow: 0 0 0 3px rgba(var(--fl-primary-rgb), 0.14);
+    }
+
+    &__icon {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: $radius-sm;
+        background: $brand-gradient;
+        color: $on-primary;
+        flex-shrink: 0;
+    }
+
+    &__text {
+        display: flex;
+        flex-direction: column;
+        gap: 0.1rem;
+        flex: 1;
+        min-width: 0;
+
+        strong {
+            font-size: $fs-14;
+            font-weight: 800;
+            color: $main-text-color;
+        }
+
+        small {
+            font-size: $fs-12;
+            color: $minor-text-color;
+        }
+    }
+
+    &__state {
+        font-size: $fs-11;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 0.2rem 0.6rem;
+        border-radius: $radius-pill;
+        background: $surface;
+        border: 1px solid $border-subtle;
+        color: $minor-text-color;
+        flex-shrink: 0;
+    }
+
+    &.active &__state {
+        background: $main-purple;
+        color: $on-primary;
+        border-color: $main-purple;
+    }
+}
+
+.sc-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    button {
+        font-size: $fs-12;
+        font-weight: 600;
+        padding: 0.35rem 0.8rem;
+        border-radius: $radius-pill;
+        border: 1px solid $border-subtle;
+        background: rgba(var(--fl-primary-rgb), 0.06);
+        color: $main-purple;
+        cursor: pointer;
+        transition: all 0.18s $ease;
+
+        &:hover {
+            background: rgba(var(--fl-primary-rgb), 0.14);
+        }
+
+        &.active {
+            background: $main-purple;
+            color: $on-primary;
+            border-color: $main-purple;
+        }
+    }
+}
+
+.sc-grid-2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: $space-4;
+}
+
+.sc-segmented {
+    display: flex;
+    gap: 0.25rem;
+    background: $surface-2;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-sm;
+    padding: 0.2rem;
+
+    button {
+        flex: 1;
+        border: none;
+        background: transparent;
+        color: $minor-text-color;
+        font-weight: 700;
+        font-size: $fs-12;
+        padding: 0.5rem 0.3rem;
+        border-radius: calc(var(--fl-radius-sm) - 0.15rem);
+        cursor: pointer;
+        transition: all 0.18s $ease;
+
+        &.active {
+            background: $surface;
+            color: $main-purple;
+            box-shadow: $shadow-sm;
+        }
+    }
+}
+
+.sc-input-icon {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    background: $surface-2;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-sm;
+    padding: 0 0.7rem;
+    color: $minor-text-color;
+
+    input {
+        border: none;
+        background: transparent;
+        padding: 0.7rem 0;
+        flex: 1;
+        min-width: 0; // allow the text field to shrink below its default size
+        font-weight: 600;
+        color: $main-text-color;
+        outline: none;
+    }
+}
+
+.sc-generate {
+    @include purple_btn;
+    width: 100%;
+    padding: 0.95rem;
+    font-size: $fs-14;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: $radius-md;
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+/* ---------- Buttons ---------- */
+.sc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border: 1px solid transparent;
+    border-radius: $radius-sm;
+    padding: 0.6rem 1rem;
+    font-size: $fs-13;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s $ease;
+
+    &--sm {
+        padding: 0.45rem 0.75rem;
+        font-size: $fs-12;
+    }
+
+    &--primary {
+        background: $main-purple;
+        color: $on-primary;
+
+        &:hover {
+            background: $dark-purple;
+        }
+    }
+
+    &--ghost {
+        background: $surface;
+        border-color: $border-subtle;
+        color: $main-text-color;
+
+        &:hover {
+            border-color: $hover-purple;
+            color: $main-purple;
+        }
+    }
+
+    &--danger {
+        background: $sc-low;
+        color: $on-color;
+
+        &:hover {
+            filter: brightness(0.95);
+        }
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+.sc-icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: $radius-sm;
+    border: 1px solid $border-subtle;
+    background: $surface;
+    color: $minor-text-color;
+    cursor: pointer;
+    transition: all 0.18s $ease;
+
+    &:hover {
+        color: $main-purple;
+        border-color: $hover-purple;
+    }
+
+    &--on {
+        background: $main-purple;
+        color: $on-primary;
+        border-color: $main-purple;
+    }
+
+    &--danger:hover {
+        color: $sc-low;
+        border-color: $sc-low;
+    }
+
+    &--light {
+        background: transparent;
+        border-color: transparent;
+        color: $on-primary;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.18);
+            color: $on-primary;
+        }
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+

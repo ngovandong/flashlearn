@@ -12,7 +12,7 @@
         justify-content: space-between;
 
         h2 {
-            font-size: 1.25rem;
+            font-size: $fs-20;
             font-weight: 700;
             color: $main-text-color;
         }
@@ -36,7 +36,7 @@
             span {
                 color: $blue;
                 margin-right: 5px;
-                font-size: 24px;
+                font-size: $fs-24;
                 font-weight: bold;
             }
         }

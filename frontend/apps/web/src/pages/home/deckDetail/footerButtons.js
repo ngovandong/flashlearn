@@ -95,9 +95,9 @@ function FooterBTNs({ deck, setIsLoading, fetchDeck }) {
     borderRadius: "0.55rem",
     px: 1.25,
     py: 0.85,
-    color: "#ef5350",
-    "& .MuiListItemIcon-root": { minWidth: 34, color: "#ef5350" },
-    "&:hover": { backgroundColor: "rgba(239, 83, 80, 0.1)" },
+    color: "var(--fl-error)",
+    "& .MuiListItemIcon-root": { minWidth: 34, color: "var(--fl-error)" },
+    "&:hover": { backgroundColor: "rgba(var(--fl-error-rgb), 0.1)" },
   };
 
   const handleReset = async () => {
@@ -386,8 +386,8 @@ function FooterBTNs({ deck, setIsLoading, fetchDeck }) {
               textTransform: "none",
               fontWeight: 700,
               borderRadius: "0.55rem",
-              backgroundColor: "#ef5350",
-              "&:hover": { backgroundColor: "#e53935" },
+              backgroundColor: "var(--fl-error)",
+              "&:hover": { backgroundColor: "var(--fl-error)" },
             }}
           >
             {role === ROLES.OWNER ? "Delete" : "Remove"}

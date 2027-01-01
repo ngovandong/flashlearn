@@ -5,8 +5,8 @@
 // .sc-btn/.sc-modal/.sc-back). Brand/neutral colors use theme tokens; only the
 // correct/wrong diff colors stay static (green = correct, red = wrong).
 
-$lt-good: #2e9e6b;
-$lt-mid: #e0992f;
+$lt-good: $score-good;
+$lt-mid: $score-mid;
 $lt-low: $error-red;
 
 .listening-wrapper {
@@ -37,7 +37,7 @@ $lt-low: $error-red;
     border-radius: $radius-pill;
     background: rgba(var(--fl-primary-rgb), 0.12);
     color: $main-purple;
-    font-size: 0.7rem;
+    font-size: $fs-11;
     font-weight: 700;
     letter-spacing: 0.02em;
     white-space: nowrap;
@@ -87,14 +87,14 @@ $lt-low: $error-red;
 
     h4 {
         margin: $space-2 0 0;
-        font-size: 1rem;
+        font-size: $fs-16;
         font-weight: 800;
         color: $main-text-color;
     }
 
     p {
         margin: 0;
-        font-size: 0.8rem;
+        font-size: $fs-13;
         color: $minor-text-color;
         display: -webkit-box;
         -webkit-line-clamp: 2;
@@ -111,7 +111,7 @@ $lt-low: $error-red;
     }
 
     &__count {
-        font-size: 0.72rem;
+        font-size: $fs-12;
         font-weight: 700;
         color: $minor-text-color;
         white-space: nowrap;
@@ -141,7 +141,7 @@ $lt-low: $error-red;
         h3 {
             display: inline-block;
             margin: 0 $space-2 0 0;
-            font-size: 1.25rem;
+            font-size: $fs-20;
             font-weight: 800;
             color: $main-text-color;
         }
@@ -149,7 +149,7 @@ $lt-low: $error-red;
         p {
             margin: $space-2 0 0;
             color: $minor-text-color;
-            font-size: 0.85rem;
+            font-size: $fs-14;
         }
     }
 }
@@ -212,14 +212,14 @@ $lt-low: $error-red;
 
     &__title {
         font-weight: 700;
-        font-size: 0.9rem;
+        font-size: $fs-14;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
     }
 
     &__meta {
-        font-size: 0.75rem;
+        font-size: $fs-12;
         color: $minor-text-color;
     }
 
@@ -253,7 +253,7 @@ $lt-low: $error-red;
 
         h2 {
             margin: 0;
-            font-size: 1.1rem;
+            font-size: $fs-18;
             font-weight: 800;
             white-space: nowrap;
             overflow: hidden;
@@ -271,11 +271,11 @@ $lt-low: $error-red;
     background: rgba($lt-mid, 0.15);
     color: $lt-mid;
     font-weight: 800;
-    font-size: 0.8rem;
+    font-size: $fs-13;
 }
 
 .lt-restart-all {
-    font-size: 0.78rem;
+    font-size: $fs-12;
     padding: 0.35rem 0.7rem;
 }
 
@@ -336,7 +336,7 @@ $lt-low: $error-red;
 }
 
 .lt-counter {
-    font-size: 0.78rem;
+    font-size: $fs-12;
     font-weight: 700;
     color: $minor-text-color;
     text-transform: uppercase;
@@ -359,7 +359,7 @@ $lt-low: $error-red;
     border: 1px solid $border-color;
     background: $surface-2;
     color: $main-text-color;
-    font-size: 1rem;
+    font-size: $fs-16;
     font-family: inherit;
     line-height: 1.5;
     transition: border-color 0.18s $ease, box-shadow 0.18s $ease;
@@ -391,7 +391,7 @@ $lt-low: $error-red;
         padding: 0.25rem 0.6rem;
         border-radius: $radius-pill;
         font-weight: 800;
-        font-size: 0.78rem;
+        font-size: $fs-12;
 
         &.is-good {
             background: rgba($lt-good, 0.15);
@@ -409,13 +409,13 @@ $lt-low: $error-red;
 
     &__text {
         margin: 0;
-        font-size: 1.05rem;
+        font-size: $fs-17;
         line-height: 1.7;
     }
 
     &__typed {
         margin: 0;
-        font-size: 0.85rem;
+        font-size: $fs-14;
         color: $minor-text-color;
 
         .sc-section-label {
@@ -425,7 +425,7 @@ $lt-low: $error-red;
 
     &__note {
         margin: 0;
-        font-size: 0.82rem;
+        font-size: $fs-13;
         color: $minor-text-color;
         font-style: italic;
     }
@@ -471,7 +471,7 @@ $lt-low: $error-red;
 
     &__text {
         margin: 0;
-        font-size: 0.92rem;
+        font-size: $fs-15;
         line-height: 1.5;
         color: $main-text-color;
         white-space: pre-wrap;
@@ -492,7 +492,7 @@ $lt-low: $error-red;
             background: $surface;
             color: $main-text-color;
             font-family: inherit;
-            font-size: 0.9rem;
+            font-size: $fs-14;
             line-height: 1.5;
 
             &:focus {
@@ -516,7 +516,7 @@ $lt-low: $error-red;
     color: $main-text-color;
     border-radius: $radius-sm;
     padding: 0.2rem 0.4rem;
-    font-size: 0.78rem;
+    font-size: $fs-12;
     font-family: inherit;
     cursor: pointer;
 
@@ -528,7 +528,7 @@ $lt-low: $error-red;
 
 /* ---------- Pronunciation (per word) ---------- */
 .lt-pron {
-    font-size: 1.02rem;
+    font-size: $fs-16;
     line-height: 2;
 
     &__word {
@@ -572,7 +572,7 @@ $lt-low: $error-red;
 
     &__pop-word {
         font-weight: 800;
-        font-size: 0.95rem;
+        font-size: $fs-15;
         color: $main-text-color;
     }
 
@@ -584,7 +584,7 @@ $lt-low: $error-red;
 
     &__err {
         margin: 0;
-        font-size: 0.82rem;
+        font-size: $fs-13;
         color: $minor-text-color;
     }
 
@@ -605,7 +605,7 @@ $lt-low: $error-red;
         gap: 0.2rem;
         padding-top: $space-2;
         border-top: 1px solid $border-subtle;
-        font-size: 0.82rem;
+        font-size: $fs-13;
         color: $minor-text-color;
 
         b {
@@ -672,18 +672,18 @@ $lt-low: $error-red;
         color: $main-purple;
 
         svg {
-            font-size: 2rem;
+            font-size: $fs-32;
         }
 
         strong {
             display: block;
-            font-size: 1.5rem;
+            font-size: $fs-24;
             font-weight: 800;
             color: $main-text-color;
         }
 
         span {
-            font-size: 0.8rem;
+            font-size: $fs-13;
             color: $minor-text-color;
         }
     }
@@ -776,7 +776,7 @@ $lt-low: $error-red;
         background: transparent;
         color: $minor-text-color;
         font-weight: 700;
-        font-size: 0.85rem;
+        font-size: $fs-14;
         padding: 0.6rem 1.1rem;
         border-radius: $radius-sm;
         cursor: pointer;

@@ -148,7 +148,9 @@ export function computeVars(mode, paletteId, surface, designId) {
 
       // Static semantic colours (correct/wrong feedback never re-themes).
       "--fl-error": "#ff7873",
+      "--fl-error-rgb": "255, 120, 115",
       "--fl-success": "#59e8b5",
+      "--fl-warning": "#ff9800",
 
       "--fl-bg": neutral.bg,
       "--fl-surface": neutral.surface,

@@ -125,7 +125,7 @@ export default function AiFillDialog({ open, name, meaning, initial, onClose, on
           </div>
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: "0.9rem" }}>
-            {error && <div style={{ color: "#d32f2f" }}>{error}</div>}
+            {error && <div style={{ color: "var(--fl-error)" }}>{error}</div>}
             <TextField
               label="Type of word"
               size="small"

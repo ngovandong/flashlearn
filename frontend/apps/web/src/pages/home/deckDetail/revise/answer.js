@@ -21,9 +21,9 @@ const Answer = ({
 
   if (isSelected) {
     if (correctAnswer === option) {
-      icon = <CheckIcon className="icon" style={{ color: "#59e8b5" }} />;
+      icon = <CheckIcon className="icon" style={{ color: "var(--fl-success)" }} />;
     } else if (selectedAnswer === option) {
-      icon = <CloseIcon className="icon" style={{ color: "#ff7873" }} />;
+      icon = <CloseIcon className="icon" style={{ color: "var(--fl-error)" }} />;
     }
   }
 

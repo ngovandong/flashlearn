@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
-import IconButton from "@mui/material/IconButton";
+import { IconButton } from "@components/ui/IconButton";
 import AddIcon from "@mui/icons-material/Add";
 import Menu from "@mui/material/Menu";
 import Container from "@mui/material/Container";
@@ -333,9 +333,9 @@ function ResponsiveAppBar()
                   borderRadius: "0.55rem",
                   px: 1.25,
                   py: 0.85,
-                  color: "#ef5350",
-                  "& .MuiListItemIcon-root": { minWidth: 34, color: "#ef5350" },
-                  "&:hover": { backgroundColor: "rgba(239, 83, 80, 0.1)" },
+                  color: "var(--fl-error)",
+                  "& .MuiListItemIcon-root": { minWidth: 34, color: "var(--fl-error)" },
+                  "&:hover": { backgroundColor: "rgba(var(--fl-error-rgb), 0.1)" },
                 }}
               >
                 <ListItemIcon>

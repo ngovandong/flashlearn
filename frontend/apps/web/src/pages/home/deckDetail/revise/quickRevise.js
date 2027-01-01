@@ -230,7 +230,7 @@ function QuickRevise()
                         </Typography>
 
                         {gameOverState.reason === 'wrong_answer' && (
-                            <Paper elevation={0} sx={{ bgcolor: '#f5f5f5', p: 2, my: 2, borderRadius: 2 }}>
+                            <Paper elevation={0} sx={{ bgcolor: 'var(--fl-surface-2)', p: 2, my: 2, borderRadius: 2 }}>
                                 <Typography variant="body2" color="text.secondary" gutterBottom>
                                     Correct answer:
                                 </Typography>
@@ -299,7 +299,7 @@ function QuickRevise()
                         <Typography variant="subtitle1" sx={{ fontWeight: '600', color: 'text.secondary' }}>
                             Revise
                         </Typography>
-                        <Typography variant="h5" sx={{ fontWeight: 'bold', color: '#ff9800', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        <Typography variant="h5" sx={{ fontWeight: 'bold', color: 'var(--fl-warning)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                             🔥 {score}
                         </Typography>
                     </Box>

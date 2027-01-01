@@ -1,0 +1,6 @@
+@use "../../../base/shared" as *;
+
+// Speaking Coach shared semantic colours.
+$sc-good: $score-good;
+$sc-mid: $score-mid;
+$sc-low: $error-red;

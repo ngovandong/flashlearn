@@ -1,0 +1,1027 @@
+@use "../../../base/shared" as *;
+@use "shared" as *;
+
+/* ---------- Conversation ---------- */
+.sc-setup + .sc-conversation {
+    margin-top: $space-5;
+}
+
+.sc-conversation {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+}
+
+.sc-convo-header {
+    @include card;
+    padding: $space-3;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+
+    &__icon {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: $radius-sm;
+        background: $brand-gradient;
+        color: $on-primary;
+        flex-shrink: 0;
+    }
+
+    &__text {
+        flex: 1;
+        min-width: 0;
+
+        h3 {
+            margin: 0;
+            font-size: $fs-17;
+            font-weight: 800;
+            color: $main-text-color;
+        }
+
+        p {
+            margin: 0.2rem 0 0;
+            font-size: $fs-13;
+            color: $minor-text-color;
+            line-height: 1.4;
+        }
+    }
+
+    &__meta {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+
+        .sc-tag {
+            color: $main-purple;
+            background: rgba(var(--fl-primary-rgb), 0.12);
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    .sc-convo-header__meta {
+        width: 100%;
+    }
+}
+
+.sc-action-bar {
+    @include card;
+    padding: $space-3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3;
+    flex-wrap: wrap;
+    position: sticky;
+    top: calc(#{$nav-height} + 0.5rem);
+    z-index: 5;
+}
+
+.sc-action-group {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.sc-speed {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: $surface-2;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-sm;
+    padding: 0.3rem 0.6rem;
+    font-size: $fs-12;
+    font-weight: 700;
+    color: $minor-text-color;
+
+    input[type="range"] {
+        width: 5rem;
+        accent-color: $main-purple;
+    }
+
+    &__val {
+        color: $main-purple;
+        font-weight: 800;
+        min-width: 2.2rem;
+        text-align: right;
+    }
+}
+
+.sc-tip {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(var(--fl-primary-rgb), 0.07);
+    border: 1px solid rgba(var(--fl-primary-rgb), 0.18);
+    border-radius: $radius-md;
+    padding: 0.75rem 1rem;
+    font-size: $fs-13;
+    color: $main-text-color;
+
+    svg {
+        color: $main-purple;
+        flex-shrink: 0;
+    }
+}
+
+.sc-lines {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+}
+
+.sc-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    transition: opacity 0.2s $ease;
+
+    &.is-right {
+        flex-direction: row-reverse;
+    }
+
+    &:not(.sc-line--active) {
+        opacity: 0.78;
+    }
+
+    &__avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: $on-color;
+        font-weight: 800;
+        font-size: $fs-14;
+        flex-shrink: 0;
+    }
+
+    &__bubble {
+        max-width: 78%;
+        padding: 0.55rem 0.8rem;
+        border-radius: $radius-md;
+        border: 1px solid $border-subtle;
+        background: $surface;
+    }
+
+    &--active &__bubble {
+        border-color: $main-purple;
+        box-shadow: 0 0 0 2px rgba(var(--fl-primary-rgb), 0.25);
+    }
+
+    &__speaker {
+        display: block;
+        font-size: $fs-12;
+        font-weight: 800;
+        color: $minor-text-color;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        margin-bottom: 0.15rem;
+    }
+
+    &__text {
+        margin: 0.15rem 0 0;
+        font-size: $fs-15;
+        font-weight: 600;
+        line-height: 1.45;
+        cursor: text;
+    }
+
+    &__actions,
+    &__roleplay {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.7rem;
+        padding-top: 0.7rem;
+        border-top: 1px dashed $border-subtle;
+    }
+}
+
+/* ---------- Inline highlights (notes + saved terms) ---------- */
+.sc-hl {
+    cursor: pointer;
+    border-radius: 3px;
+    padding: 0 1px;
+    color: inherit;
+    transition: background 0.15s $ease;
+
+    // User-noted word/phrase — click to re-open the Vocabulary Coach.
+    &--note {
+        background: rgba($sc-mid, 0.32);
+        box-shadow: inset 0 -2px 0 rgba($sc-mid, 0.9);
+
+        &:hover {
+            background: rgba($sc-mid, 0.5);
+        }
+    }
+
+    // A word/phrase that matches one of the user's saved terms — click to study.
+    &--term {
+        background: transparent;
+        text-decoration: underline;
+        text-decoration-style: dotted;
+        text-decoration-color: $main-purple;
+        text-underline-offset: 3px;
+
+        &:hover {
+            background: rgba(var(--fl-primary-rgb), 0.16);
+        }
+    }
+}
+
+// A word that is both highlighted and saved as a term keeps the note's tinted
+// background and the term's dotted underline so both states read at a glance.
+.sc-hl--note.sc-hl--term {
+    background: rgba($sc-mid, 0.32);
+    box-shadow: inset 0 -2px 0 rgba($sc-mid, 0.9);
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: $main-purple;
+    text-underline-offset: 3px;
+
+    &:hover {
+        background: rgba($sc-mid, 0.5);
+    }
+}
+
+/* ---------- Analyzing & callouts ---------- */
+.sc-analyzing {
+    @include card;
+    padding: $space-6;
+    text-align: center;
+    border-style: dashed;
+
+    h4 {
+        margin: 0.8rem 0 0.3rem;
+        font-size: $fs-14;
+        font-weight: 800;
+    }
+
+    p {
+        margin: 0;
+        font-size: $fs-13;
+        color: $minor-text-color;
+    }
+}
+
+.sc-loading {
+    @include card;
+    padding: $space-8 $space-6;
+    text-align: center;
+    border-style: dashed;
+
+    h4 {
+        margin: 0.9rem 0 0.3rem;
+        font-size: $fs-15;
+        font-weight: 800;
+        color: $main-text-color;
+    }
+
+    p {
+        margin: 0;
+        font-size: $fs-13;
+        color: $minor-text-color;
+    }
+}
+
+.sc-spinner {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto;
+    border-radius: 50%;
+    border: 4px solid rgba(var(--fl-primary-rgb), 0.2);
+    border-top-color: $main-purple;
+    animation: sc-spin 0.8s linear infinite;
+}
+
+@keyframes sc-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.sc-callout {
+    display: flex;
+    gap: 0.75rem;
+    border-radius: $radius-md;
+    padding: 1rem 1.1rem;
+
+    h4,
+    h5 {
+        margin: 0 0 0.25rem;
+        font-size: $fs-14;
+        font-weight: 800;
+    }
+
+    p {
+        margin: 0;
+        font-size: $fs-13;
+        line-height: 1.5;
+    }
+
+    &--brand {
+        background: rgba(var(--fl-primary-rgb), 0.08);
+        border: 1px solid rgba(var(--fl-primary-rgb), 0.2);
+        color: $main-text-color;
+
+        svg {
+            color: $main-purple;
+        }
+    }
+
+    &--warn {
+        background: rgba($sc-mid, 0.1);
+        border: 1px dashed rgba($sc-mid, 0.5);
+        color: $main-text-color;
+
+        svg {
+            color: $sc-mid;
+        }
+    }
+}
+
+/* ---------- Analysis card ---------- */
+.sc-result {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+}
+
+.sc-sessions {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+
+    &__head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: $space-3;
+        flex-wrap: wrap;
+    }
+
+    &__hint {
+        font-size: $fs-12;
+        color: $minor-text-color;
+    }
+}
+
+.sc-session {
+    border: 1px solid $border-subtle;
+    border-radius: $radius-md;
+    background: $surface;
+    overflow: hidden;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &--open {
+        border-color: rgba(var(--fl-primary-rgb), 0.45);
+        box-shadow: 0 0 0 1px rgba(var(--fl-primary-rgb), 0.18);
+    }
+
+    &__head {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: $space-3;
+        padding: $space-3 $space-4;
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+        text-align: left;
+        color: $main-text-color;
+        font: inherit;
+
+        &:hover {
+            background: rgba(var(--fl-primary-rgb), 0.06);
+        }
+    }
+
+    &__index {
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border-radius: $radius-pill;
+        background: rgba(var(--fl-primary-rgb), 0.12);
+        color: $main-purple;
+        font-size: $fs-12;
+        font-weight: 800;
+    }
+
+    &__text {
+        flex: 1;
+        min-width: 0;
+        font-size: $fs-14;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    &__chev {
+        flex-shrink: 0;
+        color: $minor-text-color;
+        transition: transform 0.2s ease;
+    }
+
+    &--open &__chev {
+        transform: rotate(180deg);
+    }
+
+    &__body {
+        padding: 0 $space-3 $space-3;
+        border-top: 1px solid $border-subtle;
+    }
+}
+
+@media (max-width: 600px) {
+    .sc-session__head {
+        padding: $space-3;
+    }
+
+    .sc-session__text {
+        white-space: normal;
+    }
+}
+
+.sc-analysis {
+    @include card;
+    padding: $space-5;
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+
+    &__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: $space-3;
+        flex-wrap: wrap;
+        padding-bottom: $space-4;
+        border-bottom: 1px solid $border-subtle;
+    }
+
+    &__title {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+
+        h3 {
+            margin: 0;
+            font-size: $fs-17;
+            font-weight: 800;
+        }
+
+        p {
+            margin: 0.15rem 0 0;
+            font-size: $fs-12;
+            color: $minor-text-color;
+        }
+    }
+}
+
+.sc-chip-icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: $radius-sm;
+    background: rgba(var(--fl-primary-rgb), 0.1);
+    color: $main-purple;
+    flex-shrink: 0;
+
+    &--solid {
+        background: $main-purple;
+        color: $on-primary;
+    }
+}
+
+.sc-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $space-3;
+}
+
+.sc-gauge {
+    @include card;
+    padding: $space-3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    background: $surface-2;
+
+    &__label {
+        font-size: $fs-11;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: $minor-text-color;
+        text-align: center;
+    }
+
+    &__ring {
+        position: relative;
+        width: 76px;
+        height: 76px;
+
+        svg {
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    &__bg {
+        fill: none;
+        stroke: $border-subtle;
+    }
+
+    &__fg {
+        fill: none;
+        transition: stroke-dashoffset 1s $ease;
+
+        &--good {
+            stroke: $sc-good;
+        }
+
+        &--mid {
+            stroke: $sc-mid;
+        }
+
+        &--low {
+            stroke: $sc-low;
+        }
+    }
+
+    &__value {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-size: $fs-18;
+        font-weight: 800;
+        color: $main-text-color;
+    }
+}
+
+.sc-bar-card {
+    @include card;
+    padding: $space-3;
+    background: $surface-2;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+
+    &__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        span:first-child {
+            font-size: $fs-11;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: $minor-text-color;
+        }
+    }
+
+    p {
+        margin: 0;
+        font-size: $fs-11;
+        color: $minor-text-color;
+        line-height: 1.4;
+    }
+}
+
+.sc-pct {
+    font-size: $fs-12;
+    font-weight: 800;
+    padding: 0.05rem 0.4rem;
+    border-radius: calc(var(--fl-radius-sm) - 0.25rem);
+
+    &--good {
+        color: $sc-good;
+        background: rgba($sc-good, 0.12);
+    }
+
+    &--mid {
+        color: $sc-mid;
+        background: rgba($sc-mid, 0.12);
+    }
+
+    &--low {
+        color: $sc-low;
+        background: rgba($sc-low, 0.12);
+    }
+}
+
+.sc-bar-track {
+    height: 7px;
+    border-radius: $radius-pill;
+    background: $border-subtle;
+    overflow: hidden;
+}
+
+.sc-bar-fill {
+    height: 100%;
+    border-radius: $radius-pill;
+    transition: width 1s $ease;
+
+    &--good {
+        background: $sc-good;
+    }
+
+    &--mid {
+        background: $sc-mid;
+    }
+
+    &--low {
+        background: $sc-low;
+    }
+}
+
+.sc-audio-studio {
+    @include card;
+    background: $surface-2;
+    padding: $space-3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3;
+    flex-wrap: wrap;
+
+    &__info {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+
+        h4 {
+            margin: 0;
+            font-size: $fs-14;
+            font-weight: 800;
+        }
+
+        p {
+            margin: 0.1rem 0 0;
+            font-size: $fs-12;
+            color: $minor-text-color;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+}
+
+.sc-muted-pill {
+    font-size: $fs-11;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: $minor-text-color;
+    background: $surface;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-sm;
+    padding: 0.45rem 0.7rem;
+}
+
+.sc-wpm {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    background: rgba(var(--fl-primary-rgb), 0.06);
+    border: 1px solid rgba(var(--fl-primary-rgb), 0.15);
+    border-radius: $radius-md;
+    padding: 0.85rem 1rem;
+
+    &__text {
+        flex: 1;
+        min-width: 12rem;
+
+        p {
+            margin: 0;
+            font-size: $fs-13;
+            font-weight: 600;
+        }
+
+        span {
+            font-size: $fs-12;
+            color: $minor-text-color;
+        }
+    }
+}
+
+.sc-tag {
+    font-size: $fs-11;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.25rem 0.6rem;
+    border-radius: $radius-pill;
+
+    &--good {
+        color: $sc-good;
+        background: rgba($sc-good, 0.14);
+    }
+
+    &--mid {
+        color: $sc-mid;
+        background: rgba($sc-mid, 0.14);
+    }
+
+    &--low {
+        color: $sc-low;
+        background: rgba($sc-low, 0.14);
+    }
+
+    &--brand {
+        color: $main-purple;
+        background: rgba(var(--fl-primary-rgb), 0.12);
+    }
+}
+
+.sc-section-label {
+    display: block;
+    font-size: $fs-11;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: $minor-text-color;
+    margin-bottom: 0.4rem;
+
+    // Label with a leading icon (e.g. "Highlight in chat", "Saved in your deck").
+    &--row {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+
+        svg {
+            font-size: $fs-15;
+            color: $main-purple;
+        }
+    }
+}
+
+.sc-hint {
+    font-size: $fs-12;
+    color: $minor-text-color;
+    margin: 0 0 0.6rem;
+}
+
+.sc-struggles__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-3;
+}
+
+.sc-struggle {
+    @include card;
+    background: $surface-2;
+    padding: $space-3;
+
+    h5 {
+        margin: 0 0 0.3rem;
+    }
+
+    p {
+        margin: 0;
+        font-size: $fs-12;
+        color: $minor-text-color;
+        line-height: 1.45;
+    }
+
+    &__tip {
+        margin-top: 0.5rem;
+        font-size: $fs-12;
+        color: $main-purple;
+        background: rgba(var(--fl-primary-rgb), 0.08);
+        border-radius: $radius-sm;
+        padding: 0.5rem 0.6rem;
+    }
+}
+
+.sc-mono {
+    font-family: $font-mono;
+    font-weight: 700;
+    background: rgba(var(--fl-primary-rgb), 0.1);
+    color: $main-purple;
+    padding: 0.1rem 0.4rem;
+    border-radius: calc(var(--fl-radius-sm) - 0.25rem);
+
+    &--lg {
+        font-size: $fs-20;
+        background: transparent;
+        padding: 0;
+        color: $main-text-color;
+    }
+
+    &--good {
+        color: $sc-good;
+        background: rgba($sc-good, 0.12);
+    }
+
+    &--bad {
+        color: $sc-low;
+        background: rgba($sc-low, 0.12);
+    }
+}
+
+.sc-wordmap__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: $space-3;
+
+    .sc-section-label,
+    .sc-hint {
+        margin-bottom: 0;
+    }
+
+    .sc-btn {
+        flex-shrink: 0;
+    }
+
+    @media (max-width: 600px) {
+        flex-direction: column;
+
+        .sc-btn {
+            width: 100%;
+        }
+    }
+}
+
+.sc-wordmap__words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    background: $surface-2;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-md;
+    padding: $space-3;
+    margin-top: 0.6rem;
+}
+
+.sc-word {
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: $surface;
+    color: $main-text-color;
+    font-size: $fs-15;
+    font-weight: 600;
+    padding: 0.4rem 0.7rem;
+    border-radius: $radius-sm;
+    cursor: pointer;
+    box-shadow: $shadow-sm;
+    transition: all 0.15s $ease;
+
+    &--correct {
+        border-bottom-color: $sc-good;
+    }
+
+    &--incorrect {
+        border-bottom-color: $sc-low;
+        color: $sc-low;
+        background: rgba($sc-low, 0.08);
+    }
+
+    &--missing {
+        opacity: 0.55;
+        border-bottom: 2px dashed $border-color;
+    }
+
+    &--active {
+        box-shadow: 0 0 0 2px $main-purple;
+        transform: translateY(-1px);
+    }
+}
+
+.sc-word-detail {
+    background: $surface-2;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-lg;
+    padding: $space-4;
+
+    &__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: $space-3;
+        flex-wrap: wrap;
+        padding-bottom: $space-3;
+        margin-bottom: $space-3;
+        border-bottom: 1px solid $border-subtle;
+    }
+
+    &__title {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: $space-3;
+    }
+
+    &__tip {
+        display: flex;
+        gap: 0.6rem;
+        margin-top: $space-3;
+        background: rgba(var(--fl-primary-rgb), 0.08);
+        border: 1px solid rgba(var(--fl-primary-rgb), 0.18);
+        border-radius: $radius-md;
+        padding: 0.8rem;
+
+        svg {
+            color: $main-purple;
+            flex-shrink: 0;
+        }
+
+        h6 {
+            margin: 0 0 0.2rem;
+            font-size: $fs-12;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: $main-purple;
+        }
+
+        p {
+            margin: 0;
+            font-size: $fs-12;
+            line-height: 1.45;
+        }
+    }
+
+    &__feedback {
+        margin-top: $space-3;
+        font-style: italic;
+        font-size: $fs-12;
+        color: $minor-text-color;
+        background: $surface;
+        border: 1px solid $border-subtle;
+        border-radius: $radius-sm;
+        padding: 0.7rem 0.8rem;
+    }
+}
+
+.sc-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: $fs-11;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    border-radius: $radius-pill;
+
+    &--correct {
+        background: rgba($sc-good, 0.16);
+        color: $sc-good;
+    }
+
+    &--incorrect {
+        background: rgba($sc-low, 0.16);
+        color: $sc-low;
+    }
+
+    &--missing {
+        background: $border-subtle;
+        color: $minor-text-color;
+    }
+}
+
+.sc-word-cell {
+    @include card;
+    background: $surface;
+    padding: $space-3;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.sc-cell-label {
+    font-size: $fs-11;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $minor-text-color;
+}
+
+.sc-cell-note {
+    font-size: $fs-12;
+    color: $minor-text-color;
+    line-height: 1.4;
+}
+

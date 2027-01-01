@@ -10,6 +10,7 @@ import {
   setError,
 } from "@app/store/authSlice";
 import GoogleLoginBT from "@components/googleLoginBT";
+import { Button } from "@components/ui/Button";
 import { sendTokenToExtension } from "@utils/extensionLogin";
 import { Sentry } from "../config/sentry";
 function Login() {
@@ -150,7 +151,7 @@ function Login() {
           />
           <br />
 
-          <input type="submit" value="Log in" />
+          <Button type="submit" fullWidth>Log in</Button>
 
           <div className="bottom-text">
             <p>Don't have an account?</p>

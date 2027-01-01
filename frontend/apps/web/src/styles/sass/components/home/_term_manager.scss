@@ -43,7 +43,7 @@
         align-items: center;
         gap: $space-2;
         padding: $space-4 $space-2 $space-2;
-        font-size: 0.85rem;
+        font-size: $fs-14;
 
         .term-manager__count {
             font-weight: 700;
@@ -87,7 +87,7 @@
             border-radius: $radius-pill;
             background: var(--fl-gradient);
             color: $on-primary;
-            font-size: 0.78rem;
+            font-size: $fs-12;
             font-weight: 700;
         }
 
@@ -139,12 +139,12 @@
             color: $main-purple;
 
             svg {
-                font-size: 1.75rem;
+                font-size: $fs-28;
             }
         }
 
         h4 {
-            font-size: 1.05rem;
+            font-size: $fs-17;
             font-weight: 700;
             color: $main-text-color;
         }
@@ -152,7 +152,7 @@
         p {
             max-width: 22rem;
             color: $minor-text-color;
-            font-size: 0.9rem;
+            font-size: $fs-14;
         }
     }
 
@@ -206,7 +206,7 @@
         width: 1.75rem;
         flex-shrink: 0;
         color: $gray-text-color;
-        font-size: 0.75rem;
+        font-size: $fs-12;
         font-weight: 700;
         font-variant-numeric: tabular-nums;
         text-align: right;
@@ -245,7 +245,7 @@
         gap: 0.3rem;
         flex: 0 0 34%;
         min-width: 0;
-        font-size: 1rem;
+        font-size: $fs-16;
 
         .term-row__name {
             min-width: 0;
@@ -258,7 +258,7 @@
 
         .term-row__ai {
             flex-shrink: 0;
-            font-size: 0.95rem;
+            font-size: $fs-15;
             color: $yellow;
         }
     }
@@ -267,7 +267,7 @@
         flex: 1 1 auto;
         min-width: 0;
         color: $minor-text-color;
-        font-size: 0.9rem;
+        font-size: $fs-14;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -320,14 +320,14 @@
             display: block;
             margin-bottom: 0.15rem;
             color: $main-purple;
-            font-size: 0.7rem;
+            font-size: $fs-11;
             font-weight: 800;
             letter-spacing: 0.08em;
             text-transform: uppercase;
         }
 
         h3 {
-            font-size: 1.2rem;
+            font-size: $fs-20;
             font-weight: 700;
             color: $main-text-color;
             overflow-wrap: anywhere;
@@ -355,7 +355,7 @@
 
             h4 {
                 color: $gray-text-color;
-                font-size: 0.72rem;
+                font-size: $fs-12;
                 font-weight: 800;
                 letter-spacing: 0.08em;
                 text-transform: uppercase;
@@ -392,7 +392,7 @@
         border: 1px dashed $border-color;
         border-radius: $radius-md;
         color: $gray-text-color;
-        font-size: 0.85rem;
+        font-size: $fs-14;
         text-align: center;
     }
 
@@ -479,7 +479,7 @@
             border: 1px dashed $border-color;
             border-radius: $radius-md;
             color: $minor-text-color;
-            font-size: 0.85rem;
+            font-size: $fs-14;
             font-weight: 600;
             cursor: pointer;
             transition: border-color $dur-fast $ease, color $dur-fast $ease,
@@ -513,20 +513,20 @@
 .bulk-dialog__hint {
     margin-bottom: $space-3;
     color: $minor-text-color;
-    font-size: 0.85rem;
+    font-size: $fs-14;
 
     code {
         padding: 0.1rem 0.35rem;
         border-radius: $radius-sm;
         background-color: $surface-2;
-        font-size: 0.8rem;
+        font-size: $fs-13;
     }
 }
 
 .bulk-dialog__count {
     margin-top: $space-3;
     color: $gray-text-color;
-    font-size: 0.85rem;
+    font-size: $fs-14;
     font-weight: 600;
 }
 
@@ -615,13 +615,13 @@
         .term-row__title {
             flex: 0 0 auto;
             max-width: 100%;
-            font-size: 0.95rem;
+            font-size: $fs-15;
         }
 
         .term-row__meaning {
             flex: 0 0 auto;
             max-width: 100%;
-            font-size: 0.82rem;
+            font-size: $fs-13;
             white-space: normal;
             display: -webkit-box;
             -webkit-line-clamp: 2;

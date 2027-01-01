@@ -9,6 +9,13 @@ $orange: #fe984a;
 // Success / danger stay semantic (static) so correct = green, wrong = red.
 $light-blue: #59e8b5;
 $error-red: #ff7873;
+// Static semantic score colours (good / middling feedback) shared by the
+// speaking, listening, grammar and revise screens.
+$score-good: #2e9e6b;
+$score-mid: #e0992f;
+$score-mid-strong: #b8791c;
+// White text on saturated score/brand fills (danger buttons, score avatars).
+$on-color: #ffffff;
 
 // Themeable harmonious accents (derived from the primary, resolve to CSS vars)
 $blue: var(--fl-accent);
@@ -93,7 +100,7 @@ $lift-sm: -2px;
 $lift-md: -3px;
 
 // Font
-$normal-font-size: 0.875rem;
+$normal-font-size: $fs-14;
 $menu-font-weight: 600;
 $back-up-fonts: "Helvetica, sans-serif";
 

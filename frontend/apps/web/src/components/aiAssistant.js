@@ -445,7 +445,7 @@ function AiAssistant() {
                       width: 7,
                       height: 7,
                       borderRadius: "50%",
-                      backgroundColor: "#2fbf71",
+                      backgroundColor: "var(--fl-success)",
                     }}
                   />
                   AI study buddy

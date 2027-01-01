@@ -56,7 +56,7 @@ const StyledInputBase = styled(InputBase)(({ theme, isfocus }) => ({
 
 const ItemContainer = styled(List)({
   backgroundColor: "white",
-  boxShadow: "0 0.125rem 0.5rem 0 #30354514",
+  boxShadow: "var(--fl-shadow)",
   borderRadius: "4px",
   padding: "0.5rem",
   position: "absolute",
@@ -68,7 +68,7 @@ const ItemContainer = styled(List)({
     width: "0.5rem",
   },
   "&::-webkit-scrollbar-track": {
-    backgroundColor: "#f1f1f1",
+    backgroundColor: "var(--fl-surface-2)",
     borderRadius: "0.5rem",
   },
   "&::-webkit-scrollbar-thumb": {
@@ -88,18 +88,18 @@ const Item = styled(Link)({
   display: "block",
   padding: ".25rem .5rem",
   textDecoration: "none",
-  backgroundColor: "#fff",
+  backgroundColor: "var(--fl-surface)",
   marginTop: "2px",
   marginBottom: "2px",
   borderRadius: "4px",
   "&:hover": {
-    backgroundColor: "#f0f0f0",
+    backgroundColor: "var(--fl-surface-2)",
     cursor: "pointer",
   },
 });
 
 const ItemText = styled(ListItemText)({
-  color: "#333",
+  color: "var(--fl-text)",
 });
 
 function ItemList({ items, loading, setIsFocus }) {

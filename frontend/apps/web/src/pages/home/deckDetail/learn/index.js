@@ -543,7 +543,7 @@ function LearnPage()
                 }}
               ></div>
             </div>
-            <div style={{ textAlign: "center", marginBottom: "0.25rem", color: "#666", fontSize: "0.85rem" }}>
+            <div style={{ textAlign: "center", marginBottom: "0.25rem", color: "var(--fl-text-muted)", fontSize: "0.85rem" }}>
               Card {currentState.position + 1} of {totalTerms}
               {isShuffled && " · Shuffled"}
             </div>

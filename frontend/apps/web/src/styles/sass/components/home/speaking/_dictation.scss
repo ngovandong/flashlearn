@@ -1,0 +1,431 @@
+@use "../../../base/shared" as *;
+@use "shared" as *;
+
+/* ---------- Listen & type (dictation) ---------- */
+.sc-course-dictation-toggle {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.9rem;
+    min-height: 44px;
+    border-radius: $radius-pill;
+    border: 1px solid $border-subtle;
+    background: $surface;
+    color: $main-text-color;
+    font-weight: 700;
+    font-size: $fs-14;
+    cursor: pointer;
+
+    &:hover {
+        border-color: $main-purple;
+        color: $main-purple;
+    }
+
+    &.is-on {
+        background: rgba(var(--fl-primary-rgb), 0.12);
+        border-color: $main-purple;
+        color: $main-purple;
+    }
+
+    &__badge {
+        margin-left: 0.15rem;
+        padding: 0.1rem 0.45rem;
+        border-radius: $radius-pill;
+        background: $surface-2;
+        color: $minor-text-color;
+        font-size: $fs-12;
+        font-weight: 800;
+    }
+}
+
+.sc-course-dictation-bar {
+    @include card;
+    padding: $space-4;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    &__info {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: $minor-text-color;
+        font-size: $fs-14;
+
+        strong {
+            margin-left: auto;
+            color: $main-text-color;
+            white-space: nowrap;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        min-height: 44px;
+        padding: 0.45rem 0.9rem;
+        border-radius: $radius-md;
+        border: 1px solid $border-subtle;
+        background: $surface-2;
+        color: $main-text-color;
+        font-weight: 700;
+        font-size: $fs-14;
+        cursor: pointer;
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+    }
+
+    &__play.is-playing {
+        border-color: $sc-low;
+        color: $sc-low;
+    }
+
+    &__check {
+        @include purple_btn;
+    }
+
+    &__loop {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: $minor-text-color;
+        font-size: $fs-14;
+        font-weight: 600;
+        cursor: pointer;
+
+        input {
+            width: 18px;
+            height: 18px;
+            accent-color: $main-purple;
+            cursor: pointer;
+        }
+    }
+}
+
+// In dictation mode the bubble holds an input, so grow it to fill the row (up to
+// the same 78% cap as a spoken line) instead of shrinking to the field's width —
+// that keeps the typing area roughly the size the real conversation line uses.
+.sc-course-line.is-dictation .sc-course-line__bubble {
+    flex: 1 1 auto;
+    max-width: 78%;
+}
+
+.sc-course-line__dictation {
+    margin-top: 0.25rem;
+}
+
+.sc-course-line__input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    // Auto-grown to content by JS; no manual resize handle or inner scrollbar.
+    resize: none;
+    overflow: hidden;
+    padding: 0.5rem 0.7rem;
+    border-radius: $radius-sm;
+    border: 1px solid $border-subtle;
+    background: $app-background;
+    color: $main-text-color;
+    font-family: inherit;
+    // Match the spoken line's text so the typed answer reads at the same size.
+    font-size: $fs-15;
+    line-height: 1.45;
+
+    &::placeholder {
+        color: $gray-text-color;
+    }
+
+    &:focus {
+        outline: none;
+        border-color: $main-purple;
+        box-shadow: 0 0 0 2px rgba(var(--fl-primary-rgb), 0.2);
+    }
+}
+
+.sc-dictation-diff {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed $border-subtle;
+    font-size: $fs-14;
+
+    &__row {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 0.2rem;
+    }
+
+    &__label {
+        flex-shrink: 0;
+        min-width: 3.2rem;
+        color: $minor-text-color;
+        font-size: $fs-12;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        padding-top: 0.1rem;
+    }
+
+    &__text {
+        line-height: 1.5;
+    }
+
+    &__pct {
+        display: inline-block;
+        margin-top: 0.15rem;
+        font-weight: 800;
+        font-size: $fs-12;
+        color: $minor-text-color;
+    }
+}
+
+.sc-dictation-tok {
+    &.is-ok {
+        color: $sc-good;
+        font-weight: 600;
+    }
+
+    // A word the learner missed (present in the answer, absent/wrong in their text).
+    &.is-missing {
+        background: rgba($sc-low, 0.16);
+        color: $sc-low;
+        border-radius: 3px;
+        padding: 0 2px;
+        font-weight: 700;
+    }
+
+    // An extra/incorrect word the learner typed.
+    &.is-wrong {
+        color: $sc-low;
+        text-decoration: line-through;
+        opacity: 0.8;
+    }
+}
+
+.sc-course-exercises {
+    @include card;
+    padding: $space-4;
+
+    summary {
+        cursor: pointer;
+        font-weight: 700;
+        color: $minor-text-color;
+    }
+}
+
+.sc-course-exercise {
+    margin-top: $space-3;
+    padding-top: $space-3;
+    border-top: 1px solid $border-subtle;
+
+    &__prompt {
+        margin: 0 0 0.35rem;
+        font-size: $fs-14;
+        color: $minor-text-color;
+    }
+
+    &__sentence {
+        margin: 0;
+        font-weight: 600;
+
+        em {
+            color: $main-purple;
+            font-style: normal;
+        }
+    }
+
+    &__q {
+        p {
+            margin: 0 0 0.25rem;
+            font-weight: 600;
+        }
+
+        ul {
+            margin: 0 0 0.5rem 1.1rem;
+            color: $minor-text-color;
+            font-size: $fs-14;
+        }
+    }
+}
+
+/* ---------- Illustrated scene stage ---------- */
+.sc-course-stage {
+    position: relative;
+    border-radius: $radius-lg;
+    overflow: hidden;
+    background-color: $surface-2;
+    background-size: cover;
+    background-position: center;
+    border: 1px solid $border-subtle;
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    &__cast {
+        flex: 1;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: $space-3;
+        padding: $space-4 $space-4 0;
+        min-height: 200px;
+    }
+
+    &__caption {
+        background: rgba(0, 0, 0, 0.55);
+        color: $on-color;
+        padding: 0.7rem 1rem;
+        font-size: $fs-15;
+        line-height: 1.45;
+        backdrop-filter: blur(2px);
+
+        strong {
+            display: block;
+            font-size: $fs-12;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            opacity: 0.85;
+            margin-bottom: 0.15rem;
+        }
+
+        &.is-right {
+            text-align: right;
+        }
+    }
+
+    &__play {
+        position: absolute;
+        top: $space-3;
+        right: $space-3;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        background: rgba(var(--fl-primary-rgb), 0.92);
+        color: $on-primary;
+        border: none;
+        border-radius: $radius-pill;
+        padding: 0.4rem 0.9rem;
+        font-weight: 700;
+        font-size: $fs-13;
+        cursor: pointer;
+        box-shadow: $shadow-md;
+        transition: transform 0.15s $ease;
+
+        &:hover {
+            transform: translateY(-1px);
+        }
+
+        &.is-playing {
+            background: rgba(0, 0, 0, 0.6);
+        }
+    }
+}
+
+.sc-course-figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    transition: opacity 0.25s $ease, transform 0.25s $ease;
+
+    &.side-left {
+        align-self: flex-end;
+        margin-right: auto;
+    }
+
+    &.side-right {
+        align-self: flex-end;
+        margin-left: auto;
+    }
+
+    &.is-active {
+        transform: translateY(-6px) scale(1.04);
+        filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+    }
+
+    // Subtle "talking" pulse for the active speaker (no per-phoneme lip-sync).
+    &.is-active .sc-course-figure__layers {
+        animation: sc-talk 0.5s $ease infinite alternate;
+    }
+
+    &.is-dim {
+        opacity: 0.55;
+    }
+
+    &__layers {
+        position: relative;
+        width: 120px;
+        height: 180px;
+
+        img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: bottom;
+        }
+    }
+
+    &__fallback {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: $on-color;
+        font-weight: 800;
+        font-size: 1.6rem;
+        align-self: center;
+    }
+
+    &__name {
+        font-size: $fs-12;
+        font-weight: 700;
+        color: $on-color;
+        background: rgba(0, 0, 0, 0.45);
+        border-radius: $radius-pill;
+        padding: 0.1rem 0.6rem;
+    }
+}
+
+@keyframes sc-talk {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-2px);
+    }
+}
+
+@media (max-width: 600px) {
+    .sc-course-stage {
+        min-height: 200px;
+
+        &__cast {
+            min-height: 150px;
+            padding: $space-3 $space-3 0;
+        }
+    }
+
+    .sc-course-figure__layers {
+        width: 92px;
+        height: 140px;
+    }
+}

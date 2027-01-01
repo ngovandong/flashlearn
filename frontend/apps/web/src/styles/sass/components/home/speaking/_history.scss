@@ -1,0 +1,528 @@
+@use "../../../base/shared" as *;
+@use "shared" as *;
+
+/* ---------- History ---------- */
+.sc-history {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+
+    &__banner {
+        @include card;
+        background: $brand-gradient;
+        color: $on-primary;
+        padding: $space-5;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        border: none;
+
+        .sc-brand__icon {
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        h3 {
+            margin: 0;
+            font-size: $fs-17;
+            font-weight: 800;
+        }
+
+        p {
+            margin: 0.15rem 0 0;
+            font-size: $fs-12;
+            opacity: 0.85;
+        }
+    }
+
+    &__cols {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $space-4;
+    }
+
+    &__col {
+        @include card;
+        padding: $space-4;
+        display: flex;
+        flex-direction: column;
+        gap: $space-3;
+
+        h4 {
+            margin: 0;
+            font-size: $fs-14;
+            font-weight: 800;
+        }
+    }
+
+    &__colhead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+    }
+
+    &__bulk {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+}
+
+.sc-pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: $space-2;
+
+    &__info {
+        font-size: $fs-12;
+        font-weight: 700;
+        color: $minor-text-color;
+    }
+}
+
+.sc-history-item {
+    background: $surface-2;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-md;
+    padding: $space-3;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+
+    p {
+        margin: 0;
+        font-size: $fs-12;
+        color: $minor-text-color;
+    }
+
+    // Conversation rows: checkbox | details | tools laid out horizontally.
+    &--row {
+        flex-direction: row;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    &--selected {
+        border-color: $main-purple;
+        background: rgba(var(--fl-primary-rgb), 0.08);
+    }
+
+    &__main {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.35rem;
+
+        .sc-tag {
+            max-width: 100%;
+            white-space: normal;
+            overflow-wrap: break-word; // wrap by word; never one letter per line
+        }
+    }
+
+    &__tools {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        flex-shrink: 0;
+    }
+
+    &__row {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        min-width: 0;
+    }
+
+    &__text {
+        flex: 1;
+        min-width: 0;
+        font-weight: 600;
+        color: $main-text-color !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+.sc-checkbox {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    cursor: pointer;
+
+    input {
+        width: 18px;
+        height: 18px;
+        accent-color: $main-purple;
+        cursor: pointer;
+    }
+}
+
+.sc-icon-btn--star {
+    color: $sc-mid;
+}
+
+.sc-score {
+    font-weight: 800;
+    font-size: $fs-14;
+    padding: 0.2rem 0.5rem;
+    border-radius: $radius-sm;
+    flex-shrink: 0;
+
+    &--good {
+        color: $sc-good;
+        background: rgba($sc-good, 0.14);
+    }
+
+    &--mid {
+        color: $sc-mid;
+        background: rgba($sc-mid, 0.14);
+    }
+
+    &--low {
+        color: $sc-low;
+        background: rgba($sc-low, 0.14);
+    }
+}
+
+.sc-empty {
+    font-size: $fs-12;
+    color: $minor-text-color;
+}
+
+/* ---------- Vocabulary modal ---------- */
+.sc-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1300;
+    background: rgba(20, 22, 30, 0.55);
+    backdrop-filter: blur(3px);
+    display: grid;
+    place-items: center;
+    padding: $space-4;
+    animation: sc-fade 0.2s $ease;
+
+    &__card {
+        width: 100%;
+        max-width: 32rem;
+        // Never taller than the viewport (minus the modal's own padding) so the
+        // header stays pinned and the body scrolls instead of clipping on mobile.
+        max-height: 100%;
+        display: flex;
+        flex-direction: column;
+        background: $surface;
+        border-radius: $radius-lg;
+        overflow: hidden;
+        box-shadow: $shadow-lg;
+        border: 1px solid $border-subtle;
+    }
+
+    &__head {
+        flex-shrink: 0;
+        background: $brand-gradient;
+        color: $on-primary;
+        padding: $space-4;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: $space-3;
+
+        h3 {
+            margin: 0.2rem 0 0;
+            font-size: $fs-17;
+            font-weight: 800;
+            word-break: break-word;
+        }
+    }
+
+    &__eyebrow {
+        font-size: $fs-11;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        opacity: 0.85;
+    }
+
+    &__head-text {
+        min-width: 0;
+    }
+
+    // Status chips on the header (Highlighted / In your deck).
+    &__chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.5rem;
+    }
+
+    &__chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        font-size: $fs-11;
+        font-weight: 800;
+        line-height: 1;
+        padding: 0.25rem 0.5rem;
+        border-radius: $radius-pill;
+        background: rgba(255, 255, 255, 0.22);
+        color: $on-primary;
+
+        svg {
+            font-size: $fs-14;
+        }
+    }
+
+    &__body {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: $space-4;
+        display: flex;
+        flex-direction: column;
+        gap: $space-3;
+    }
+
+    &__loading,
+    &__error {
+        text-align: center;
+        padding: $space-5 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.8rem;
+
+        p {
+            margin: 0;
+            font-size: $fs-13;
+            color: $minor-text-color;
+        }
+    }
+
+    &__meaning p {
+        margin: 0;
+        font-size: $fs-14;
+        color: $main-text-color;
+        background: $surface-2;
+        border: 1px solid $border-subtle;
+        border-radius: $radius-sm;
+        padding: 0.7rem;
+        line-height: 1.5;
+    }
+
+    &__cell {
+        background: $surface-2;
+        border: 1px solid $border-subtle;
+        border-radius: $radius-sm;
+        padding: 0.7rem;
+
+        p {
+            margin: 0.2rem 0 0;
+            font-size: $fs-13;
+            line-height: 1.5;
+        }
+    }
+
+    &__example {
+        font-style: italic;
+
+        b {
+            color: $main-purple;
+        }
+    }
+
+    &__note {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        background: $surface-2;
+        border: 1px solid $border-subtle;
+        border-radius: $radius-sm;
+        padding: 0.7rem;
+
+        input {
+            width: 100%;
+            background: $surface;
+            border: 1px solid $border-subtle;
+            border-radius: $radius-sm;
+            padding: 0.55rem 0.7rem;
+            font-size: $fs-14;
+            color: $main-text-color;
+            outline: none;
+
+            &:focus {
+                border-color: $main-purple;
+                box-shadow: 0 0 0 3px rgba(var(--fl-primary-rgb), 0.16);
+            }
+        }
+
+        &-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+    }
+
+    &__actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: $space-3;
+        padding-top: $space-2;
+
+        .sc-btn {
+            width: 100%;
+            padding: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+    }
+
+    &__listen {
+        align-self: flex-start;
+    }
+
+    // Save-as-term section (mirrors the note section's framing for consistency).
+    &__save {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        background: $surface-2;
+        border: 1px solid $border-subtle;
+        border-radius: $radius-sm;
+        padding: 0.7rem;
+    }
+
+    &__save-cta {
+        width: 100%;
+    }
+
+    &__save-actions {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+
+        .sc-btn {
+            flex: 1;
+            min-width: 8rem;
+        }
+    }
+}
+
+/* ---------- Image picker (save-as-term) ---------- */
+.sc-img-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    gap: 0.5rem;
+    max-height: 13rem;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+
+    &__status {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.8rem;
+        margin: 0;
+        font-size: $fs-12;
+        color: $minor-text-color;
+        text-align: center;
+    }
+
+    &__item {
+        position: relative;
+        aspect-ratio: 1 / 1;
+        padding: 0;
+        border: 2px solid $border-subtle;
+        border-radius: $radius-sm;
+        overflow: hidden;
+        cursor: pointer;
+        background: $surface;
+        transition: border-color 0.15s $ease, transform 0.15s $ease;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        &:hover {
+            border-color: $hover-purple;
+        }
+
+        &.is-selected {
+            border-color: $main-purple;
+            transform: scale(0.96);
+        }
+    }
+
+    &__check {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: $surface;
+        color: $main-purple;
+        line-height: 0;
+    }
+}
+
+/* ---------- Undo toast ---------- */
+.sc-toast {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+
+    &__msg {
+        font-size: $fs-14;
+        font-weight: 600;
+    }
+
+    &__undo {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        flex-shrink: 0;
+        border: 1px solid currentColor;
+        border-radius: $radius-sm;
+        background: transparent;
+        color: inherit;
+        font-size: $fs-12;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 0.3rem 0.55rem;
+        cursor: pointer;
+
+        svg {
+            font-size: $fs-14;
+        }
+
+        &:hover {
+            background: rgba(0, 0, 0, 0.08);
+        }
+    }
+}
+
+@keyframes sc-fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+

@@ -43,7 +43,7 @@ $note-colors: "red", "orange", "green", "blue", "purple", "gray";
     align-items: center;
     gap: 0.4rem;
     flex-shrink: 0;
-    font-size: 0.68rem;
+    font-size: $fs-11;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -60,14 +60,14 @@ $note-colors: "red", "orange", "green", "blue", "purple", "gray";
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
-    font-size: 0.85rem;
+    font-size: $fs-14;
     color: $gray-text-color;
 }
 
 .note-panel__status {
     margin-left: auto;
     flex-shrink: 0;
-    font-size: 0.72rem;
+    font-size: $fs-12;
     color: $gray-text-color;
 
     &--error {
@@ -92,7 +92,7 @@ $note-colors: "red", "orange", "green", "blue", "purple", "gray";
 .note-panel__loading {
     margin: 0;
     padding: $space-4 0;
-    font-size: 0.85rem;
+    font-size: $fs-14;
     color: $gray-text-color;
 }
 
@@ -106,7 +106,7 @@ $note-colors: "red", "orange", "green", "blue", "purple", "gray";
 }
 
 .note-panel__hint {
-    font-size: 0.72rem;
+    font-size: $fs-12;
     color: $gray-text-color;
 }
 
@@ -120,7 +120,7 @@ $note-colors: "red", "orange", "green", "blue", "purple", "gray";
     background: transparent;
     color: $gray-text-color;
     font-family: inherit;
-    font-size: 0.75rem;
+    font-size: $fs-12;
     font-weight: 600;
     cursor: pointer;
 
@@ -211,7 +211,7 @@ $note-colors: "red", "orange", "green", "blue", "purple", "gray";
         place-items: center;
         background: $surface-2;
         color: $gray-text-color;
-        font-size: 0.9rem;
+        font-size: $fs-14;
     }
 
     &--on {
@@ -230,7 +230,7 @@ $note-colors: "red", "orange", "green", "blue", "purple", "gray";
     overflow-y: auto;
     padding: $space-3 0;
     color: $main-text-color;
-    font-size: 0.92rem;
+    font-size: $fs-15;
     line-height: 1.6;
 
     &:focus {
@@ -254,21 +254,21 @@ $note-colors: "red", "orange", "green", "blue", "purple", "gray";
     }
 
     h1 {
-        font-size: 1.2rem;
+        font-size: $fs-20;
     }
 
     h2 {
-        font-size: 1.05rem;
+        font-size: $fs-17;
     }
 
     h3 {
-        font-size: 0.96rem;
+        font-size: $fs-15;
     }
 
     h4,
     h5,
     h6 {
-        font-size: 0.92rem;
+        font-size: $fs-15;
     }
 
     ul,

@@ -11,7 +11,7 @@
         align-items: center;
 
         h2 {
-            font-size: 1.25rem;
+            font-size: $fs-20;
             font-weight: 700;
             color: $main-text-color;
         }
@@ -23,7 +23,7 @@
         margin-bottom: 1.5rem;
 
         .settings-section-title {
-            font-size: 1rem;
+            font-size: $fs-16;
             font-weight: 700;
             color: $main-text-color;
             margin-bottom: 1.25rem;
@@ -41,13 +41,13 @@
                 row-gap: 0.25rem;
 
                 span {
-                    font-size: 0.875rem;
+                    font-size: $fs-14;
                     font-weight: 600;
                     color: $main-text-color;
                 }
 
                 small {
-                    font-size: 0.75rem;
+                    font-size: $fs-12;
                     color: $gray-text-color;
                 }
             }
@@ -64,7 +64,7 @@
 
             label {
                 display: block;
-                font-size: 0.75rem;
+                font-size: $fs-12;
                 font-weight: 600;
                 color: $gray-text-color;
                 margin-bottom: 0.5rem;
@@ -75,7 +75,7 @@
     .appearance-card {
         .appearance-hint {
             display: block;
-            font-size: 0.75rem;
+            font-size: $fs-12;
             color: $gray-text-color;
             margin: -0.25rem 0 0.85rem;
         }
@@ -97,13 +97,13 @@
                 background-color: $surface;
                 color: $minor-text-color;
                 font-weight: 600;
-                font-size: 0.8125rem;
+                font-size: $fs-13;
                 cursor: pointer;
                 transition: border-color 0.18s $ease, color 0.18s $ease,
                     box-shadow 0.18s $ease, background-color 0.18s $ease;
 
                 svg {
-                    font-size: 1.5rem;
+                    font-size: $fs-24;
                 }
 
                 &:hover {
@@ -186,7 +186,7 @@
 
             // Solid preview: an opaque white slab.
             &--solid &__pane--front {
-                background: #ffffff;
+                background: $surface;
                 border-color: rgba(0, 0, 0, 0.06);
                 box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
             }
@@ -213,18 +213,18 @@
                 display: flex;
                 align-items: center;
                 gap: 0.35rem;
-                font-size: 0.875rem;
+                font-size: $fs-14;
                 font-weight: 700;
                 color: $main-text-color;
 
                 svg {
                     color: $main-purple;
-                    font-size: 1.05rem;
+                    font-size: $fs-17;
                 }
             }
 
             &__desc {
-                font-size: 0.75rem;
+                font-size: $fs-12;
                 color: $gray-text-color;
                 line-height: 1.35;
             }
@@ -234,7 +234,7 @@
             margin-top: 1.25rem;
 
             &__title {
-                font-size: 0.75rem;
+                font-size: $fs-12;
                 font-weight: 700;
                 text-transform: uppercase;
                 letter-spacing: 0.04em;
@@ -269,16 +269,16 @@
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                color: #fff;
+                color: $on-color;
                 box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
 
                 svg {
-                    font-size: 1.05rem;
+                    font-size: $fs-17;
                 }
             }
 
             &__name {
-                font-size: 0.8125rem;
+                font-size: $fs-13;
                 font-weight: 600;
                 color: $main-text-color;
                 white-space: nowrap;
