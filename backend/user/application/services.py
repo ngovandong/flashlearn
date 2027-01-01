@@ -1,14 +1,21 @@
+import logging
 from datetime import UTC, timedelta
 from typing import Any
 
 from django.db import transaction
 
-from backend.shared.application.exceptions import PermissionDeniedError, ValidationError
+from backend.shared.application.exceptions import (
+    PermissionDeniedError,
+    ServiceUnavailableError,
+    ValidationError,
+)
 from backend.shared.infrastructure.cache import default_cache
 from backend.tasks.user import apply_theme_to_all_users as apply_theme_to_all_users_task
 from backend.tasks.user import setup_new_user as setup_new_user_task
 from backend.user.infrastructure.repository import UserRepository
-from backend.utils.dispatch import dispatch
+from backend.utils.dispatch import dispatch, enqueue
+
+logger = logging.getLogger(__name__)
 
 DEFAULT_DECK_NAME_TEMPLATE = "{name}'s Default deck"
 
@@ -97,7 +104,13 @@ class UserService:
             raise PermissionDeniedError("Only admins can apply a theme to all users.")
         normalized = self._normalize_theme_override(theme_settings)
         total_users = self._user_repo.count_users()
-        dispatch(apply_theme_to_all_users_task, normalized)
+        try:
+            enqueue(apply_theme_to_all_users_task, normalized, job_timeout=3600)
+        except Exception as exc:
+            logger.exception("Failed to queue theme override")
+            raise ServiceUnavailableError(
+                "Background queue is unavailable. Start Redis and the worker, then try again."
+            ) from exc
         return {
             "status": "queued",
             "total_users": total_users,

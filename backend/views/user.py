@@ -15,6 +15,9 @@ from rest_framework_simplejwt.serializers import TokenRefreshSerializer
 from backend.shared.application.exceptions import (
     PermissionDeniedError as DomainPermissionDeniedError,
 )
+from backend.shared.application.exceptions import (
+    ServiceUnavailableError as DomainServiceUnavailableError,
+)
 from backend.shared.application.exceptions import ValidationError as DomainValidationError
 from backend.shared.interfaces.viewsets import FlexibleViewSet
 
@@ -158,6 +161,8 @@ class UserViewSet(viewsets.ReadOnlyModelViewSet, FlexibleViewSet):
             return Response({"errors": exc.message}, status=status.HTTP_403_FORBIDDEN)
         except DomainValidationError as exc:
             return Response({"errors": exc.message}, status=status.HTTP_400_BAD_REQUEST)
+        except DomainServiceUnavailableError as exc:
+            return Response({"errors": exc.message}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
         return Response(result, status=status.HTTP_202_ACCEPTED)
 
     @action(detail=False, methods=["POST"])

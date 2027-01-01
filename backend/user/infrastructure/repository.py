@@ -125,10 +125,6 @@ class UserRepository:
             with transaction.atomic():
                 now = timezone.now()
                 for key, value in settings_dict.items():
-                    UserSetting.objects.filter(user_id__in=batch_ids, key=key).update(
-                        value=value,
-                        updated_at=now,
-                    )
                     existing_ids = set(
                         UserSetting.objects.filter(user_id__in=batch_ids, key=key).values_list("user_id", flat=True)
                     )
@@ -138,6 +134,14 @@ class UserRepository:
                         if user_id not in existing_ids
                     ]
                     if missing:
-                        UserSetting.objects.bulk_create(missing)
+                        # ignore_conflicts: a user saving their first theme at
+                        # the same moment may insert the (user, key) row between
+                        # the check above and this insert. The UPDATE below then
+                        # brings that racing row to the desired value.
+                        UserSetting.objects.bulk_create(missing, ignore_conflicts=True)
+                    UserSetting.objects.filter(user_id__in=batch_ids, key=key).update(
+                        value=value,
+                        updated_at=now,
+                    )
         logger.info("Applied settings %s to %s users", list(settings_dict), total)
         return total
